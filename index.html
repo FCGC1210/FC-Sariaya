@@ -45,6 +45,7 @@
 
     /* Labels & Inputs */
     label { display: block; font-size: 13px; font-weight: 700; color: var(--primary-dark); margin: 12px 0 5px; }
+    .req { color: var(--danger); }
     input, select, textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px; font-size: 15px; background: #fcfdfc; color: var(--text); }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
     input[readonly] { background: #eef2ee; color: #546e7a; font-weight: 700; }
@@ -77,6 +78,9 @@
 
     /* Cache pill */
     .cache-pill { font-size: 11px; color: var(--primary-dark); background: var(--accent); padding: 4px 10px; border-radius: 99px; font-weight: 700; }
+
+    /* Warning Box */
+    .warn-note { font-size: 12px; color: var(--warn); background: var(--warn-bg); border: 1.5px solid #f59e0b; padding: 8px 10px; border-radius: 10px; margin-top: 8px; font-weight: 700; }
 
     /* Dual Date Picker */
     .date-wrap { position: relative; display: flex; align-items: center; }
@@ -163,7 +167,7 @@
       <div id="loginErr" style="color:var(--danger); font-size:13px; font-weight:700; min-height:20px; margin-bottom:8px;"></div>
       <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">🚪 Enter App</button>
     </div>
-    <div class="footer">FC Sariaya • v1.6</div>
+    <div class="footer">FC Sariaya • v1.7</div>
   </div>
 
   <!-- MAIN APP -->
@@ -222,7 +226,7 @@
           <select id="fStatus"></select>
         </div>
         <div>
-          <label>Date (max 2 days back)</label>
+          <label>Status Date (Optional)</label>
           <div class="date-wrap">
             <input id="fDate" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
             <button type="button" class="cal-btn" onclick="openDatePicker('fDate', true)">📅</button>
@@ -231,14 +235,14 @@
       </div>
 
       <div class="grid-3">
-        <div><label>BLDG</label><input id="fBldg" type="text"></div>
-        <div><label>ROW</label><input id="fRow" type="text"></div>
-        <div><label>PEN</label><input id="fPen" type="text"></div>
+        <div><label>BLDG <span class="req">*</span></label><input id="fBldg" type="text"></div>
+        <div><label>ROW <span class="req">*</span></label><input id="fRow" type="text"></div>
+        <div><label>PEN <span class="req">*</span></label><input id="fPen" type="text"></div>
       </div>
 
       <!-- PARITY (LOCKED ON EDIT, SAME OR +1 ON NEW A.I.) -->
       <div style="margin-top:8px;">
-        <label>Parity <span id="parityLockNote" style="color:var(--muted); font-weight:600;"></span></label>
+        <label>Parity <span class="req">*</span> <span id="parityLockNote" style="color:var(--muted); font-weight:600;"></span></label>
         <div id="parityPickWrap" class="parity-picks hidden">
           <button type="button" id="pBtnSame" class="parity-btn" onclick="selectParityChoice('same')"></button>
           <button type="button" id="pBtnPlus" class="parity-btn" onclick="selectParityChoice('plus')"></button>
@@ -256,11 +260,11 @@
         <hr style="border:none; border-top:2px dashed var(--border); margin:16px 0;">
         <div class="grid-2">
           <div>
-            <label>A.I. Type</label>
+            <label>A.I. Type <span class="req">*</span></label>
             <select id="fType" onchange="recalcAiHints()"></select>
           </div>
           <div>
-            <label>Heat Date</label>
+            <label>Heat Date <span class="req">*</span></label>
             <div class="date-wrap">
               <input id="fHeatDate" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
               <button type="button" class="cal-btn" onclick="openDatePicker('fHeatDate', true)">📅</button>
@@ -339,7 +343,7 @@
           <div>
             <label>Weaned Date</label>
             <div class="date-wrap">
-              <input id="fWned" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
+              <input id="fWned" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY" onchange="checkWeanedWarn()">
               <button type="button" class="cal-btn" onclick="openDatePicker('fWned', true)">📅</button>
             </div>
           </div>
@@ -350,12 +354,10 @@
           <div><label>Stillborn</label><input id="fSb" type="number" inputmode="numeric"></div>
           <div><label>Mummified</label><input id="fMf" type="number" inputmode="numeric"></div>
           <div><label>Gen. Mort</label><input id="fGm" type="number" inputmode="numeric"></div>
-          <div><label>Qty Weaned</label><input id="fQtyWned" type="number" inputmode="numeric"></div>
+          <div><label>Qty Weaned</label><input id="fQtyWned" type="number" inputmode="numeric" oninput="checkWeanedWarn()"></div>
         </div>
-        <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text);">
-          <input id="fStampFarrowedBy" type="checkbox" style="width:20px; height:20px;" checked>
-          Put my name as "Farrowed By"
-        </label>
+        <div id="weanedWarn" class="warn-note hidden">⚠️ Weaned Date is filled in — please enter Qty Weaned (put 0 if none) before saving.</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:8px;">✓ "Farrowed By" is automatically stamped with your logged-in name.</div>
       </div>
 
       <!-- PHOTO ATTACHMENT (BOTH BREEDING & FARROWING) -->
@@ -417,7 +419,7 @@
       </div>
     </div>
 
-    <div class="footer">FC Sariaya Farm App • v1.6</div>
+    <div class="footer">FC Sariaya Farm App • v1.7</div>
   </div>
 
   <!-- ADMIN VOID MODAL -->
@@ -581,7 +583,7 @@
     }
 
     // ======================================================
-    // DATE PICKER (WITH OPTIONAL 2-DAY CARETAKER LIMIT)
+    // DATE PICKER (FIXED: OPENS ON CURRENT DAY / INPUT DATE)
     // ======================================================
     const DP = {
       targetId: null,
@@ -635,7 +637,7 @@
       const base = parseMMDDYYYY(inp.value) || getTodayDate();
       DP.viewYear = base.getFullYear();
       DP.viewMonth = base.getMonth();
-      dpRender();
+      dpRender(true); // <-- Fixed: sync dropdowns to current/target date instead of Jan 2016
 
       const popup = document.getElementById('dpPopup');
       const backdrop = document.getElementById('dpBackdrop');
@@ -832,7 +834,7 @@
 
     async function preloadMasterInBackground() {
       const u = STATE.user;
-      const storageKey = 'fc_meta_v6_' + u.department + '_' + u.role;
+      const storageKey = 'fc_meta_v7_' + u.department + '_' + u.role;
       const pill = document.getElementById('cacheStatus');
 
       try {
@@ -966,13 +968,16 @@
         return;
       }
 
-      const canEdit = STATE.user.role === 'CARETAKER' && (STATE.user.department === 'BREEDING' || STATE.user.department === 'FARROWING');
+      const canEditRole = STATE.user.role === 'CARETAKER' && (STATE.user.department === 'BREEDING' || STATE.user.department === 'FARROWING');
       const canVoid = STATE.user.role === 'ADMIN';
+      const latestActiveKey = STATE.currentSow && STATE.currentSow.latestActiveTransNo ? String(STATE.currentSow.latestActiveTransNo) : null;
 
       list.innerHTML = records.map((rec, idx) => {
         const isVoid = Boolean(rec.timeVoid);
+        const isLatestActive = (!isVoid && latestActiveKey && String(rec.transNo) === latestActiveKey);
         const badge = isVoid ? `<span class="badge badge-void">VOID</span>` : `<span class="badge badge-ok">${rec.status || 'OK'}</span>`;
-        const editBtn = (!isVoid && canEdit) ? `<button class="btn btn-secondary btn-sm" onclick="openEditForm(${idx})">✏️ Edit</button>` : '';
+        // ONLY the single latest non-voided movement gets the Edit button
+        const editBtn = (isLatestActive && canEditRole) ? `<button class="btn btn-secondary btn-sm" onclick="openEditForm(${idx})">✏️ Edit</button>` : '';
         const voidBtn = (!isVoid && canVoid) ? `<button class="btn btn-danger btn-sm" onclick="openVoidModal('${rec.transNo}')">Void</button>` : '';
         const pBreed = rec.photoBreeding ? `<a class="photo-link" href="${rec.photoBreeding}" target="_blank">📷 Breeding Photo</a>` : '';
         const pFarr = rec.photoFarrowing ? `<a class="photo-link" href="${rec.photoFarrowing}" target="_blank">📷 Farrowing Photo</a>` : '';
@@ -1014,7 +1019,20 @@
       document.getElementById('pBtnPlus').classList.toggle('active', mode === 'plus');
     }
 
+    function checkBreedingMandatory_() {
+      if (STATE.user.department !== 'BREEDING') return true;
+      if (!document.getElementById('fBldg').value.trim()) { toast('Please fill in BLDG first.', 'err'); return false; }
+      if (!document.getElementById('fRow').value.trim()) { toast('Please fill in ROW first.', 'err'); return false; }
+      if (!document.getElementById('fPen').value.trim()) { toast('Please fill in PEN first.', 'err'); return false; }
+      if (document.getElementById('fParity').value === '') { toast('Please pick Parity first.', 'err'); return false; }
+      if (!document.getElementById('fType').value.trim()) { toast('Please pick A.I. Type first.', 'err'); return false; }
+      if (!document.getElementById('fHeatDate').value.trim()) { toast('Please enter Heat Date first.', 'err'); return false; }
+      return true;
+    }
+
     function toggleAi(num) {
+      // Require mandatory breeding header fields before turning on an AI session
+      if (!STATE.aiChecks[num] && !checkBreedingMandatory_()) return;
       STATE.aiChecks[num] = !STATE.aiChecks[num];
       document.getElementById('pillAi' + num).classList.toggle('active', STATE.aiChecks[num]);
       document.getElementById('boxAi' + num).classList.toggle('hidden', !STATE.aiChecks[num]);
@@ -1024,6 +1042,13 @@
       STATE.aiChecks[num] = on;
       document.getElementById('pillAi' + num).classList.toggle('active', on);
       document.getElementById('boxAi' + num).classList.toggle('hidden', !on);
+    }
+
+    function checkWeanedWarn() {
+      const wned = document.getElementById('fWned').value.trim();
+      const qw = document.getElementById('fQtyWned').value.trim();
+      const show = (wned !== '' && qw === '');
+      document.getElementById('weanedWarn').classList.toggle('hidden', !show);
     }
 
     function recalcAiHints() {
@@ -1075,14 +1100,14 @@
       resetPhoto();
 
       document.getElementById('formTitle').textContent = '➕ New A.I.';
-      document.getElementById('fStatus').value = 'Bred';
-      document.getElementById('fDate').value = todayMMDDYYYY();
+      document.getElementById('fStatus').value = '';
+      document.getElementById('fDate').value = ''; // Left blank per instruction
       document.getElementById('fBldg').value = '';
       document.getElementById('fRow').value = '';
       document.getElementById('fPen').value = '';
       document.getElementById('fCause').value = '';
       document.getElementById('fType').value = '';
-      document.getElementById('fHeatDate').value = '';
+      document.getElementById('fHeatDate').value = todayMMDDYYYY();
 
       const latest = Number(STATE.currentSow.latestParity || 0);
       document.getElementById('pBtnSame').textContent = 'Same: ' + latest;
@@ -1096,7 +1121,7 @@
         document.getElementById('fBred' + n).value = n === '1' ? todayMMDDYYYY() : '';
         fillTimeSelect('fTime' + n, '');
       });
-      setAiState(1, true);
+      setAiState(1, false);
       setAiState(2, false);
       setAiState(3, false);
       recalcAiHints();
@@ -1149,6 +1174,7 @@
         document.getElementById('fMf').value = rec.mf;
         document.getElementById('fGm').value = rec.gm;
         document.getElementById('fQtyWned').value = rec.qtyWned;
+        checkWeanedWarn();
       }
 
       document.getElementById('formCard').classList.remove('hidden');
@@ -1162,6 +1188,18 @@
     }
 
     async function submitMovement() {
+      if (STATE.user.department === 'BREEDING' && STATE.isNewAi && !checkBreedingMandatory_()) return;
+      if (STATE.user.department === 'FARROWING') {
+        const wned = document.getElementById('fWned').value.trim();
+        const qw = document.getElementById('fQtyWned').value.trim();
+        if (wned !== '' && qw === '') {
+          checkWeanedWarn();
+          toast('Please enter Qty Weaned (put 0 if none).', 'err');
+          document.getElementById('fQtyWned').focus();
+          return;
+        }
+      }
+
       const payload = {
         isNew: STATE.isNewAi,
         transNo: STATE.editingTransNo,
@@ -1201,7 +1239,6 @@
         payload.mf = document.getElementById('fMf').value;
         payload.gm = document.getElementById('fGm').value;
         payload.qtyWned = document.getElementById('fQtyWned').value;
-        payload.farrowedByStamp = document.getElementById('fStampFarrowedBy').checked;
       }
 
       setBtnBusy('saveBtn', true);
