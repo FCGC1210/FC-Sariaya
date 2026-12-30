@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FC Sariaya Farm App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <style>
+    :root {
+      --primary: #2d6a4f;
+      --primary-dark: #1b4332;
+      --accent: #e8f5e9;
+      --sky: #e3f2fd;
+      --sky-text: #1565c0;
+      --bg: #f6f8f4;
+      --card: #ffffff;
+      --text: #22303c;
+      --muted: #64748b;
+      --border: #dce5dc;
+      --danger: #d32f2f;
+      --danger-bg: #ffebee;
+      --warn: #b45309;
+      --warn-bg: #fff8e1;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; font-family: "Rounded Mplus 1c", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; padding-bottom: 64px; }
+    .hidden { display: none !important; }
+
+    /* Top Bar */
+    .topbar { background: linear-gradient(135deg, #2d6a4f, #40916c); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; box-shadow: 0 3px 10px rgba(45,106,79,0.2); }
+    .topbar .brand { font-weight: 800; font-size: 17px; }
+    .topbar .meta { font-size: 12px; opacity: 0.95; margin-top: 2px; }
+    .btn-logout { background: rgba(255,255,255,0.22); color: #fff; border: none; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    /* Layout & Friendly Cards */
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); border: 2px solid var(--border); }
+    .card-title { font-size: 17px; font-weight: 800; margin: 0 0 12px 0; color: var(--primary-dark); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* Login */
+    .login-wrap { max-width: 380px; margin: 40px auto; padding: 16px; }
+    .farm-emoji { font-size: 48px; margin-bottom: 6px; }
+    .pin-input { width: 100%; font-size: 30px; letter-spacing: 12px; text-align: center; padding: 14px; border: 2.5px solid var(--border); border-radius: 16px; margin: 12px 0; background: #fbfdfb; }
+    .pin-input:focus { outline: none; border-color: var(--primary); }
+
+    /* Labels & Inputs */
+    label { display: block; font-size: 13px; font-weight: 700; color: var(--primary-dark); margin: 12px 0 5px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px; font-size: 15px; background: #fcfdfc; color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+    input[readonly] { background: #eef2ee; color: #546e7a; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    @media (max-width: 500px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+
+    /* Big Friendly Buttons */
+    .btn { width: 100%; padding: 14px 16px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; gap: 8px; transition: transform 0.08s, opacity 0.15s; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 3px 0 #1b4332; }
+    .btn-secondary { background: #eaf0ec; color: var(--primary-dark); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 10px 14px; font-size: 13px; width: auto; border-radius: 12px; }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+
+    /* Parity Quick Pick Buttons */
+    .parity-picks { display: flex; gap: 10px; margin-top: 6px; }
+    .parity-btn { flex: 1; padding: 12px; border: 2.5px solid var(--border); border-radius: 14px; background: #fff; font-size: 16px; font-weight: 800; color: var(--primary-dark); cursor: pointer; text-align: center; }
+    .parity-btn.active { background: var(--accent); border-color: var(--primary); }
+
+    /* Photo Upload Box */
+    .photo-box { border: 2px dashed #81c784; background: #f1f8e9; border-radius: 14px; padding: 14px; text-align: center; margin-top: 14px; }
+    .photo-preview { max-width: 100%; max-height: 200px; border-radius: 12px; margin-top: 10px; border: 2px solid var(--border); }
+
+    /* Piglet Mortality Row Card */
+    .pm-item { border: 2px solid #f5c6cb; background: #fffafa; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .pm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 800; color: var(--danger); }
+
+    /* Cache pill */
+    .cache-pill { font-size: 11px; color: var(--primary-dark); background: var(--accent); padding: 4px 10px; border-radius: 99px; font-weight: 700; }
+
+    /* Dual Date Picker */
+    .date-wrap { position: relative; display: flex; align-items: center; }
+    .date-wrap input { padding-right: 42px; }
+    .cal-btn { position: absolute; right: 5px; background: var(--accent); border: none; color: var(--primary-dark); width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 17px; }
+
+    .dp-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 290; }
+    .dp-popup { position: fixed; z-index: 300; background: #fff; border: 2px solid var(--border); border-radius: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.22); padding: 14px; width: 304px; max-width: calc(100vw - 24px); user-select: none; }
+    .dp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+    .dp-selects { display: flex; gap: 4px; flex: 1; }
+    .dp-selects select { padding: 6px 4px; font-size: 13px; font-weight: 700; border-radius: 10px; border: 1.5px solid var(--border); background: #f8faf9; color: var(--primary-dark); }
+    .dp-nav { background: var(--accent); border: none; color: var(--primary-dark); width: 34px; height: 34px; border-radius: 10px; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .dp-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    .dp-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .dp-day { height: 38px; border: none; background: transparent; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; }
+    .dp-day:hover:not(:disabled) { background: var(--accent); }
+    .dp-day.other { color: #b0bac5; }
+    .dp-day.today { border: 2px solid var(--primary); font-weight: 800; color: var(--primary); }
+    .dp-day.selected { background: var(--primary); color: #fff; font-weight: 800; }
+    .dp-day:disabled { opacity: 0.25; cursor: not-allowed; text-decoration: line-through; }
+    .dp-foot { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1.5px solid var(--border); }
+    .dp-foot button { background: transparent; border: none; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .dp-foot .dp-clear { color: var(--danger); }
+    .dp-foot .dp-today { color: var(--primary); }
+
+    /* AI Toggle Cards */
+    .ai-pills { display: flex; gap: 8px; margin: 10px 0; }
+    .ai-pill { flex: 1; padding: 12px 6px; border: 2.5px solid var(--border); border-radius: 14px; text-align: center; font-weight: 800; font-size: 14px; cursor: pointer; background: #fff; user-select: none; }
+    .ai-pill.active { border-color: var(--primary); background: var(--accent); color: var(--primary-dark); }
+    .ai-section { border: 2px solid var(--border); border-left: 6px solid var(--primary); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fafcfb; }
+    .ai-hint { font-size: 12px; color: var(--warn); background: var(--warn-bg); padding: 6px 10px; border-radius: 8px; margin-top: 6px; display: inline-block; font-weight: 600; }
+
+    /* History Accordion */
+    .hist-item { border: 2px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; background: #fff; }
+    .hist-item.voided { border-left: 6px solid var(--danger); background: #fff5f5; }
+    .hist-head { padding: 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .hist-body { padding: 0 14px 14px; border-top: 2px dashed var(--border); font-size: 13px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; }
+    .badge-ok { background: var(--accent); color: var(--primary-dark); }
+    .badge-void { background: var(--danger-bg); color: var(--danger); }
+    .photo-link { display: inline-block; margin: 6px 6px 0 0; padding: 6px 10px; background: var(--sky); color: var(--sky-text); border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 12px; }
+
+    /* KPI Grid & Tables */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .kpi .val { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: var(--accent); color: var(--primary-dark); font-weight: 800; }
+
+    /* Toast & Modal */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #22303c; color: #fff; padding: 12px 20px; border-radius: 99px; font-size: 14px; font-weight: 700; z-index: 400; box-shadow: 0 6px 18px rgba(0,0,0,0.25); max-width: 92%; text-align: center; }
+    .toast.err { background: var(--danger); }
+    .toast.ok { background: var(--primary); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 150; padding: 16px; }
+    .modal { background: #fff; border-radius: 18px; padding: 20px; width: 100%; max-width: 400px; }
+
+    .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 16px 0; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div id="topbar" class="topbar hidden">
+    <div>
+      <div class="brand">🐷 FC Sariaya Farm</div>
+      <div id="userBadge" class="meta"></div>
+    </div>
+    <button class="btn-logout" onclick="logout()">Log Out</button>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginView" class="login-wrap">
+    <div class="card" style="text-align:center;">
+      <div class="farm-emoji">🐖</div>
+      <h2 style="margin:0 0 4px; color:var(--primary-dark);">FC Sariaya</h2>
+      <div style="font-size:14px; color:var(--muted); margin-bottom:14px;">Easy Sow Card App</div>
+      <label style="text-align:center;">Type your 6-Digit PIN</label>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter') doLogin();">
+      <div id="loginErr" style="color:var(--danger); font-size:13px; font-weight:700; min-height:20px; margin-bottom:8px;"></div>
+      <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">🚪 Enter App</button>
+    </div>
+    <div class="footer">FC Sariaya • v1.6</div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appView" class="container hidden">
+
+    <!-- FARROWING QUICK ACTION: PIGLET MORTALITY -->
+    <div id="pigletMortBtnCard" class="card hidden" style="padding:12px;">
+      <button type="button" class="btn btn-danger" onclick="openPigletMortForm()">🐷 Piglet Mortality (Add 1 or more)</button>
+    </div>
+
+    <!-- PIGLET MORTALITY MULTI-ENTRY FORM -->
+    <div id="pigletMortCard" class="card hidden">
+      <div class="card-title">
+        <span style="color:var(--danger);">🐷 Piglet Mortality</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closePigletMortForm()">Close</button>
+      </div>
+      <div id="pmList"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="addPigletMortRow()">➕ Add Another Piglet</button>
+        <button type="button" id="savePmBtn" class="btn btn-primary" onclick="submitPigletMortality()">💾 Save All Piglets</button>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div id="searchCard" class="card">
+      <div class="card-title">
+        <span>🔍 1. Find a Sow</span>
+        <span id="cacheStatus" class="cache-pill hidden">Syncing...</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input id="tagSearch" list="sowTagList" placeholder="Type Ear Tag Number..." onkeydown="if(event.key==='Enter') searchSow();">
+        <datalist id="sowTagList"></datalist>
+        <button id="searchBtn" class="btn btn-primary btn-sm" onclick="searchSow()">Find</button>
+      </div>
+      <div id="sowIdentity" class="hidden" style="margin-top:12px; padding:12px; background:var(--accent); border-radius:14px; font-size:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          🏷️ <strong id="idRepTag"></strong> &nbsp;•&nbsp; ID: <strong id="idPermId"></strong>
+        </div>
+        <button id="newAiBtn" class="btn btn-primary btn-sm hidden" onclick="openNewAiForm()">➕ New A.I.</button>
+      </div>
+    </div>
+
+    <!-- SHARED CAUSE OF DEATH DATALIST (SOW + PIGLET) -->
+    <datalist id="causeList"></datalist>
+
+    <!-- ENCODING / EDIT FORM -->
+    <div id="formCard" class="card hidden">
+      <div class="card-title">
+        <span id="formTitle">✏️ Edit Record</span>
+        <button class="btn btn-secondary btn-sm" onclick="closeForm()">Close</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Status</label>
+          <select id="fStatus"></select>
+        </div>
+        <div>
+          <label>Date (max 2 days back)</label>
+          <div class="date-wrap">
+            <input id="fDate" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
+            <button type="button" class="cal-btn" onclick="openDatePicker('fDate', true)">📅</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div><label>BLDG</label><input id="fBldg" type="text"></div>
+        <div><label>ROW</label><input id="fRow" type="text"></div>
+        <div><label>PEN</label><input id="fPen" type="text"></div>
+      </div>
+
+      <!-- PARITY (LOCKED ON EDIT, SAME OR +1 ON NEW A.I.) -->
+      <div style="margin-top:8px;">
+        <label>Parity <span id="parityLockNote" style="color:var(--muted); font-weight:600;"></span></label>
+        <div id="parityPickWrap" class="parity-picks hidden">
+          <button type="button" id="pBtnSame" class="parity-btn" onclick="selectParityChoice('same')"></button>
+          <button type="button" id="pBtnPlus" class="parity-btn" onclick="selectParityChoice('plus')"></button>
+        </div>
+        <input id="fParity" type="number" inputmode="numeric" readonly>
+      </div>
+
+      <div>
+        <label>Cause of Death (only if Dead/Out)</label>
+        <input id="fCause" list="causeList" placeholder="Leave blank if alive">
+      </div>
+
+      <!-- BREEDING SECTION -->
+      <div id="breedingSection" class="hidden">
+        <hr style="border:none; border-top:2px dashed var(--border); margin:16px 0;">
+        <div class="grid-2">
+          <div>
+            <label>A.I. Type</label>
+            <select id="fType" onchange="recalcAiHints()"></select>
+          </div>
+          <div>
+            <label>Heat Date</label>
+            <div class="date-wrap">
+              <input id="fHeatDate" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
+              <button type="button" class="cal-btn" onclick="openDatePicker('fHeatDate', true)">📅</button>
+            </div>
+          </div>
+        </div>
+
+        <label style="margin-top:14px;">Tap which A.I. you are saving:</label>
+        <div class="ai-pills">
+          <div id="pillAi1" class="ai-pill" onclick="toggleAi(1)">1st AI</div>
+          <div id="pillAi2" class="ai-pill" onclick="toggleAi(2)">2nd AI</div>
+          <div id="pillAi3" class="ai-pill" onclick="toggleAi(3)">3rd AI</div>
+        </div>
+
+        <datalist id="boarList"></datalist>
+
+        <div id="boxAi1" class="ai-section hidden">
+          <strong style="font-size:13px; color:var(--primary-dark);">1st AI (Actual)</strong>
+          <div class="grid-3">
+            <div><label>Boar Tag</label><input id="fBoar1" list="boarList" placeholder="Pick boar"></div>
+            <div>
+              <label>Date</label>
+              <div class="date-wrap">
+                <input id="fBred1" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY" onchange="recalcAiHints()">
+                <button type="button" class="cal-btn" onclick="openDatePicker('fBred1', true)">📅</button>
+              </div>
+            </div>
+            <div><label>Time</label><select id="fTime1" onchange="recalcAiHints()"></select></div>
+          </div>
+        </div>
+
+        <div id="boxAi2" class="ai-section hidden">
+          <strong style="font-size:13px; color:var(--primary-dark);">2nd AI (Actual)</strong>
+          <div><span id="hintAi2" class="ai-hint hidden"></span></div>
+          <div class="grid-3">
+            <div><label>Boar Tag</label><input id="fBoar2" list="boarList" placeholder="Pick boar"></div>
+            <div>
+              <label>Actual Date</label>
+              <div class="date-wrap">
+                <input id="fBred2" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
+                <button type="button" class="cal-btn" onclick="openDatePicker('fBred2', true)">📅</button>
+              </div>
+            </div>
+            <div><label>Actual Time</label><select id="fTime2"></select></div>
+          </div>
+        </div>
+
+        <div id="boxAi3" class="ai-section hidden">
+          <strong style="font-size:13px; color:var(--primary-dark);">3rd AI (Actual)</strong>
+          <div><span id="hintAi3" class="ai-hint hidden"></span></div>
+          <div class="grid-3">
+            <div><label>Boar Tag</label><input id="fBoar3" list="boarList" placeholder="Pick boar"></div>
+            <div>
+              <label>Actual Date</label>
+              <div class="date-wrap">
+                <input id="fBred3" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
+                <button type="button" class="cal-btn" onclick="openDatePicker('fBred3', true)">📅</button>
+              </div>
+            </div>
+            <div><label>Actual Time</label><select id="fTime3"></select></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FARROWING SECTION -->
+      <div id="farrowingSection" class="hidden">
+        <hr style="border:none; border-top:2px dashed var(--border); margin:16px 0;">
+        <div class="grid-2">
+          <div>
+            <label>Farrowed Date</label>
+            <div class="date-wrap">
+              <input id="fFwed" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
+              <button type="button" class="cal-btn" onclick="openDatePicker('fFwed', true)">📅</button>
+            </div>
+          </div>
+          <div>
+            <label>Weaned Date</label>
+            <div class="date-wrap">
+              <input id="fWned" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
+              <button type="button" class="cal-btn" onclick="openDatePicker('fWned', true)">📅</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div><label>Normal</label><input id="fNorm" type="number" inputmode="numeric"></div>
+          <div><label>Abnormal</label><input id="fAbn" type="number" inputmode="numeric"></div>
+          <div><label>Stillborn</label><input id="fSb" type="number" inputmode="numeric"></div>
+          <div><label>Mummified</label><input id="fMf" type="number" inputmode="numeric"></div>
+          <div><label>Gen. Mort</label><input id="fGm" type="number" inputmode="numeric"></div>
+          <div><label>Qty Weaned</label><input id="fQtyWned" type="number" inputmode="numeric"></div>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text);">
+          <input id="fStampFarrowedBy" type="checkbox" style="width:20px; height:20px;" checked>
+          Put my name as "Farrowed By"
+        </label>
+      </div>
+
+      <!-- PHOTO ATTACHMENT (BOTH BREEDING & FARROWING) -->
+      <div class="photo-box">
+        <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📸 Add a Picture (Optional)</div>
+        <input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelected(this)">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('photoInput').click()">📷 Take / Choose Photo</button>
+        <div id="photoStatus" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+        <img id="photoPreview" class="photo-preview hidden" alt="Preview">
+      </div>
+
+      <div class="btn-row">
+        <button id="saveBtn" class="btn btn-primary" onclick="submitMovement()">💾 Save Now</button>
+      </div>
+    </div>
+
+    <!-- SOW CARD HISTORY -->
+    <div id="historyCard" class="card hidden">
+      <div class="card-title">📋 2. Sow History <span id="histCount" class="badge badge-ok">0</span></div>
+      <div id="historyList"></div>
+    </div>
+
+    <!-- REPORT / DASHBOARD VIEW -->
+    <div id="reportCard" class="card hidden">
+      <div class="card-title" id="reportTitle">📊 Report</div>
+      <div class="grid-2">
+        <div>
+          <label>Start Date</label>
+          <div class="date-wrap">
+            <input id="rStart" class="dp-input" type="text" placeholder="MM-DD-YYYY">
+            <button type="button" class="cal-btn" onclick="openDatePicker('rStart', false)">📅</button>
+          </div>
+        </div>
+        <div>
+          <label>End Date</label>
+          <div class="date-wrap">
+            <input id="rEnd" class="dp-input" type="text" placeholder="MM-DD-YYYY">
+            <button type="button" class="cal-btn" onclick="openDatePicker('rEnd', false)">📅</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>ISO Week (Optional)</label><input id="rIso" type="number" inputmode="numeric" placeholder="e.g. 52"></div>
+        <div id="rCaretakerWrap" class="hidden"><label>Caretaker Name (Optional)</label><input id="rCaretaker" type="text" placeholder="Search name"></div>
+      </div>
+      <div class="btn-row">
+        <button id="loadReportBtn" class="btn btn-primary btn-sm" onclick="loadReport()">Show Report</button>
+      </div>
+
+      <div id="kpiArea" class="kpi-grid" style="margin-top:14px;"></div>
+
+      <div id="feedMillArea" class="hidden" style="margin-top:12px;">
+        <div class="card-title" style="font-size:14px;">Population by Building / Row / Pen</div>
+        <div class="table-wrap"><table id="feedMillTable"><thead><tr><th>BLDG</th><th>ROW</th><th>PEN</th><th>HEADS</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div id="reportTableWrap" class="table-wrap" style="margin-top:12px;">
+        <table id="reportTable"><thead></thead><tbody></tbody></table>
+      </div>
+    </div>
+
+    <div class="footer">FC Sariaya Farm App • v1.6</div>
+  </div>
+
+  <!-- ADMIN VOID MODAL -->
+  <div id="voidModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3 style="margin:0 0 8px; color:var(--danger);">Void Record</h3>
+      <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        This marks the record as <strong>VOID</strong>. Nothing is deleted.
+      </div>
+      <label>Reason (required)</label>
+      <textarea id="voidReason" rows="3" placeholder="Why are you voiding this?"></textarea>
+      <div class="btn-row" style="margin-top:14px;">
+        <button class="btn btn-secondary" style="flex:1;" onclick="closeVoidModal()">Cancel</button>
+        <button id="confirmVoidBtn" class="btn btn-danger" style="flex:1;" onclick="confirmVoid()">Confirm Void</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CALENDAR DATE PICKER -->
+  <div id="dpBackdrop" class="dp-backdrop hidden" onclick="closeDatePicker()"></div>
+  <div id="dpPopup" class="dp-popup hidden" role="dialog" aria-label="Date Picker">
+    <div class="dp-head">
+      <div class="dp-selects">
+        <select id="dpMonth" onchange="dpRender()"></select>
+        <select id="dpYear" onchange="dpRender()"></select>
+      </div>
+      <button type="button" class="dp-nav" onclick="dpStepMonth(-1)">‹</button>
+      <button type="button" class="dp-nav" onclick="dpStepMonth(1)">›</button>
+    </div>
+    <div class="dp-weekdays"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div>
+    <div id="dpDays" class="dp-days"></div>
+    <div class="dp-foot">
+      <button type="button" class="dp-clear" onclick="dpClear()">Clear</button>
+      <button type="button" class="dp-today" onclick="dpSelectToday()">Today</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // ======================================================
+    // GITHUB PAGES -> APPS SCRIPT JSON API BRIDGE
+    // ======================================================
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx4RsLIo3NOteP-2h3s9_-33E1-QrmxWltz3TabC4vI1UlSnnYVrD93VtjhGkEoYtI6bA/exec';
+
+    async function callApi(action, extraData = {}) {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // prevents CORS preflight
+        body: JSON.stringify({ action, ...extraData })
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (data && data.error) {
+        throw new Error(data.message || 'Server error occurred.');
+      }
+      return data;
+    }
+
+    const STATE = {
+      pin: '',
+      user: null,
+      serverToday: '',
+      meta: { statuses: [], aiTypes: [], timeList: [], causes: [], boars: [], sows: [] },
+      currentSow: null,
+      editingTransNo: null,
+      isNewAi: false,
+      aiChecks: { 1: false, 2: false, 3: false },
+      photoBase64: '',
+      photoName: '',
+      voidTransNo: null,
+      pmRows: []
+    };
+
+    // ======================================================
+    // PIGLET MORTALITY (MULTI-ENTRY)
+    // ======================================================
+    function openPigletMortForm() {
+      STATE.pmRows = [];
+      addPigletMortRow();
+      document.getElementById('pigletMortCard').classList.remove('hidden');
+      document.getElementById('pigletMortCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closePigletMortForm() {
+      STATE.pmRows = [];
+      document.getElementById('pmList').innerHTML = '';
+      document.getElementById('pigletMortCard').classList.add('hidden');
+    }
+
+    function addPigletMortRow() {
+      const id = Date.now() + '_' + Math.floor(Math.random() * 1000);
+      STATE.pmRows.push({ id: id, eartag: '', cause: '', photoBase64: '', photoName: '' });
+      renderPigletMortRows();
+    }
+
+    function removePigletMortRow(id) {
+      if (STATE.pmRows.length <= 1) { toast('At least one piglet row is needed.', 'err'); return; }
+      STATE.pmRows = STATE.pmRows.filter(r => r.id !== id);
+      renderPigletMortRows();
+    }
+
+    function updatePmField(id, field, val) {
+      const row = STATE.pmRows.find(r => r.id === id);
+      if (row) row[field] = val;
+    }
+
+    function onPmPhotoSelected(id, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const row = STATE.pmRows.find(r => r.id === id);
+      if (!row) return;
+      row.photoName = file.name;
+      const reader = new FileReader();
+      reader.onload = e => {
+        row.photoBase64 = e.target.result;
+        renderPigletMortRows();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPigletMortRows() {
+      const wrap = document.getElementById('pmList');
+      wrap.innerHTML = STATE.pmRows.map((r, idx) => `
+        <div class="pm-item">
+          <div class="pm-head">
+            <span>Piglet #${idx + 1}</span>
+            ${STATE.pmRows.length > 1 ? `<button type="button" class="btn btn-secondary btn-sm" style="padding:4px 10px;" onclick="removePigletMortRow('${r.id}')">✖ Remove</button>` : ''}
+          </div>
+          <label>Piglet Eartag (type manually)</label>
+          <input type="text" placeholder="Type piglet eartag..." value="${String(r.eartag || '').replace(/"/g, '&quot;')}" oninput="updatePmField('${r.id}', 'eartag', this.value)">
+          <label>Cause of Death</label>
+          <input type="text" list="causeList" placeholder="Pick cause of death..." value="${String(r.cause || '').replace(/"/g, '&quot;')}" oninput="updatePmField('${r.id}', 'cause', this.value)">
+          <div class="photo-box" style="margin-top:10px; padding:10px;">
+            <input id="pmFile_${r.id}" type="file" accept="image/*" capture="environment" class="hidden" onchange="onPmPhotoSelected('${r.id}', this)">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('pmFile_${r.id}').click()">📷 ${r.photoBase64 ? 'Change Photo' : 'Add Photo'}</button>
+            ${r.photoName ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${r.photoName}</div>` : ''}
+            ${r.photoBase64 ? `<img src="${r.photoBase64}" class="photo-preview" alt="Piglet preview">` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function submitPigletMortality() {
+      if (!STATE.pmRows.length) { toast('Add at least one piglet.', 'err'); return; }
+      for (let i = 0; i < STATE.pmRows.length; i++) {
+        const r = STATE.pmRows[i];
+        if (!String(r.eartag || '').trim()) { toast('Piglet #' + (i + 1) + ': please type eartag.', 'err'); return; }
+        if (!String(r.cause || '').trim()) { toast('Piglet #' + (i + 1) + ': please pick cause of death.', 'err'); return; }
+      }
+      setBtnBusy('savePmBtn', true);
+      try {
+        const res = await callApi('waSavePigletMortality', { pin: STATE.pin, entries: STATE.pmRows });
+        setBtnBusy('savePmBtn', false, '💾 Save All Piglets');
+        toast(res.message, 'ok');
+        closePigletMortForm();
+      } catch (e) {
+        setBtnBusy('savePmBtn', false, '💾 Save All Piglets');
+        toast((e && e.message) || 'Could not save. Please retry.', 'err');
+      }
+    }
+
+    // ======================================================
+    // DATE PICKER (WITH OPTIONAL 2-DAY CARETAKER LIMIT)
+    // ======================================================
+    const DP = {
+      targetId: null,
+      limit2Days: false,
+      viewYear: new Date().getFullYear(),
+      viewMonth: new Date().getMonth(),
+      months: ['January','February','March','April','May','June','July','August','September','October','November','December']
+    };
+
+    (function initDpSelects() {
+      const mSel = document.getElementById('dpMonth');
+      const ySel = document.getElementById('dpYear');
+      mSel.innerHTML = DP.months.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+      const curY = new Date().getFullYear();
+      let yHtml = '';
+      for (let y = curY - 10; y <= curY + 5; y++) yHtml += `<option value="${y}">${y}</option>`;
+      ySel.innerHTML = yHtml;
+    })();
+
+    function parseMMDDYYYY(str) {
+      if (!str) return null;
+      const m = String(str).trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (!m) return null;
+      const dt = new Date(Number(m[3]), Number(m[1]) - 1, Number(m[2]));
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function fmtMMDDYYYY(dt) {
+      return String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0') + '-' + dt.getFullYear();
+    }
+
+    function getTodayDate() {
+      const p = parseMMDDYYYY(STATE.serverToday);
+      if (p) return new Date(p.getFullYear(), p.getMonth(), p.getDate());
+      const d = new Date();
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function isAllowedCaretakerDate(dt) {
+      const today = getTodayDate();
+      const min = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 2);
+      return dt >= min && dt <= today;
+    }
+
+    function openDatePicker(inputId, limit2Days) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      DP.targetId = inputId;
+      DP.limit2Days = Boolean(limit2Days);
+
+      const base = parseMMDDYYYY(inp.value) || getTodayDate();
+      DP.viewYear = base.getFullYear();
+      DP.viewMonth = base.getMonth();
+      dpRender();
+
+      const popup = document.getElementById('dpPopup');
+      const backdrop = document.getElementById('dpBackdrop');
+      popup.classList.remove('hidden');
+      backdrop.classList.remove('hidden');
+
+      if (window.innerWidth <= 560) {
+        popup.style.left = '50%';
+        popup.style.top = '50%';
+        popup.style.transform = 'translate(-50%, -50%)';
+      } else {
+        const rect = inp.getBoundingClientRect();
+        popup.style.transform = 'none';
+        let left = rect.left;
+        if (left + 310 > window.innerWidth - 12) left = window.innerWidth - 318;
+        if (left < 12) left = 12;
+        let top = rect.bottom + 6;
+        if (top + 340 > window.innerHeight) top = Math.max(12, rect.top - 346);
+        popup.style.left = left + 'px';
+        popup.style.top = top + 'px';
+      }
+    }
+
+    function closeDatePicker() {
+      document.getElementById('dpPopup').classList.add('hidden');
+      document.getElementById('dpBackdrop').classList.add('hidden');
+      DP.targetId = null;
+    }
+
+    function dpStepMonth(delta) {
+      let m = Number(document.getElementById('dpMonth').value) + delta;
+      let y = Number(document.getElementById('dpYear').value);
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      DP.viewMonth = m;
+      DP.viewYear = y;
+      dpRender(true);
+    }
+
+    function dpRender(fromStep) {
+      const mSel = document.getElementById('dpMonth');
+      const ySel = document.getElementById('dpYear');
+      if (!fromStep) {
+        DP.viewMonth = Number(mSel.value);
+        DP.viewYear = Number(ySel.value);
+      } else {
+        mSel.value = String(DP.viewMonth);
+        ySel.value = String(DP.viewYear);
+      }
+
+      const inp = DP.targetId ? document.getElementById(DP.targetId) : null;
+      const selected = inp ? parseMMDDYYYY(inp.value) : null;
+      const today = getTodayDate();
+
+      const firstDay = new Date(DP.viewYear, DP.viewMonth, 1).getDay();
+      const daysInMonth = new Date(DP.viewYear, DP.viewMonth + 1, 0).getDate();
+      const daysInPrev = new Date(DP.viewYear, DP.viewMonth, 0).getDate();
+
+      let html = '';
+      for (let i = firstDay - 1; i >= 0; i--) {
+        const d = daysInPrev - i;
+        const dt = new Date(DP.viewYear, DP.viewMonth - 1, d);
+        const dis = DP.limit2Days && !isAllowedCaretakerDate(dt) ? 'disabled' : '';
+        html += `<button type="button" class="dp-day other" ${dis} onclick="dpPick(${dt.getFullYear()}, ${dt.getMonth()}, ${dt.getDate()})">${d}</button>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(DP.viewYear, DP.viewMonth, d);
+        const isToday = dt.getTime() === today.getTime();
+        const isSel = selected && dt.getTime() === selected.getTime();
+        const dis = DP.limit2Days && !isAllowedCaretakerDate(dt) ? 'disabled' : '';
+        html += `<button type="button" class="dp-day ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" ${dis} onclick="dpPick(${dt.getFullYear()}, ${dt.getMonth()}, ${dt.getDate()})">${d}</button>`;
+      }
+      const rem = (7 - ((firstDay + daysInMonth) % 7)) % 7;
+      for (let d = 1; d <= rem; d++) {
+        const dt = new Date(DP.viewYear, DP.viewMonth + 1, d);
+        const dis = DP.limit2Days && !isAllowedCaretakerDate(dt) ? 'disabled' : '';
+        html += `<button type="button" class="dp-day other" ${dis} onclick="dpPick(${dt.getFullYear()}, ${dt.getMonth()}, ${dt.getDate()})">${d}</button>`;
+      }
+      document.getElementById('dpDays').innerHTML = html;
+    }
+
+    function dpPick(y, m, d) {
+      const inp = DP.targetId ? document.getElementById(DP.targetId) : null;
+      if (!inp) return;
+      const dt = new Date(y, m, d);
+      if (DP.limit2Days && !isAllowedCaretakerDate(dt)) {
+        toast('Date can only be up to 2 days back.', 'err');
+        return;
+      }
+      inp.value = fmtMMDDYYYY(dt);
+      inp.dispatchEvent(new Event('change'));
+      closeDatePicker();
+    }
+
+    function dpSelectToday() {
+      const t = getTodayDate();
+      dpPick(t.getFullYear(), t.getMonth(), t.getDate());
+    }
+
+    function dpClear() {
+      const inp = DP.targetId ? document.getElementById(DP.targetId) : null;
+      if (inp) { inp.value = ''; inp.dispatchEvent(new Event('change')); }
+      closeDatePicker();
+    }
+
+    document.addEventListener('blur', e => {
+      if (e.target && e.target.classList && e.target.classList.contains('dp-input')) {
+        const parsed = parseMMDDYYYY(e.target.value);
+        if (parsed) {
+          if (e.target.classList.contains('dp-limited') && !isAllowedCaretakerDate(parsed)) {
+            toast('Only today or up to 2 days back is allowed.', 'err');
+            e.target.value = fmtMMDDYYYY(getTodayDate());
+            return;
+          }
+          e.target.value = fmtMMDDYYYY(parsed);
+        }
+      }
+    }, true);
+
+    // ======================================================
+    // SOW PHOTO HANDLER
+    // ======================================================
+    function resetPhoto() {
+      STATE.photoBase64 = '';
+      STATE.photoName = '';
+      document.getElementById('photoInput').value = '';
+      document.getElementById('photoStatus').textContent = '';
+      document.getElementById('photoPreview').classList.add('hidden');
+    }
+
+    function onPhotoSelected(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      STATE.photoName = file.name;
+      const reader = new FileReader();
+      reader.onload = e => {
+        STATE.photoBase64 = e.target.result;
+        const img = document.getElementById('photoPreview');
+        img.src = STATE.photoBase64;
+        img.classList.remove('hidden');
+        document.getElementById('photoStatus').textContent = 'Ready to upload: ' + file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ======================================================
+    // CORE UI & BACKGROUND CACHING
+    // ======================================================
+    function toast(msg, type) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast ' + (type || '');
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function setBtnBusy(id, busy, label) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      if (busy) {
+        btn.dataset.orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Please wait...';
+      } else {
+        btn.disabled = false;
+        btn.innerHTML = label || btn.dataset.orig || 'OK';
+      }
+    }
+
+    function todayMMDDYYYY() { return fmtMMDDYYYY(getTodayDate()); }
+
+    function fillTimeSelect(id, val) {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      const list = STATE.meta.timeList || [];
+      let opts = '<option value="">-- Pick Time --</option>' + list.map(t => `<option value="${t}">${t}</option>`).join('');
+      if (val && list.indexOf(val) === -1) opts += `<option value="${val}">${val}</option>`;
+      sel.innerHTML = opts;
+      sel.value = val || '';
+    }
+
+    function applyMetaToDom(meta) {
+      STATE.meta = meta || STATE.meta;
+      document.getElementById('sowTagList').innerHTML = (STATE.meta.sows || []).map(s => `<option value="${s.repTag}">ID: ${s.permId}</option>`).join('');
+      document.getElementById('boarList').innerHTML = (STATE.meta.boars || []).map(b => `<option value="${b}">`).join('');
+      document.getElementById('fStatus').innerHTML = '<option value="">-- Pick Status --</option>' + (STATE.meta.statuses || []).map(s => `<option value="${s}">${s}</option>`).join('');
+      document.getElementById('fType').innerHTML = '<option value="">-- Pick Type --</option>' + (STATE.meta.aiTypes || []).map(t => `<option value="${t.type}">${t.type}</option>`).join('');
+      document.getElementById('causeList').innerHTML = (STATE.meta.causes || []).map(c => `<option value="${c}">`).join('');
+      fillTimeSelect('fTime1', document.getElementById('fTime1').value || '');
+      fillTimeSelect('fTime2', document.getElementById('fTime2').value || '');
+      fillTimeSelect('fTime3', document.getElementById('fTime3').value || '');
+    }
+
+    async function preloadMasterInBackground() {
+      const u = STATE.user;
+      const storageKey = 'fc_meta_v6_' + u.department + '_' + u.role;
+      const pill = document.getElementById('cacheStatus');
+
+      try {
+        const cached = sessionStorage.getItem(storageKey);
+        if (cached) {
+          applyMetaToDom(JSON.parse(cached));
+          pill.textContent = 'Ready';
+          pill.classList.remove('hidden');
+          setTimeout(() => pill.classList.add('hidden'), 1500);
+          return;
+        }
+      } catch (e) {}
+
+      pill.textContent = 'Syncing...';
+      pill.classList.remove('hidden');
+
+      try {
+        const meta = await callApi('waGetMasterData', { pin: STATE.pin });
+        applyMetaToDom(meta);
+        try { sessionStorage.setItem(storageKey, JSON.stringify(meta)); } catch (e) {}
+        pill.textContent = 'Ready';
+        setTimeout(() => pill.classList.add('hidden'), 1500);
+      } catch (e) {
+        pill.textContent = 'Tap Find again';
+      }
+    }
+
+    async function doLogin() {
+      const pin = document.getElementById('pinInput').value.trim();
+      const err = document.getElementById('loginErr');
+      err.textContent = '';
+      if (!/^\d{6}$/.test(pin)) {
+        err.textContent = 'Please type 6 numbers.';
+        return;
+      }
+      setBtnBusy('loginBtn', true);
+      try {
+        const res = await callApi('waLogin', { pin: pin });
+        setBtnBusy('loginBtn', false, '🚪 Enter App');
+        STATE.pin = pin;
+        STATE.user = res.user;
+        STATE.serverToday = res.serverToday || '';
+        initApp();
+      } catch (e) {
+        setBtnBusy('loginBtn', false, '🚪 Enter App');
+        err.textContent = (e && e.message) ? e.message : 'Cannot connect. Try again.';
+      }
+    }
+
+    function logout() {
+      STATE.pin = '';
+      STATE.user = null;
+      STATE.currentSow = null;
+      closeDatePicker();
+      resetPhoto();
+      closePigletMortForm();
+      document.getElementById('pinInput').value = '';
+      document.getElementById('loginErr').textContent = '';
+      document.getElementById('topbar').classList.add('hidden');
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    function initApp() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('topbar').classList.remove('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+
+      const u = STATE.user;
+      document.getElementById('userBadge').textContent = u.name + ' • ' + u.department;
+
+      const isFarrCaretaker = (u.role === 'CARETAKER' && u.department === 'FARROWING');
+      document.getElementById('pigletMortBtnCard').classList.toggle('hidden', !isFarrCaretaker);
+      document.getElementById('pigletMortCard').classList.add('hidden');
+
+      const today = todayMMDDYYYY();
+      if (!document.getElementById('rStart').value) document.getElementById('rStart').value = today;
+      if (!document.getElementById('rEnd').value) document.getElementById('rEnd').value = today;
+
+      const isReportRole = (u.role !== 'CARETAKER') || (u.department === 'NURSERY' || u.department === 'GROWER' || u.department === 'GILT');
+      const reportCard = document.getElementById('reportCard');
+      if (isReportRole) {
+        reportCard.classList.remove('hidden');
+        document.getElementById('reportTitle').textContent = u.role === 'FEED MILL' ? '🌾 Feed Mill — Population' :
+          u.role === 'OWNER' ? '📊 Farm Owner Summary' :
+          u.role === 'ADMIN' ? '🛡️ Admin Audit & Void' :
+          ('📊 ' + u.department + ' Report');
+        document.getElementById('rCaretakerWrap').classList.toggle('hidden', u.role !== 'ADMIN');
+        loadReport();
+      } else {
+        reportCard.classList.add('hidden');
+      }
+
+      document.getElementById('formCard').classList.add('hidden');
+      document.getElementById('historyCard').classList.add('hidden');
+      document.getElementById('sowIdentity').classList.add('hidden');
+
+      preloadMasterInBackground();
+    }
+
+    async function searchSow() {
+      const q = document.getElementById('tagSearch').value.trim();
+      if (!q) { toast('Please type a sow tag first.', 'err'); return; }
+      setBtnBusy('searchBtn', true);
+      try {
+        const res = await callApi('waSearchSow', { pin: STATE.pin, queryTag: q });
+        setBtnBusy('searchBtn', false, 'Find');
+        STATE.currentSow = res;
+        document.getElementById('idRepTag').textContent = res.repTag;
+        document.getElementById('idPermId').textContent = res.permId;
+        document.getElementById('sowIdentity').classList.remove('hidden');
+
+        const canNewAi = STATE.user.role === 'CARETAKER' && STATE.user.department === 'BREEDING';
+        document.getElementById('newAiBtn').classList.toggle('hidden', !canNewAi);
+
+        renderHistory(res.records);
+      } catch (e) {
+        setBtnBusy('searchBtn', false, 'Find');
+        toast((e && e.message) || 'Could not find sow.', 'err');
+      }
+    }
+
+    function renderHistory(records) {
+      const card = document.getElementById('historyCard');
+      const list = document.getElementById('historyList');
+      document.getElementById('histCount').textContent = records.length;
+      card.classList.remove('hidden');
+
+      if (!records.length) {
+        list.innerHTML = '<div style="color:var(--muted); text-align:center; padding:12px;">No records yet for this sow.</div>';
+        return;
+      }
+
+      const canEdit = STATE.user.role === 'CARETAKER' && (STATE.user.department === 'BREEDING' || STATE.user.department === 'FARROWING');
+      const canVoid = STATE.user.role === 'ADMIN';
+
+      list.innerHTML = records.map((rec, idx) => {
+        const isVoid = Boolean(rec.timeVoid);
+        const badge = isVoid ? `<span class="badge badge-void">VOID</span>` : `<span class="badge badge-ok">${rec.status || 'OK'}</span>`;
+        const editBtn = (!isVoid && canEdit) ? `<button class="btn btn-secondary btn-sm" onclick="openEditForm(${idx})">✏️ Edit</button>` : '';
+        const voidBtn = (!isVoid && canVoid) ? `<button class="btn btn-danger btn-sm" onclick="openVoidModal('${rec.transNo}')">Void</button>` : '';
+        const pBreed = rec.photoBreeding ? `<a class="photo-link" href="${rec.photoBreeding}" target="_blank">📷 Breeding Photo</a>` : '';
+        const pFarr = rec.photoFarrowing ? `<a class="photo-link" href="${rec.photoFarrowing}" target="_blank">📷 Farrowing Photo</a>` : '';
+
+        return `
+          <div class="hist-item ${isVoid ? 'voided' : ''}">
+            <div class="hist-head" onclick="document.getElementById('hb_${idx}').classList.toggle('hidden')">
+              <div>
+                <strong>Parity ${rec.parity !== '' ? rec.parity : '-'}</strong> • ${rec.date || rec.bred1 || rec.fwed || '-'}
+                <div style="font-size:12px; color:var(--muted);">📍 ${rec.bldg || '-'}-${rec.row || '-'}-${rec.pen || '-'}</div>
+              </div>
+              ${badge}
+            </div>
+            <div id="hb_${idx}" class="hist-body ${idx === 0 ? '' : 'hidden'}">
+              <div style="margin-top:8px;"><strong>A.I. Info:</strong></div>
+              <div style="color:var(--muted); font-size:12px;">
+                1st: ${rec.bred1 || '-'} ${rec.time1 || ''} | Boar: ${rec.boar1 || '-'} | By: ${rec.bredBy1 || '-'}<br>
+                2nd: ${rec.bred2 || '-'} ${rec.time2 || ''} | Boar: ${rec.boar2 || '-'} | By: ${rec.bredBy2 || '-'}<br>
+                3rd: ${rec.bred3 || '-'} ${rec.time3 || ''} | Boar: ${rec.boar3 || '-'} | By: ${rec.bredBy3 || '-'}
+              </div>
+              <div style="margin-top:8px;"><strong>Farrowing:</strong></div>
+              <div style="color:var(--muted); font-size:12px;">
+                F'wed: ${rec.fwed || '-'} (ISO ${rec.isoWeek || '-'}) | W'ned: ${rec.wned || '-'}<br>
+                Norm: ${rec.norm !== '' ? rec.norm : '-'} | Abn: ${rec.abn !== '' ? rec.abn : '-'} | SB: ${rec.sb !== '' ? rec.sb : '-'} | MF: ${rec.mf !== '' ? rec.mf : '-'} | GM: ${rec.gm !== '' ? rec.gm : '-'} | Qty W'ned: ${rec.qtyWned !== '' ? rec.qtyWned : '-'}
+              </div>
+              ${(pBreed || pFarr) ? `<div style="margin-top:6px;">${pBreed}${pFarr}</div>` : ''}
+              ${isVoid ? `<div style="margin-top:8px; color:var(--danger); font-size:12px;"><strong>Voided:</strong> ${rec.timeVoid} — ${rec.voidReason}</div>` : ''}
+              <div class="btn-row">${editBtn}${voidBtn}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function selectParityChoice(mode) {
+      const latest = Number((STATE.currentSow && STATE.currentSow.latestParity) || 0);
+      const val = mode === 'plus' ? latest + 1 : latest;
+      document.getElementById('fParity').value = val;
+      document.getElementById('pBtnSame').classList.toggle('active', mode === 'same');
+      document.getElementById('pBtnPlus').classList.toggle('active', mode === 'plus');
+    }
+
+    function toggleAi(num) {
+      STATE.aiChecks[num] = !STATE.aiChecks[num];
+      document.getElementById('pillAi' + num).classList.toggle('active', STATE.aiChecks[num]);
+      document.getElementById('boxAi' + num).classList.toggle('hidden', !STATE.aiChecks[num]);
+    }
+
+    function setAiState(num, on) {
+      STATE.aiChecks[num] = on;
+      document.getElementById('pillAi' + num).classList.toggle('active', on);
+      document.getElementById('boxAi' + num).classList.toggle('hidden', !on);
+    }
+
+    function recalcAiHints() {
+      const h2 = document.getElementById('hintAi2');
+      const h3 = document.getElementById('hintAi3');
+      h2.classList.add('hidden');
+      h3.classList.add('hidden');
+
+      const typeName = document.getElementById('fType').value;
+      const b1 = document.getElementById('fBred1').value.trim();
+      const t1 = document.getElementById('fTime1').value.trim();
+      const meta = (STATE.meta.aiTypes || []).find(t => t.type === typeName);
+      if (!meta || !b1) return;
+
+      const parsed = parseMMDDYYYY(b1);
+      if (!parsed) return;
+      const base = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate(), 6, 0, 0);
+      if (t1) {
+        const tm = t1.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        if (tm) {
+          let h = Number(tm[1]);
+          if (tm[3].toUpperCase() === 'PM' && h < 12) h += 12;
+          if (tm[3].toUpperCase() === 'AM' && h === 12) h = 0;
+          base.setHours(h, Number(tm[2]), 0, 0);
+        }
+      }
+      const fmtT = dt => {
+        let h = dt.getHours();
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return '~' + h + ':' + String(dt.getMinutes()).padStart(2, '0') + ' ' + ampm;
+      };
+
+      if (meta.secondHrs > 0) {
+        const d2 = new Date(base.getTime() + meta.secondHrs * 3600000);
+        h2.textContent = `Guide only: ${fmtMMDDYYYY(d2)} ${fmtT(d2)}`;
+        h2.classList.remove('hidden');
+      }
+      if (meta.thirdHrs > 0) {
+        const d3 = new Date(base.getTime() + meta.thirdHrs * 3600000);
+        h3.textContent = `Guide only: ${fmtMMDDYYYY(d3)} ${fmtT(d3)}`;
+        h3.classList.remove('hidden');
+      }
+    }
+
+    function openNewAiForm() {
+      STATE.isNewAi = true;
+      STATE.editingTransNo = null;
+      resetPhoto();
+
+      document.getElementById('formTitle').textContent = '➕ New A.I.';
+      document.getElementById('fStatus').value = 'Bred';
+      document.getElementById('fDate').value = todayMMDDYYYY();
+      document.getElementById('fBldg').value = '';
+      document.getElementById('fRow').value = '';
+      document.getElementById('fPen').value = '';
+      document.getElementById('fCause').value = '';
+      document.getElementById('fType').value = '';
+      document.getElementById('fHeatDate').value = '';
+
+      const latest = Number(STATE.currentSow.latestParity || 0);
+      document.getElementById('pBtnSame').textContent = 'Same: ' + latest;
+      document.getElementById('pBtnPlus').textContent = 'Next: ' + (latest + 1);
+      document.getElementById('parityPickWrap').classList.remove('hidden');
+      document.getElementById('parityLockNote').textContent = '(pick same or +1 only)';
+      selectParityChoice('plus');
+
+      ['1','2','3'].forEach(n => {
+        document.getElementById('fBoar' + n).value = '';
+        document.getElementById('fBred' + n).value = n === '1' ? todayMMDDYYYY() : '';
+        fillTimeSelect('fTime' + n, '');
+      });
+      setAiState(1, true);
+      setAiState(2, false);
+      setAiState(3, false);
+      recalcAiHints();
+
+      document.getElementById('breedingSection').classList.remove('hidden');
+      document.getElementById('farrowingSection').classList.add('hidden');
+      document.getElementById('formCard').classList.remove('hidden');
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openEditForm(idx) {
+      const rec = STATE.currentSow.records[idx];
+      STATE.isNewAi = false;
+      STATE.editingTransNo = rec.transNo;
+      resetPhoto();
+
+      document.getElementById('formTitle').textContent = '✏️ Edit Parity ' + (rec.parity !== '' ? rec.parity : '-');
+      document.getElementById('fStatus').value = rec.status;
+      document.getElementById('fDate').value = rec.date;
+      document.getElementById('fBldg').value = rec.bldg;
+      document.getElementById('fRow').value = rec.row;
+      document.getElementById('fPen').value = rec.pen;
+      document.getElementById('fParity').value = rec.parity;
+      document.getElementById('parityPickWrap').classList.add('hidden');
+      document.getElementById('parityLockNote').textContent = '🔒 Locked';
+      document.getElementById('fCause').value = rec.causeOfDeath;
+
+      const isBreeding = STATE.user.department === 'BREEDING';
+      document.getElementById('breedingSection').classList.toggle('hidden', !isBreeding);
+      document.getElementById('farrowingSection').classList.toggle('hidden', isBreeding);
+
+      if (isBreeding) {
+        document.getElementById('fType').value = rec.type;
+        document.getElementById('fHeatDate').value = rec.heatDate;
+        ['1','2','3'].forEach(n => {
+          document.getElementById('fBoar' + n).value = rec['boar' + n] || '';
+          document.getElementById('fBred' + n).value = rec['bred' + n] || '';
+          fillTimeSelect('fTime' + n, rec['time' + n] || '');
+        });
+        setAiState(1, false);
+        setAiState(2, false);
+        setAiState(3, false);
+        recalcAiHints();
+      } else {
+        document.getElementById('fFwed').value = rec.fwed;
+        document.getElementById('fWned').value = rec.wned;
+        document.getElementById('fNorm').value = rec.norm;
+        document.getElementById('fAbn').value = rec.abn;
+        document.getElementById('fSb').value = rec.sb;
+        document.getElementById('fMf').value = rec.mf;
+        document.getElementById('fGm').value = rec.gm;
+        document.getElementById('fQtyWned').value = rec.qtyWned;
+      }
+
+      document.getElementById('formCard').classList.remove('hidden');
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeForm() {
+      closeDatePicker();
+      resetPhoto();
+      document.getElementById('formCard').classList.add('hidden');
+    }
+
+    async function submitMovement() {
+      const payload = {
+        isNew: STATE.isNewAi,
+        transNo: STATE.editingTransNo,
+        permId: STATE.currentSow.permId,
+        status: document.getElementById('fStatus').value,
+        date: document.getElementById('fDate').value,
+        bldg: document.getElementById('fBldg').value,
+        row: document.getElementById('fRow').value,
+        pen: document.getElementById('fPen').value,
+        parity: document.getElementById('fParity').value,
+        causeOfDeath: document.getElementById('fCause').value,
+        photoBase64: STATE.photoBase64,
+        photoName: STATE.photoName
+      };
+
+      if (STATE.user.department === 'BREEDING') {
+        payload.type = document.getElementById('fType').value;
+        payload.heatDate = document.getElementById('fHeatDate').value;
+        payload.doAi1 = STATE.aiChecks[1];
+        payload.doAi2 = STATE.aiChecks[2];
+        payload.doAi3 = STATE.aiChecks[3];
+        payload.boar1 = document.getElementById('fBoar1').value;
+        payload.bred1 = document.getElementById('fBred1').value;
+        payload.time1 = document.getElementById('fTime1').value;
+        payload.boar2 = document.getElementById('fBoar2').value;
+        payload.bred2 = document.getElementById('fBred2').value;
+        payload.time2 = document.getElementById('fTime2').value;
+        payload.boar3 = document.getElementById('fBoar3').value;
+        payload.bred3 = document.getElementById('fBred3').value;
+        payload.time3 = document.getElementById('fTime3').value;
+      } else {
+        payload.fwed = document.getElementById('fFwed').value;
+        payload.wned = document.getElementById('fWned').value;
+        payload.norm = document.getElementById('fNorm').value;
+        payload.abn = document.getElementById('fAbn').value;
+        payload.sb = document.getElementById('fSb').value;
+        payload.mf = document.getElementById('fMf').value;
+        payload.gm = document.getElementById('fGm').value;
+        payload.qtyWned = document.getElementById('fQtyWned').value;
+        payload.farrowedByStamp = document.getElementById('fStampFarrowedBy').checked;
+      }
+
+      setBtnBusy('saveBtn', true);
+      try {
+        const res = await callApi('waSaveMovement', { pin: STATE.pin, payload: payload });
+        setBtnBusy('saveBtn', false, '💾 Save Now');
+        toast(res.message, 'ok');
+        closeForm();
+        searchSow();
+      } catch (e) {
+        setBtnBusy('saveBtn', false, '💾 Save Now');
+        toast((e && e.message) || 'Could not save. Please retry.', 'err');
+      }
+    }
+
+    function openVoidModal(transNo) {
+      STATE.voidTransNo = transNo;
+      document.getElementById('voidReason').value = '';
+      document.getElementById('voidModal').classList.remove('hidden');
+    }
+
+    function closeVoidModal() {
+      STATE.voidTransNo = null;
+      document.getElementById('voidModal').classList.add('hidden');
+    }
+
+    async function confirmVoid() {
+      const reason = document.getElementById('voidReason').value.trim();
+      if (!reason) { toast('Please type a reason.', 'err'); return; }
+      setBtnBusy('confirmVoidBtn', true);
+      try {
+        const res = await callApi('waAdminVoid', { pin: STATE.pin, transNo: STATE.voidTransNo, reason: reason });
+        setBtnBusy('confirmVoidBtn', false, 'Confirm Void');
+        closeVoidModal();
+        toast(res.message, 'ok');
+        if (STATE.currentSow) searchSow();
+        if (!document.getElementById('reportCard').classList.contains('hidden')) loadReport();
+      } catch (e) {
+        setBtnBusy('confirmVoidBtn', false, 'Confirm Void');
+        toast((e && e.message) || 'Void failed.', 'err');
+      }
+    }
+
+    async function loadReport() {
+      const filters = {
+        startDate: document.getElementById('rStart').value.trim(),
+        endDate: document.getElementById('rEnd').value.trim(),
+        isoWeek: document.getElementById('rIso').value.trim(),
+        caretaker: document.getElementById('rCaretaker').value.trim()
+      };
+      setBtnBusy('loadReportBtn', true);
+      try {
+        const res = await callApi('waGetReport', { pin: STATE.pin, filters: filters });
+        setBtnBusy('loadReportBtn', false, 'Show Report');
+        const s = res.summary;
+        document.getElementById('kpiArea').innerHTML = `
+          <div class="kpi"><div class="val">${s.active.toLocaleString()}</div><div class="lbl">Active</div></div>
+          <div class="kpi"><div class="val">${s.norm.toLocaleString()}</div><div class="lbl">Norm. Born</div></div>
+          <div class="kpi"><div class="val">${s.wned.toLocaleString()}</div><div class="lbl">Qty W'ned</div></div>
+        `;
+
+        const isFeedMill = STATE.user.role === 'FEED MILL';
+        document.getElementById('feedMillArea').classList.toggle('hidden', !isFeedMill);
+        if (isFeedMill) {
+          const tb = document.querySelector('#feedMillTable tbody');
+          tb.innerHTML = res.bldgSummary.map(b => `<tr><td>${b.bldg}</td><td>${b.row}</td><td>${b.pen}</td><td><strong>${b.count.toLocaleString()}</strong></td></tr>`).join('') || '<tr><td colspan="4">No data</td></tr>';
+        }
+
+        const thead = document.querySelector('#reportTable thead');
+        const tbody = document.querySelector('#reportTable tbody');
+        thead.innerHTML = '<tr><th>Perm ID</th><th>Status</th><th>Date</th><th>Loc</th><th>ISO</th><th>Norm</th><th>W\'ned</th>' + (STATE.user.role === 'ADMIN' ? '<th>Action</th>' : '') + '</tr>';
+        tbody.innerHTML = res.rows.map(r => `
+          <tr style="${r.timeVoid ? 'opacity:0.55; text-decoration:line-through;' : ''}">
+            <td>${r.permId}</td>
+            <td>${r.timeVoid ? 'VOID' : r.status}</td>
+            <td>${r.fwed || r.date || r.bred1}</td>
+            <td>${r.bldg}-${r.row}-${r.pen}</td>
+            <td>${r.isoWeek}</td>
+            <td>${r.norm}</td>
+            <td>${r.qtyWned}</td>
+            ${STATE.user.role === 'ADMIN' ? `<td>${r.timeVoid ? '' : `<button class="btn btn-danger btn-sm" onclick="openVoidModal('${r.transNo}')">Void</button>`}</td>` : ''}
+          </tr>`).join('') || '<tr><td colspan="8">No records match filter.</td></tr>';
+      } catch (e) {
+        setBtnBusy('loadReportBtn', false, 'Show Report');
+        toast((e && e.message) || 'Could not load report.', 'err');
+      }
+    }
+  </script>
+</body>
+</html>
