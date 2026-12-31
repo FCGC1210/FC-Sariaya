@@ -188,7 +188,7 @@
       <div id="loginErr" style="color:var(--danger); font-size:13px; font-weight:700; min-height:20px; margin-bottom:8px;"></div>
       <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">🚪 Enter App</button>
     </div>
-    <div class="footer">FC Sariaya • v1.9</div>
+    <div class="footer">FC Sariaya • v2.0</div>
   </div>
 
   <!-- MAIN APP -->
@@ -458,7 +458,7 @@
       </div>
     </div>
 
-    <div class="footer">FC Sariaya Farm App • v1.9</div>
+    <div class="footer">FC Sariaya Farm App • v2.0</div>
   </div>
 
   <!-- ADMIN VOID MODAL -->
@@ -541,6 +541,7 @@
       currentSow: null,
       editingTransNo: null,
       isNewAi: false,
+      origDates: {}, // Stores original saved dates on Edit so unchanged older dates bypass 2-day rule
       aiChecks: { 1: false, 2: false, 3: false },
       photoBase64: '',
       photoName: '',
@@ -910,16 +911,19 @@
       closeDatePicker();
     }
 
+    // Allow unchanged original dates on blur; enforce 2-day rule only if changed
     document.addEventListener('blur', e => {
       if (e.target && e.target.classList && e.target.classList.contains('dp-input')) {
         const parsed = parseMMDDYYYY(e.target.value);
         if (parsed) {
-          if (e.target.classList.contains('dp-limited') && !isAllowedCaretakerDate(parsed)) {
+          const fmt = fmtMMDDYYYY(parsed);
+          const orig = (!STATE.isNewAi && STATE.origDates) ? (STATE.origDates[e.target.id] || '') : '';
+          if (e.target.classList.contains('dp-limited') && (!orig || fmt !== orig) && !isAllowedCaretakerDate(parsed)) {
             toast('Only today or up to 2 days back is allowed.', 'err');
-            e.target.value = fmtMMDDYYYY(getTodayDate());
+            e.target.value = orig || fmtMMDDYYYY(getTodayDate());
             return;
           }
-          e.target.value = fmtMMDDYYYY(parsed);
+          e.target.value = fmt;
         }
       }
     }, true);
@@ -998,7 +1002,7 @@
 
     async function preloadMasterInBackground() {
       const u = STATE.user;
-      const storageKey = 'fc_meta_v9_' + u.department + '_' + u.role;
+      const storageKey = 'fc_meta_v20_' + u.department + '_' + u.role;
       const pill = document.getElementById('cacheStatus');
 
       try {
@@ -1052,6 +1056,7 @@
       STATE.pin = '';
       STATE.user = null;
       STATE.currentSow = null;
+      STATE.origDates = {};
       closeDatePicker();
       closeListPicker();
       resetPhoto();
@@ -1207,7 +1212,6 @@
       document.getElementById('boxAi' + num).classList.toggle('hidden', !on);
     }
 
-    // Two-way validation warning: Weaned Date <-> Qty Weaned
     function checkWeanedWarn() {
       const wned = document.getElementById('fWned').value.trim();
       const qw = document.getElementById('fQtyWned').value.trim();
@@ -1271,6 +1275,7 @@
     function openNewAiForm() {
       STATE.isNewAi = true;
       STATE.editingTransNo = null;
+      STATE.origDates = {};
       resetPhoto();
 
       document.getElementById('formTitle').textContent = '➕ New A.I.';
@@ -1310,6 +1315,15 @@
       const rec = STATE.currentSow.records[idx];
       STATE.isNewAi = false;
       STATE.editingTransNo = rec.transNo;
+      STATE.origDates = {
+        fDate: rec.date || '',
+        fHeatDate: rec.heatDate || '',
+        fBred1: rec.bred1 || '',
+        fBred2: rec.bred2 || '',
+        fBred3: rec.bred3 || '',
+        fFwed: rec.fwed || '',
+        fWned: rec.wned || ''
+      };
       resetPhoto();
 
       document.getElementById('formTitle').textContent = '✏️ Edit Parity ' + (rec.parity !== '' ? rec.parity : '-');
