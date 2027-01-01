@@ -33,9 +33,9 @@
     .btn-logout { background: rgba(255,255,255,0.22); color: #fff; border: none; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
     /* Layout & Friendly Cards */
-    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
     .card { background: var(--card); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); border: 2px solid var(--border); }
-    .card-title { font-size: 17px; font-weight: 800; margin: 0 0 12px 0; color: var(--primary-dark); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title { font-size: 17px; font-weight: 800; margin: 0 0 12px 0; color: var(--primary-dark); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Login */
     .login-wrap { max-width: 380px; margin: 40px auto; padding: 16px; }
@@ -51,7 +51,11 @@
     input[readonly] { background: #eef2ee; color: #546e7a; font-weight: 700; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    @media (max-width: 500px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 520px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
 
     /* Big Friendly Buttons */
     .btn { width: 100%; padding: 14px 16px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; gap: 8px; transition: transform 0.08s, opacity 0.15s; }
@@ -59,8 +63,10 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 3px 0 #1b4332; }
     .btn-secondary { background: #eaf0ec; color: var(--primary-dark); }
+    .btn-sky { background: var(--sky); color: var(--sky-text); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 10px 14px; font-size: 13px; width: auto; border-radius: 12px; }
+    .btn-xs { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 10px; }
     .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
     /* Custom Searchable Dropdown Field Wrapper */
@@ -79,29 +85,56 @@
     .lp-list { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; padding: 6px; }
     .lp-item { width: 100%; text-align: left; background: #fff; border: none; border-bottom: 1px solid #eef2ee; padding: 13px 14px; border-radius: 10px; font-size: 15px; color: var(--text); cursor: pointer; display: flex; flex-direction: column; }
     .lp-item:hover, .lp-item:active { background: var(--accent); color: var(--primary-dark); }
+    .lp-item-custom { background: var(--sky); color: var(--sky-text); border: 2px dashed #64b5f6; margin-bottom: 6px; font-weight: 800; }
     .lp-item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .lp-empty { padding: 24px 14px; text-align: center; color: var(--muted); font-size: 14px; }
     .lp-foot { padding: 10px 14px; border-top: 1.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f8faf8; }
     .lp-count { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    /* Segmented Tabs / Mode Pills */
+    .seg-pills { display: flex; gap: 8px; margin: 10px 0; }
+    .seg-pill { flex: 1; padding: 12px 8px; border: 2.5px solid var(--border); border-radius: 14px; text-align: center; font-weight: 800; font-size: 14px; cursor: pointer; background: #fff; color: var(--text); user-select: none; }
+    .seg-pill.active { border-color: var(--primary); background: var(--accent); color: var(--primary-dark); }
+    .seg-pill.active-danger { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
 
     /* Parity Quick Pick Buttons */
     .parity-picks { display: flex; gap: 10px; margin-top: 6px; }
     .parity-btn { flex: 1; padding: 12px; border: 2.5px solid var(--border); border-radius: 14px; background: #fff; font-size: 16px; font-weight: 800; color: var(--primary-dark); cursor: pointer; text-align: center; }
     .parity-btn.active { background: var(--accent); border-color: var(--primary); }
 
+    /* Piglet Born Section */
+    .pb-panel { border: 2.5px solid #81c784; background: #f4fbf5; border-radius: 16px; padding: 14px; margin-top: 14px; }
+    .pb-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .pb-count-box { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 4px; text-align: center; }
+    .pb-count-box .n { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+    .pb-count-box .l { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pb-row { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .pb-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; color: var(--primary-dark); }
+    .gender-picks { display: flex; gap: 8px; }
+    .gender-btn { flex: 1; padding: 11px; border: 2px solid var(--border); border-radius: 12px; background: #fff; font-size: 15px; font-weight: 800; cursor: pointer; color: var(--text); }
+    .gender-btn.active-m { background: #e3f2fd; border-color: #1976d2; color: #0d47a1; }
+    .gender-btn.active-f { background: #fce4ec; border-color: #d81b60; color: #880e4f; }
+    .birth-locked-box { background: #eef4ef; border: 2px solid #a5d6a7; border-radius: 14px; padding: 12px; margin-top: 12px; }
+
+    /* Option B Weaning List */
+    .wean-panel { border: 2px solid #90caf9; background: #f3f9ff; border-radius: 14px; padding: 12px; margin-top: 12px; }
+    .wean-row { display: grid; grid-template-columns: auto 1fr 115px; gap: 10px; align-items: center; background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+    .wean-row input[type="checkbox"] { width: 22px; height: 22px; margin: 0; }
+
+    /* Search Piglet Cards */
+    .sp-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; background: #fff; }
+    .sp-card.dead { border-left: 6px solid var(--danger); background: #fff8f8; }
+    .sp-card.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(45,106,79,0.18); }
+    .sp-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f8faf8; padding: 10px; border-radius: 12px; font-size: 13px; margin: 8px 0; border: 1.5px solid var(--border); }
+
     /* Photo Upload Box */
     .photo-box { border: 2px dashed #81c784; background: #f1f8e9; border-radius: 14px; padding: 14px; text-align: center; margin-top: 14px; }
     .photo-preview { max-width: 100%; max-height: 200px; border-radius: 12px; margin-top: 10px; border: 2px solid var(--border); }
 
-    /* Piglet Mortality Row Card */
-    .pm-item { border: 2px solid #f5c6cb; background: #fffafa; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .pm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 800; color: var(--danger); }
-
-    /* Cache pill */
+    /* Cache pill & Warnings */
     .cache-pill { font-size: 11px; color: var(--primary-dark); background: var(--accent); padding: 4px 10px; border-radius: 99px; font-weight: 700; }
-
-    /* Warning Box */
-    .warn-note { font-size: 12px; color: var(--warn); background: var(--warn-bg); border: 1.5px solid #f59e0b; padding: 8px 10px; border-radius: 10px; margin-top: 8px; font-weight: 700; }
+    .warn-note { font-size: 12px; color: var(--warn); background: var(--warn-bg); border: 1.5px solid #f59e0b; padding: 9px 11px; border-radius: 10px; margin-top: 8px; font-weight: 700; }
+    .info-note { font-size: 12px; color: var(--sky-text); background: var(--sky); border: 1.5px solid #90caf9; padding: 9px 11px; border-radius: 10px; margin-top: 8px; font-weight: 700; }
 
     /* Dual Date Picker */
     .date-wrap { position: relative; display: flex; align-items: center; }
@@ -142,13 +175,18 @@
     .badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; }
     .badge-ok { background: var(--accent); color: var(--primary-dark); }
     .badge-void { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-sky { background: var(--sky); color: var(--sky-text); }
     .photo-link { display: inline-block; margin: 6px 6px 0 0; padding: 6px 10px; background: var(--sky); color: var(--sky-text); border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 12px; }
 
     /* KPI Grid & Tables */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .kpi { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; }
+    .kpi.kpi-alert { border-color: #f59e0b; background: var(--warn-bg); }
     .kpi .val { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
     .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+    .sub-card-title { font-size: 14px; font-weight: 800; color: var(--primary-dark); margin: 16px 0 8px; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
@@ -182,37 +220,63 @@
     <div class="card" style="text-align:center;">
       <div class="farm-emoji">🐖</div>
       <h2 style="margin:0 0 4px; color:var(--primary-dark);">FC Sariaya</h2>
-      <div style="font-size:14px; color:var(--muted); margin-bottom:14px;">Easy Sow Card App</div>
+      <div style="font-size:14px; color:var(--muted); margin-bottom:14px;">Easy Sow &amp; Piglet App</div>
       <label style="text-align:center;">Type your 6-Digit PIN</label>
       <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter') doLogin();">
       <div id="loginErr" style="color:var(--danger); font-size:13px; font-weight:700; min-height:20px; margin-bottom:8px;"></div>
       <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">🚪 Enter App</button>
     </div>
-    <div class="footer">FC Sariaya • v2.0</div>
+    <div class="footer">FC Sariaya • v2.1</div>
   </div>
 
   <!-- MAIN APP -->
   <div id="appView" class="container hidden">
 
-    <!-- FARROWING QUICK ACTION: PIGLET MORTALITY -->
-    <div id="pigletMortBtnCard" class="card hidden" style="padding:12px;">
-      <button type="button" class="btn btn-danger" onclick="openPigletMortForm()">🐷 Piglet Mortality (Add 1 or more)</button>
+    <!-- FARROWING QUICK ACTION: SEARCH PIGLET (REPLACES OLD PIGLET MORTALITY BUTTON) -->
+    <div id="searchPigletBtnCard" class="card hidden" style="padding:12px;">
+      <button type="button" class="btn btn-danger" onclick="openSearchPigletPanel()">🔍 Search Piglet (Mortality / Move)</button>
     </div>
 
-    <!-- PIGLET MORTALITY MULTI-ENTRY FORM -->
-    <div id="pigletMortCard" class="card hidden">
+    <!-- SEARCH PIGLET PANEL (BY EARTAG OR BY SOW — UPDATES PIGLET RECORD ONLY) -->
+    <div id="searchPigletCard" class="card hidden">
       <div class="card-title">
-        <span style="color:var(--danger);">🐷 Piglet Mortality</span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="closePigletMortForm()">Close</button>
+        <span>🔍 Search Piglet</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeSearchPigletPanel()">Close</button>
       </div>
-      <div id="pmList"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" onclick="addPigletMortRow()">➕ Add Another Piglet</button>
-        <button type="button" id="savePmBtn" class="btn btn-primary" onclick="submitPigletMortality()">💾 Save All Piglets</button>
+
+      <div class="seg-pills">
+        <div id="spTabEartag" class="seg-pill active" onclick="switchSpMode('eartag')">🏷️ By Eartag</div>
+        <div id="spTabSow" class="seg-pill" onclick="switchSpMode('sow')">🐖 By Sow</div>
+      </div>
+
+      <!-- MODE 1: BY EARTAG -->
+      <div id="spEartagBox">
+        <label>Pick from list OR type old Piglet System eartag</label>
+        <div style="display:flex; gap:8px;">
+          <div class="pick-wrap">
+            <input id="spEartagInput" type="text" placeholder="Tap to pick or type eartag..." readonly onclick="openListPicker('pigletTag', 'Pick or Type Piglet Eartag', 'spEartagInput')">
+            <button type="button" class="pick-arrow" onclick="openListPicker('pigletTag', 'Pick or Type Piglet Eartag', 'spEartagInput')">▼</button>
+          </div>
+          <button type="button" id="spFindTagBtn" class="btn btn-primary btn-sm" onclick="searchPigletByEartag()">Find</button>
+        </div>
+        <div id="spEartagResult" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- MODE 2: BY SOW (LATEST BDAY LITTER) -->
+      <div id="spSowBox" class="hidden">
+        <label>Pick Sow Ear Tag (loads latest farrowed piglets)</label>
+        <div style="display:flex; gap:8px;">
+          <div class="pick-wrap">
+            <input id="spSowInput" type="text" placeholder="Tap to pick Sow Tag..." readonly onclick="openListPicker('sow', 'Pick Sow Ear Tag', 'spSowInput')">
+            <button type="button" class="pick-arrow" onclick="openListPicker('sow', 'Pick Sow Ear Tag', 'spSowInput')">▼</button>
+          </div>
+          <button type="button" id="spFindSowBtn" class="btn btn-primary btn-sm" onclick="searchPigletsBySow()">Load</button>
+        </div>
+        <div id="spSowResult" style="margin-top:12px;"></div>
       </div>
     </div>
 
-    <!-- SEARCH BAR -->
+    <!-- SOW SEARCH BAR -->
     <div id="searchCard" class="card">
       <div class="card-title">
         <span>🔍 1. Find a Sow</span>
@@ -228,6 +292,7 @@
       <div id="sowIdentity" class="hidden" style="margin-top:12px; padding:12px; background:var(--accent); border-radius:14px; font-size:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
           🏷️ <strong id="idRepTag"></strong> &nbsp;•&nbsp; ID: <strong id="idPermId"></strong>
+          <span id="idSowType" class="badge badge-sky hidden" style="margin-left:6px;"></span>
         </div>
         <button id="newAiBtn" class="btn btn-primary btn-sm hidden" onclick="openNewAiForm()">➕ New A.I.</button>
       </div>
@@ -271,7 +336,7 @@
       </div>
 
       <div>
-        <label>Cause of Death (only if Dead/Out)</label>
+        <label>Cause of Death (only if Sow is Dead/Out)</label>
         <div class="pick-wrap">
           <input id="fCause" type="text" placeholder="Tap to pick cause (or leave blank)" readonly onclick="openListPicker('cause', 'Pick Cause of Death', 'fCause')">
           <button type="button" class="pick-arrow" onclick="openListPicker('cause', 'Pick Cause of Death', 'fCause')" title="Show all causes">▼</button>
@@ -368,35 +433,82 @@
         </div>
       </div>
 
-      <!-- FARROWING SECTION -->
+      <!-- FARROWING SECTION (NO GEN. MORT; PIGLET BORN + BIRTH LOCK + OPTION B WEANING) -->
       <div id="farrowingSection" class="hidden">
         <hr style="border:none; border-top:2px dashed var(--border); margin:16px 0;">
+
         <div class="grid-2">
           <div>
-            <label>Farrowed Date</label>
+            <label>Farrowed Date <span id="fwedLockBadge" class="hidden" style="color:var(--muted);">🔒 Locked</span></label>
             <div class="date-wrap">
               <input id="fFwed" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY">
-              <button type="button" class="cal-btn" onclick="openDatePicker('fFwed', true)">📅</button>
+              <button type="button" id="fFwedCalBtn" class="cal-btn" onclick="openDatePicker('fFwed', true)">📅</button>
             </div>
           </div>
           <div>
             <label>Weaned Date</label>
             <div class="date-wrap">
-              <input id="fWned" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY" onchange="checkWeanedWarn()">
+              <input id="fWned" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY" onchange="onWeanedDateChanged()">
               <button type="button" class="cal-btn" onclick="openDatePicker('fWned', true)">📅</button>
             </div>
           </div>
         </div>
-        <div class="grid-3">
-          <div><label>Normal</label><input id="fNorm" type="number" inputmode="numeric"></div>
-          <div><label>Abnormal</label><input id="fAbn" type="number" inputmode="numeric"></div>
-          <div><label>Stillborn</label><input id="fSb" type="number" inputmode="numeric"></div>
-          <div><label>Mummified</label><input id="fMf" type="number" inputmode="numeric"></div>
-          <div><label>Gen. Mort</label><input id="fGm" type="number" inputmode="numeric"></div>
-          <div><label>Qty Weaned</label><input id="fQtyWned" type="number" inputmode="numeric" oninput="checkWeanedWarn()"></div>
+
+        <!-- BIRTH LOCKED VIEW (WHEN ALREADY ENCODED) -->
+        <div id="birthLockedBox" class="birth-locked-box hidden">
+          <div style="font-weight:800; color:var(--primary-dark); font-size:14px; margin-bottom:6px;">🔒 Piglet Birth Counts (Locked)</div>
+          <div class="pb-counts" style="margin:0;">
+            <div class="pb-count-box"><div id="lkNorm" class="n">-</div><div class="l">Normal</div></div>
+            <div class="pb-count-box"><div id="lkAbn" class="n">-</div><div class="l">Abnormal</div></div>
+            <div class="pb-count-box"><div id="lkSb" class="n">-</div><div class="l">Stillborn</div></div>
+            <div class="pb-count-box"><div id="lkMf" class="n">-</div><div class="l">Mummified</div></div>
+          </div>
+          <div style="font-size:11px; color:var(--muted); margin-top:6px;">Birth counts are permanently locked once saved.</div>
         </div>
+
+        <!-- PIGLET BORN ENCODING PANEL (WHEN NOT YET LOCKED) -->
+        <div id="pigletBornBox" class="pb-panel hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--primary-dark); font-size:15px;">🐷 Piglet Born (Add 1 or more)</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-xs" onclick="addPigletBornRows(1)">➕ Add 1 Piglet</button>
+              <button type="button" class="btn btn-sky btn-xs" onclick="addPigletBornRows(5)">⚡ +5 Normal</button>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">Totals are auto-counted for the Sow Card and each piglet is saved to Piglet Record.</div>
+
+          <div class="pb-counts">
+            <div class="pb-count-box"><div id="pbCntNorm" class="n">0</div><div class="l">Normal</div></div>
+            <div class="pb-count-box"><div id="pbCntAbn" class="n">0</div><div class="l">Abnormal</div></div>
+            <div class="pb-count-box"><div id="pbCntSb" class="n">0</div><div class="l">Stillborn</div></div>
+            <div class="pb-count-box"><div id="pbCntMf" class="n">0</div><div class="l">Mummified</div></div>
+          </div>
+
+          <div id="pbList"></div>
+
+          <div id="pbBottomAdd" class="hidden" style="margin-top:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addPigletBornRows(1)">➕ Add Another Piglet</button>
+          </div>
+        </div>
+
+        <!-- OPTION B WEANING PANEL (FOR PARITIES WITH LINKED PIGLETS IN PIGLET RECORD) -->
+        <div id="optionBWeanBox" class="wean-panel hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <strong style="color:var(--sky-text); font-size:14px;">🍼 Weaning Weights (Surviving Piglets)</strong>
+            <span id="weanQtyBadge" class="badge badge-sky">Qty Weaned: 0</span>
+          </div>
+          <div id="weanHint" style="font-size:12px; color:var(--muted); margin-bottom:8px;">Enter Weaned Date above, then check each surviving piglet and enter its Weaned Wt. (kg).</div>
+          <div id="weanPigletList"></div>
+        </div>
+
+        <!-- LEGACY QTY WEANED (ONLY FOR OLDER PARITIES WITHOUT PIGLET RECORD ROWS) -->
+        <div id="legacyWeanBox" class="hidden" style="margin-top:10px;">
+          <label>Qty Weaned (Older parity without Piglet Record rows)</label>
+          <input id="fQtyWned" type="number" inputmode="numeric" oninput="checkWeanedWarn()">
+        </div>
+
         <div id="weanedWarn" class="warn-note hidden"></div>
-        <div style="font-size:12px; color:var(--muted); margin-top:8px;">✓ "Farrowed By" is automatically stamped with your logged-in name.</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:8px;">✓ "Farrowed By" is automatically stamped with your Full Name.</div>
       </div>
 
       <!-- PHOTO ATTACHMENT -->
@@ -419,7 +531,7 @@
       <div id="historyList"></div>
     </div>
 
-    <!-- REPORT / DASHBOARD VIEW -->
+    <!-- REPORT / ANALYTICS DASHBOARD VIEW -->
     <div id="reportCard" class="card hidden">
       <div class="card-title" id="reportTitle">📊 Report</div>
       <div class="grid-2">
@@ -448,17 +560,39 @@
 
       <div id="kpiArea" class="kpi-grid" style="margin-top:14px;"></div>
 
+      <!-- OWNER / FARROWING SUPERVISOR PIGLET LIFECYCLE & GENETICS ANALYTICS -->
+      <div id="pigletAnalyticsArea" class="hidden">
+        <div class="sub-card-title">🐷 Farrowing &amp; Piglet Lifecycle KPIs</div>
+        <div id="paKpiGrid" class="kpi-grid"></div>
+
+        <div id="paUntaggedWrap" class="hidden">
+          <div class="sub-card-title">🏷️ Live Piglets Waiting for Main Office Eartag</div>
+          <div class="table-wrap"><table id="paUntaggedTable"><thead><tr><th>Sow ID</th><th>Bday</th><th>Location</th><th>Live Untagged</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div id="paCrossWrap" class="hidden">
+          <div class="sub-card-title">🧬 Sow × Boar Genetic Performance</div>
+          <div class="table-wrap"><table id="paCrossTable"><thead><tr><th>Sow Type</th><th>Boar Type</th><th>Litters</th><th>Avg Liveborn</th><th>Avg Bday Wt.</th><th>Avg W'ned Wt.</th><th>Survival %</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div id="paCauseWrap" class="hidden">
+          <div class="sub-card-title">📉 Top Piglet Mortality Causes</div>
+          <div class="table-wrap"><table id="paCauseTable"><thead><tr><th>Cause of Death</th><th>Deaths</th><th>% Share</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
       <div id="feedMillArea" class="hidden" style="margin-top:12px;">
-        <div class="card-title" style="font-size:14px;">Population by Building / Row / Pen</div>
+        <div class="sub-card-title">🌾 Population by Building / Row / Pen</div>
         <div class="table-wrap"><table id="feedMillTable"><thead><tr><th>BLDG</th><th>ROW</th><th>PEN</th><th>HEADS</th></tr></thead><tbody></tbody></table></div>
       </div>
 
-      <div id="reportTableWrap" class="table-wrap" style="margin-top:12px;">
+      <div id="reportTableWrap" class="table-wrap" style="margin-top:14px;">
+        <div class="sub-card-title">📋 Sow Movements</div>
         <table id="reportTable"><thead></thead><tbody></tbody></table>
       </div>
     </div>
 
-    <div class="footer">FC Sariaya Farm App • v2.0</div>
+    <div class="footer">FC Sariaya Farm App • v2.1</div>
   </div>
 
   <!-- ADMIN VOID MODAL -->
@@ -537,32 +671,83 @@
       pin: '',
       user: null,
       serverToday: '',
-      meta: { statuses: [], aiTypes: [], timeList: [], causes: [], boars: [], sows: [] },
+      meta: { statuses: [], aiTypes: [], timeList: [], causes: [], pigletCauses: [], boars: [], sows: [] },
+      pigletEartags: [],
       currentSow: null,
       editingTransNo: null,
+      editingRec: null,
       isNewAi: false,
-      origDates: {}, // Stores original saved dates on Edit so unchanged older dates bypass 2-day rule
+      origDates: {},
       aiChecks: { 1: false, 2: false, 3: false },
       photoBase64: '',
       photoName: '',
       voidTransNo: null,
-      pmRows: []
+      // Farrowing Piglet Born & Option B Weaning state
+      pigletsBorn: [],
+      weanRows: [],
+      // Search Piglet state
+      spMode: 'eartag',
+      spSingle: null,       // { isLegacy, piglet, mode, bldg, row, pen, causeOfDeath, dateOfDeath, origDod, photoBase64, photoName }
+      spSowPiglets: []      // array of editable piglet items for By Sow mode
     };
 
     // ======================================================
-    // CUSTOM SEARCHABLE LIST PICKER
+    // CLIENT-SIDE PHOTO COMPRESSION (MAX 1200PX JPEG)
+    // ======================================================
+    function compressImageFile(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read photo.'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => resolve(ev.target.result); // fallback to raw data URL
+          img.onload = () => {
+            try {
+              const limit = maxDim || 1200;
+              let w = img.width;
+              let h = img.height;
+              if (w > limit || h > limit) {
+                if (w >= h) { h = Math.round((h * limit) / w); w = limit; }
+                else { w = Math.round((w * limit) / h); h = limit; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality || 0.78));
+            } catch (e) {
+              resolve(ev.target.result);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function escapeHtml_(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ======================================================
+    // CUSTOM SEARCHABLE LIST PICKER (SUPPORTS LEGACY CUSTOM EARTAG)
     // ======================================================
     const LP = {
       type: '',
       targetId: '',
-      pmRowId: null,
-      items: []
+      onSelect: null,
+      allowCustom: false,
+      items: [],
+      _shown: []
     };
 
-    function openListPicker(type, title, targetId, pmRowId) {
+    function openListPicker(type, title, targetId, customCallback) {
       LP.type = type;
       LP.targetId = targetId || '';
-      LP.pmRowId = pmRowId || null;
+      LP.onSelect = typeof customCallback === 'function' ? customCallback : null;
+      LP.allowCustom = (type === 'pigletTag');
 
       if (type === 'sow') {
         LP.items = (STATE.meta.sows || []).map(s => ({
@@ -571,23 +756,28 @@
           sub: 'ID: ' + s.permId
         }));
       } else if (type === 'cause') {
-        LP.items = (STATE.meta.causes || []).map(c => ({
-          value: String(c),
-          label: String(c),
-          sub: ''
-        }));
+        LP.items = (STATE.meta.causes || []).map(c => ({ value: String(c), label: String(c), sub: '' }));
+      } else if (type === 'pigletCause') {
+        const list = (STATE.meta.pigletCauses && STATE.meta.pigletCauses.length) ? STATE.meta.pigletCauses : (STATE.meta.causes || []);
+        LP.items = list.map(c => ({ value: String(c), label: String(c), sub: '' }));
       } else if (type === 'boar') {
-        LP.items = (STATE.meta.boars || []).map(b => ({
-          value: String(b),
-          label: String(b),
-          sub: ''
+        LP.items = (STATE.meta.boars || []).map(b => ({ value: String(b), label: String(b), sub: '' }));
+      } else if (type === 'pigletTag') {
+        LP.items = (STATE.pigletEartags || []).map(p => ({
+          value: String(p.eartag),
+          label: String(p.eartag),
+          sub: [p.sow ? ('Sow: ' + p.sow) : '', p.bday ? ('Bday: ' + p.bday) : '', p.status || ''].filter(Boolean).join(' • ')
         }));
       } else {
         LP.items = [];
       }
 
       document.getElementById('lpTitle').textContent = title || 'Pick an Option';
-      document.getElementById('lpSearch').value = '';
+      const searchEl = document.getElementById('lpSearch');
+      searchEl.value = '';
+      searchEl.placeholder = LP.allowCustom
+        ? 'Type eartag to search (or use typed old tag)...'
+        : 'Type to search... (or scroll below)';
       document.getElementById('lpBackdrop').classList.remove('hidden');
       document.getElementById('lpModal').classList.remove('hidden');
       renderListPicker();
@@ -596,14 +786,12 @@
     function closeListPicker() {
       document.getElementById('lpBackdrop').classList.add('hidden');
       document.getElementById('lpModal').classList.add('hidden');
-    }
-
-    function escapeHtml_(s) {
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      LP.onSelect = null;
     }
 
     function renderListPicker() {
-      const q = document.getElementById('lpSearch').value.trim().toLowerCase();
+      const rawQ = document.getElementById('lpSearch').value.trim();
+      const q = rawQ.toLowerCase();
       const filtered = q
         ? LP.items.filter(it => it.label.toLowerCase().indexOf(q) !== -1 || (it.sub && it.sub.toLowerCase().indexOf(q) !== -1))
         : LP.items;
@@ -611,21 +799,37 @@
       const listEl = document.getElementById('lpList');
       const countEl = document.getElementById('lpCount');
       const shown = filtered.slice(0, 150);
+      LP._shown = shown;
 
       countEl.textContent = filtered.length + ' option' + (filtered.length === 1 ? '' : 's') + (filtered.length > 150 ? ' (type to narrow)' : '');
 
-      if (!shown.length) {
+      let html = '';
+      // Legacy fallback: allow using typed eartag directly if not an exact match in list
+      if (LP.allowCustom && rawQ) {
+        const hasExact = LP.items.some(it => it.value.toLowerCase() === q);
+        if (!hasExact) {
+          html += `<button type="button" class="lp-item lp-item-custom" onclick="useTypedCustomValue()">➕ Use typed eartag: "${escapeHtml_(rawQ)}" (Old Piglet System)</button>`;
+        }
+      }
+
+      if (!shown.length && !html) {
         listEl.innerHTML = '<div class="lp-empty">No match found. Try another word or number.</div>';
         return;
       }
 
-      listEl.innerHTML = shown.map((it, idx) => `
+      html += shown.map((it, idx) => `
         <button type="button" class="lp-item" onclick="selectListPickerItem(${idx})">
           <strong>${escapeHtml_(it.label)}</strong>
           ${it.sub ? `<span class="lp-item-sub">${escapeHtml_(it.sub)}</span>` : ''}
         </button>
       `).join('');
-      LP._shown = shown;
+      listEl.innerHTML = html;
+    }
+
+    function useTypedCustomValue() {
+      const rawQ = document.getElementById('lpSearch').value.trim();
+      if (!rawQ) return;
+      applyListPickerValue_(rawQ);
     }
 
     function selectListPickerItem(idx) {
@@ -639,10 +843,8 @@
     }
 
     function applyListPickerValue_(val) {
-      if (LP.pmRowId) {
-        updatePmField(LP.pmRowId, 'cause', val);
-        const inp = document.getElementById('pmCause_' + LP.pmRowId);
-        if (inp) inp.value = val;
+      if (LP.onSelect) {
+        LP.onSelect(val);
       } else if (LP.targetId) {
         const inp = document.getElementById(LP.targetId);
         if (inp) {
@@ -660,102 +862,581 @@
     });
 
     // ======================================================
-    // PIGLET MORTALITY (MULTI-ENTRY)
+    // SEARCH PIGLET (BY EARTAG + LEGACY FALLBACK, OR BY SOW)
     // ======================================================
-    function openPigletMortForm() {
-      STATE.pmRows = [];
-      addPigletMortRow();
-      document.getElementById('pigletMortCard').classList.remove('hidden');
-      document.getElementById('pigletMortCard').scrollIntoView({ behavior: 'smooth' });
+    async function openSearchPigletPanel() {
+      document.getElementById('searchPigletCard').classList.remove('hidden');
+      document.getElementById('searchPigletCard').scrollIntoView({ behavior: 'smooth' });
+      switchSpMode('eartag');
+      // Refresh live Piglet Eartag dropdown from Piglet Record
+      try {
+        const res = await callApi('waGetPigletEartags', { pin: STATE.pin });
+        STATE.pigletEartags = res.eartags || [];
+      } catch (e) {}
     }
 
-    function closePigletMortForm() {
-      STATE.pmRows = [];
-      document.getElementById('pmList').innerHTML = '';
-      document.getElementById('pigletMortCard').classList.add('hidden');
+    function closeSearchPigletPanel() {
+      STATE.spSingle = null;
+      STATE.spSowPiglets = [];
+      document.getElementById('spEartagInput').value = '';
+      document.getElementById('spSowInput').value = '';
+      document.getElementById('spEartagResult').innerHTML = '';
+      document.getElementById('spSowResult').innerHTML = '';
+      document.getElementById('searchPigletCard').classList.add('hidden');
     }
 
-    function addPigletMortRow() {
-      const id = Date.now() + '_' + Math.floor(Math.random() * 1000);
-      STATE.pmRows.push({ id: id, eartag: '', cause: '', photoBase64: '', photoName: '' });
-      renderPigletMortRows();
+    function switchSpMode(mode) {
+      STATE.spMode = mode;
+      document.getElementById('spTabEartag').classList.toggle('active', mode === 'eartag');
+      document.getElementById('spTabSow').classList.toggle('active', mode === 'sow');
+      document.getElementById('spEartagBox').classList.toggle('hidden', mode !== 'eartag');
+      document.getElementById('spSowBox').classList.toggle('hidden', mode !== 'sow');
     }
 
-    function removePigletMortRow(id) {
-      if (STATE.pmRows.length <= 1) { toast('At least one piglet row is needed.', 'err'); return; }
-      STATE.pmRows = STATE.pmRows.filter(r => r.id !== id);
-      renderPigletMortRows();
+    async function searchPigletByEartag() {
+      const tag = document.getElementById('spEartagInput').value.trim();
+      if (!tag) { toast('Please pick or type a Piglet Eartag first.', 'err'); return; }
+      setBtnBusy('spFindTagBtn', true);
+      try {
+        const res = await callApi('waSearchPigletByEartag', { pin: STATE.pin, eartag: tag });
+        setBtnBusy('spFindTagBtn', false, 'Find');
+
+        if (res.found && res.piglet) {
+          const p = res.piglet;
+          STATE.spSingle = {
+            isLegacy: false,
+            piglet: p,
+            mode: 'MORTALITY',
+            bldg: p.bldg || '',
+            row: p.row || '',
+            pen: p.pen || '',
+            causeOfDeath: p.causeOfDeath || '',
+            dateOfDeath: p.dateOfDeath || todayMMDDYYYY(),
+            origDod: p.dateOfDeath || '',
+            photoBase64: '',
+            photoName: ''
+          };
+        } else {
+          STATE.spSingle = {
+            isLegacy: true,
+            piglet: { eartag: res.eartag || tag, isoWeek: '', bday: '', sow: '', status: '' },
+            legacyMsg: res.message || 'Tag not in new Piglet Record yet. You can still save below for Main Office.',
+            mode: 'MORTALITY',
+            bldg: '',
+            row: '',
+            pen: '',
+            causeOfDeath: '',
+            dateOfDeath: todayMMDDYYYY(),
+            origDod: '',
+            photoBase64: '',
+            photoName: ''
+          };
+        }
+        renderSpSingleResult();
+      } catch (e) {
+        setBtnBusy('spFindTagBtn', false, 'Find');
+        toast((e && e.message) || 'Could not search piglet.', 'err');
+      }
     }
 
-    function updatePmField(id, field, val) {
-      const row = STATE.pmRows.find(r => r.id === id);
-      if (row) row[field] = val;
+    function setSpSingleMode(mode) {
+      if (!STATE.spSingle) return;
+      STATE.spSingle.mode = mode;
+      renderSpSingleResult();
     }
 
-    function onPmPhotoSelected(id, input) {
+    function updateSpSingleField(field, val) {
+      if (!STATE.spSingle) return;
+      STATE.spSingle[field] = val;
+    }
+
+    async function onSpSinglePhoto(input) {
       const file = input.files && input.files[0];
-      if (!file) return;
-      const row = STATE.pmRows.find(r => r.id === id);
-      if (!row) return;
-      row.photoName = file.name;
-      const reader = new FileReader();
-      reader.onload = e => {
-        row.photoBase64 = e.target.result;
-        renderPigletMortRows();
-      };
-      reader.readAsDataURL(file);
+      if (!file || !STATE.spSingle) return;
+      STATE.spSingle.photoName = file.name;
+      try {
+        STATE.spSingle.photoBase64 = await compressImageFile(file, 1200, 0.78);
+        renderSpSingleResult();
+      } catch (e) {
+        toast('Could not read photo.', 'err');
+      }
     }
 
-    function renderPigletMortRows() {
-      const wrap = document.getElementById('pmList');
-      wrap.innerHTML = STATE.pmRows.map((r, idx) => `
-        <div class="pm-item">
-          <div class="pm-head">
-            <span>Piglet #${idx + 1}</span>
-            ${STATE.pmRows.length > 1 ? `<button type="button" class="btn btn-secondary btn-sm" style="padding:4px 10px;" onclick="removePigletMortRow('${r.id}')">✖ Remove</button>` : ''}
+    function renderSpSingleResult() {
+      const wrap = document.getElementById('spEartagResult');
+      const s = STATE.spSingle;
+      if (!s) { wrap.innerHTML = ''; return; }
+      const p = s.piglet;
+      const isMort = (s.mode === 'MORTALITY');
+
+      wrap.innerHTML = `
+        <div class="sp-card ${p.status === 'DEAD' ? 'dead' : ''}">
+          ${s.isLegacy
+            ? `<div class="warn-note" style="margin-top:0; margin-bottom:10px;">⚠️ ${escapeHtml_(s.legacyMsg)}</div>`
+            : `<div style="display:flex; justify-content:space-between; align-items:center;">
+                 <strong>🐷 Piglet Profile</strong>
+                 <span class="badge ${p.status === 'DEAD' ? 'badge-void' : 'badge-ok'}">${escapeHtml_(p.status || 'ALIVE')}</span>
+               </div>
+               <div class="sp-info-grid">
+                 <div><strong>ISO Week:</strong> ${escapeHtml_(p.isoWeek || '-')}</div>
+                 <div><strong>Bday:</strong> ${escapeHtml_(p.bday || '-')}</div>
+                 <div><strong>Sow ID:</strong> ${escapeHtml_(p.sow || '-')}</div>
+                 <div><strong>Location:</strong> ${escapeHtml_((p.bldg || '-') + '-' + (p.row || '-') + '-' + (p.pen || '-'))}</div>
+               </div>`
+          }
+
+          <label>Piglet Eartag (🔒 Not Editable)</label>
+          <input type="text" value="${escapeHtml_(p.eartag || '')}" readonly>
+
+          <label style="margin-top:12px;">What are you reporting?</label>
+          <div class="seg-pills" style="margin:6px 0 10px;">
+            <div class="seg-pill ${isMort ? 'active-danger' : ''}" onclick="setSpSingleMode('MORTALITY')">💀 Report Mortality</div>
+            <div class="seg-pill ${!isMort ? 'active' : ''}" onclick="setSpSingleMode('MOVE')">📍 Location Move</div>
           </div>
-          <label>Piglet Eartag (type manually)</label>
-          <input type="text" placeholder="Type piglet eartag..." value="${escapeHtml_(r.eartag || '')}" oninput="updatePmField('${r.id}', 'eartag', this.value)">
-          <label>Cause of Death</label>
-          <div class="pick-wrap">
-            <input id="pmCause_${r.id}" type="text" placeholder="Tap to pick cause..." readonly value="${escapeHtml_(r.cause || '')}" onclick="openListPicker('cause', 'Pick Cause of Death', '', '${r.id}')">
-            <button type="button" class="pick-arrow" onclick="openListPicker('cause', 'Pick Cause of Death', '', '${r.id}')">▼</button>
-          </div>
-          <div class="photo-box" style="margin-top:10px; padding:10px;">
-            <input id="pmFile_${r.id}" type="file" accept="image/*" capture="environment" class="hidden" onchange="onPmPhotoSelected('${r.id}', this)">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('pmFile_${r.id}').click()">📷 ${r.photoBase64 ? 'Change Photo' : 'Add Photo'}</button>
-            ${r.photoName ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml_(r.photoName)}</div>` : ''}
-            ${r.photoBase64 ? `<img src="${r.photoBase64}" class="photo-preview" alt="Piglet preview">` : ''}
+
+          ${!isMort ? `
+            <div class="grid-3">
+              <div><label>BLDG <span class="req">*</span></label><input type="text" value="${escapeHtml_(s.bldg)}" oninput="updateSpSingleField('bldg', this.value)"></div>
+              <div><label>ROW <span class="req">*</span></label><input type="text" value="${escapeHtml_(s.row)}" oninput="updateSpSingleField('row', this.value)"></div>
+              <div><label>PEN <span class="req">*</span></label><input type="text" value="${escapeHtml_(s.pen)}" oninput="updateSpSingleField('pen', this.value)"></div>
+            </div>
+          ` : `
+            <label>Cause of Death <span class="req">*</span></label>
+            <div class="pick-wrap">
+              <input id="spSingleCause" type="text" placeholder="Tap to pick cause..." readonly value="${escapeHtml_(s.causeOfDeath)}" onclick="openListPicker('pigletCause', 'Pick Cause of Death', 'spSingleCause', v => { updateSpSingleField('causeOfDeath', v); renderSpSingleResult(); })">
+              <button type="button" class="pick-arrow" onclick="openListPicker('pigletCause', 'Pick Cause of Death', 'spSingleCause', v => { updateSpSingleField('causeOfDeath', v); renderSpSingleResult(); })">▼</button>
+            </div>
+
+            <label>Date of Death (max 2 days back) <span class="req">*</span></label>
+            <div class="date-wrap">
+              <input id="spSingleDod" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY" value="${escapeHtml_(s.dateOfDeath)}" onchange="updateSpSingleField('dateOfDeath', this.value)">
+              <button type="button" class="cal-btn" onclick="openDatePicker('spSingleDod', true, '${escapeHtml_(s.origDod)}')">📅</button>
+            </div>
+
+            ${p.attachment ? `<div style="margin-top:8px;"><a class="photo-link" href="${escapeHtml_(p.attachment)}" target="_blank">📷 View Saved Photo</a></div>` : ''}
+
+            <div class="photo-box" style="margin-top:10px; padding:10px;">
+              <input id="spSinglePhoto" type="file" accept="image/*" capture="environment" class="hidden" onchange="onSpSinglePhoto(this)">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('spSinglePhoto').click()">📷 ${s.photoBase64 ? 'Change Photo' : 'Add Photo'}</button>
+              ${s.photoName ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml_(s.photoName)}</div>` : ''}
+              ${s.photoBase64 ? `<img src="${s.photoBase64}" class="photo-preview" alt="Piglet photo">` : ''}
+            </div>
+          `}
+
+          <div class="btn-row">
+            <button type="button" id="spSaveSingleBtn" class="btn btn-primary" onclick="submitSpSingle()">💾 Save to Piglet Record</button>
           </div>
         </div>
-      `).join('');
+      `;
     }
 
-    async function submitPigletMortality() {
-      if (!STATE.pmRows.length) { toast('Add at least one piglet.', 'err'); return; }
-      for (let i = 0; i < STATE.pmRows.length; i++) {
-        const r = STATE.pmRows[i];
-        if (!String(r.eartag || '').trim()) { toast('Piglet #' + (i + 1) + ': please type eartag.', 'err'); return; }
-        if (!String(r.cause || '').trim()) { toast('Piglet #' + (i + 1) + ': please pick cause of death.', 'err'); return; }
+    async function submitSpSingle() {
+      const s = STATE.spSingle;
+      if (!s) return;
+      if (s.mode === 'MOVE') {
+        if (!s.bldg.trim() || !s.row.trim() || !s.pen.trim()) {
+          toast('Please fill in BLDG, ROW, and PEN.', 'err'); return;
+        }
+      } else {
+        if (!s.causeOfDeath.trim()) { toast('Please pick Cause of Death.', 'err'); return; }
+        if (!s.dateOfDeath.trim()) { toast('Please enter Date of Death.', 'err'); return; }
       }
-      setBtnBusy('savePmBtn', true);
+
+      const item = {
+        isLegacy: s.isLegacy,
+        recordId: s.isLegacy ? '' : s.piglet.recordId,
+        eartag: s.piglet.eartag,
+        mode: s.mode,
+        bldg: s.bldg,
+        row: s.row,
+        pen: s.pen,
+        causeOfDeath: s.mode === 'MORTALITY' ? s.causeOfDeath : '',
+        dateOfDeath: s.mode === 'MORTALITY' ? s.dateOfDeath : '',
+        photoBase64: s.mode === 'MORTALITY' ? s.photoBase64 : '',
+        photoName: s.mode === 'MORTALITY' ? s.photoName : ''
+      };
+
+      setBtnBusy('spSaveSingleBtn', true);
       try {
-        const res = await callApi('waSavePigletMortality', { pin: STATE.pin, entries: STATE.pmRows });
-        setBtnBusy('savePmBtn', false, '💾 Save All Piglets');
+        const res = await callApi('waSavePigletUpdates', { pin: STATE.pin, updates: [item] });
+        setBtnBusy('spSaveSingleBtn', false, '💾 Save to Piglet Record');
         toast(res.message, 'ok');
-        closePigletMortForm();
+        STATE.spSingle = null;
+        document.getElementById('spEartagInput').value = '';
+        document.getElementById('spEartagResult').innerHTML = '';
+        // Refresh eartags list silently
+        callApi('waGetPigletEartags', { pin: STATE.pin }).then(r => { STATE.pigletEartags = r.eartags || []; }).catch(() => {});
       } catch (e) {
-        setBtnBusy('savePmBtn', false, '💾 Save All Piglets');
+        setBtnBusy('spSaveSingleBtn', false, '💾 Save to Piglet Record');
+        toast((e && e.message) || 'Could not save. Please retry.', 'err');
+      }
+    }
+
+    // --- SEARCH PIGLET BY SOW (ALL PIGLETS FROM LATEST BDAY) ---
+    async function searchPigletsBySow() {
+      const q = document.getElementById('spSowInput').value.trim();
+      if (!q) { toast('Please pick a Sow Tag first.', 'err'); return; }
+      setBtnBusy('spFindSowBtn', true);
+      try {
+        const res = await callApi('waSearchPigletsBySow', { pin: STATE.pin, sowQuery: q });
+        setBtnBusy('spFindSowBtn', false, 'Load');
+        STATE.spSowMeta = { repTag: res.repTag, permId: res.permId, latestBday: res.latestBday };
+        STATE.spSowPiglets = (res.piglets || []).map(p => ({
+          piglet: p,
+          selected: false,
+          mode: 'MORTALITY',
+          bldg: p.bldg || '',
+          row: p.row || '',
+          pen: p.pen || '',
+          causeOfDeath: p.causeOfDeath || '',
+          dateOfDeath: p.dateOfDeath || todayMMDDYYYY(),
+          origDod: p.dateOfDeath || '',
+          photoBase64: '',
+          photoName: ''
+        }));
+        renderSpSowResult();
+      } catch (e) {
+        setBtnBusy('spFindSowBtn', false, 'Load');
+        toast((e && e.message) || 'Could not load piglets for this sow.', 'err');
+      }
+    }
+
+    function toggleSpSowItem(idx) {
+      const item = STATE.spSowPiglets[idx];
+      if (!item) return;
+      item.selected = !item.selected;
+      renderSpSowResult();
+    }
+
+    function setSpSowItemMode(idx, mode) {
+      const item = STATE.spSowPiglets[idx];
+      if (!item) return;
+      item.mode = mode;
+      renderSpSowResult();
+    }
+
+    function updateSpSowField(idx, field, val) {
+      const item = STATE.spSowPiglets[idx];
+      if (item) item[field] = val;
+    }
+
+    async function onSpSowPhoto(idx, input) {
+      const file = input.files && input.files[0];
+      const item = STATE.spSowPiglets[idx];
+      if (!file || !item) return;
+      item.photoName = file.name;
+      try {
+        item.photoBase64 = await compressImageFile(file, 1200, 0.78);
+        renderSpSowResult();
+      } catch (e) {
+        toast('Could not read photo.', 'err');
+      }
+    }
+
+    function renderSpSowResult() {
+      const wrap = document.getElementById('spSowResult');
+      const m = STATE.spSowMeta;
+      if (!m) { wrap.innerHTML = ''; return; }
+
+      if (!STATE.spSowPiglets.length) {
+        wrap.innerHTML = `<div class="warn-note">No piglets found in Piglet Record yet for Sow <strong>${escapeHtml_(m.permId)}</strong>.</div>`;
+        return;
+      }
+
+      const selectedCount = STATE.spSowPiglets.filter(x => x.selected).length;
+
+      let html = `
+        <div class="info-note" style="margin-top:0; margin-bottom:10px;">
+          🐖 Sow <strong>${escapeHtml_(m.repTag)}</strong> (ID: ${escapeHtml_(m.permId)}) • Latest Bday: <strong>${escapeHtml_(m.latestBday || '-')}</strong> • <strong>${STATE.spSowPiglets.length}</strong> piglet(s)
+        </div>
+      `;
+
+      html += STATE.spSowPiglets.map((item, idx) => {
+        const p = item.piglet;
+        const isDead = (p.status === 'DEAD');
+        const isMort = (item.mode === 'MORTALITY');
+        const tagText = p.eartag
+          ? `<span class="badge badge-sky">🏷️ ${escapeHtml_(p.eartag)}</span>`
+          : `<span class="badge badge-warn">No eartag yet</span>`;
+
+        return `
+          <div class="sp-card ${isDead ? 'dead' : ''} ${item.selected ? 'selected' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong>Piglet #${idx + 1}</strong> ${tagText}
+                <div style="font-size:12px; color:var(--muted); margin-top:3px;">
+                  Gender: <strong>${escapeHtml_(p.gender || '-')}</strong> • Bday Wt: <strong>${escapeHtml_(p.bdayWt !== '' ? p.bdayWt + ' kg' : '-')}</strong> • Loc: ${escapeHtml_((p.bldg || '-') + '-' + (p.row || '-') + '-' + (p.pen || '-'))}
+                  ${p.weanedDate ? ` • Weaned: ${escapeHtml_(p.weanedDate)} (${escapeHtml_(p.weanedWt)} kg)` : ''}
+                  ${isDead && p.causeOfDeath ? ` • 💀 ${escapeHtml_(p.causeOfDeath)} (${escapeHtml_(p.dateOfDeath || '-')})` : ''}
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="badge ${isDead ? 'badge-void' : 'badge-ok'}">${escapeHtml_(p.status || 'ALIVE')}</span>
+                <button type="button" class="btn ${item.selected ? 'btn-primary' : 'btn-secondary'} btn-xs" onclick="toggleSpSowItem(${idx})">
+                  ${item.selected ? '✓ Selected' : '✏️ Update'}
+                </button>
+              </div>
+            </div>
+
+            ${item.selected ? `
+              <div style="margin-top:10px; padding-top:10px; border-top:2px dashed var(--border);">
+                <div class="seg-pills" style="margin:0 0 10px;">
+                  <div class="seg-pill ${isMort ? 'active-danger' : ''}" onclick="setSpSowItemMode(${idx}, 'MORTALITY')">💀 Report Mortality</div>
+                  <div class="seg-pill ${!isMort ? 'active' : ''}" onclick="setSpSowItemMode(${idx}, 'MOVE')">📍 Location Move</div>
+                </div>
+
+                ${!isMort ? `
+                  <div class="grid-3">
+                    <div><label>BLDG <span class="req">*</span></label><input type="text" value="${escapeHtml_(item.bldg)}" oninput="updateSpSowField(${idx}, 'bldg', this.value)"></div>
+                    <div><label>ROW <span class="req">*</span></label><input type="text" value="${escapeHtml_(item.row)}" oninput="updateSpSowField(${idx}, 'row', this.value)"></div>
+                    <div><label>PEN <span class="req">*</span></label><input type="text" value="${escapeHtml_(item.pen)}" oninput="updateSpSowField(${idx}, 'pen', this.value)"></div>
+                  </div>
+                ` : `
+                  <label>Cause of Death <span class="req">*</span></label>
+                  <div class="pick-wrap">
+                    <input id="spSowCause_${idx}" type="text" placeholder="Tap to pick cause..." readonly value="${escapeHtml_(item.causeOfDeath)}" onclick="openListPicker('pigletCause', 'Pick Cause of Death', 'spSowCause_${idx}', v => { updateSpSowField(${idx}, 'causeOfDeath', v); renderSpSowResult(); })">
+                    <button type="button" class="pick-arrow" onclick="openListPicker('pigletCause', 'Pick Cause of Death', 'spSowCause_${idx}', v => { updateSpSowField(${idx}, 'causeOfDeath', v); renderSpSowResult(); })">▼</button>
+                  </div>
+
+                  <label>Date of Death (max 2 days back) <span class="req">*</span></label>
+                  <div class="date-wrap">
+                    <input id="spSowDod_${idx}" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY" value="${escapeHtml_(item.dateOfDeath)}" onchange="updateSpSowField(${idx}, 'dateOfDeath', this.value)">
+                    <button type="button" class="cal-btn" onclick="openDatePicker('spSowDod_${idx}', true, '${escapeHtml_(item.origDod)}')">📅</button>
+                  </div>
+
+                  <div class="photo-box" style="margin-top:10px; padding:10px;">
+                    <input id="spSowPhoto_${idx}" type="file" accept="image/*" capture="environment" class="hidden" onchange="onSpSowPhoto(${idx}, this)">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('spSowPhoto_${idx}').click()">📷 ${item.photoBase64 ? 'Change Photo' : 'Add Photo'}</button>
+                    ${item.photoName ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml_(item.photoName)}</div>` : ''}
+                    ${item.photoBase64 ? `<img src="${item.photoBase64}" class="photo-preview" alt="Piglet preview">` : ''}
+                  </div>
+                `}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      if (selectedCount > 0) {
+        html += `
+          <div class="btn-row">
+            <button type="button" id="spSaveSowBtn" class="btn btn-primary" onclick="submitSpSowUpdates()">💾 Save ${selectedCount} Selected Piglet(s)</button>
+          </div>
+        `;
+      }
+      wrap.innerHTML = html;
+    }
+
+    async function submitSpSowUpdates() {
+      const picked = STATE.spSowPiglets.filter(x => x.selected);
+      if (!picked.length) { toast('Tap Update on at least one piglet first.', 'err'); return; }
+
+      const updates = [];
+      for (let i = 0; i < picked.length; i++) {
+        const it = picked[i];
+        if (it.mode === 'MOVE') {
+          if (!it.bldg.trim() || !it.row.trim() || !it.pen.trim()) {
+            toast('Please fill in BLDG, ROW, and PEN for Location Move.', 'err'); return;
+          }
+        } else {
+          if (!it.causeOfDeath.trim()) { toast('Please pick Cause of Death for all selected mortality entries.', 'err'); return; }
+          if (!it.dateOfDeath.trim()) { toast('Please enter Date of Death for all selected mortality entries.', 'err'); return; }
+        }
+        updates.push({
+          isLegacy: false,
+          recordId: it.piglet.recordId,
+          eartag: it.piglet.eartag,
+          mode: it.mode,
+          bldg: it.bldg,
+          row: it.row,
+          pen: it.pen,
+          causeOfDeath: it.mode === 'MORTALITY' ? it.causeOfDeath : '',
+          dateOfDeath: it.mode === 'MORTALITY' ? it.dateOfDeath : '',
+          photoBase64: it.mode === 'MORTALITY' ? it.photoBase64 : '',
+          photoName: it.mode === 'MORTALITY' ? it.photoName : ''
+        });
+      }
+
+      setBtnBusy('spSaveSowBtn', true);
+      try {
+        const res = await callApi('waSavePigletUpdates', { pin: STATE.pin, updates: updates });
+        setBtnBusy('spSaveSowBtn', false, '💾 Save Selected Piglet(s)');
+        toast(res.message, 'ok');
+        // Reload sow's piglets so updated statuses show immediately
+        searchPigletsBySow();
+      } catch (e) {
+        setBtnBusy('spSaveSowBtn', false, '💾 Save Selected Piglet(s)');
         toast((e && e.message) || 'Could not save. Please retry.', 'err');
       }
     }
 
     // ======================================================
-    // DATE PICKER
+    // FARROWING: PIGLET BORN MULTI-ENTRY + LIVE SUM COUNTS
+    // ======================================================
+    function addPigletBornRows(count) {
+      const n = Number(count) || 1;
+      for (let i = 0; i < n; i++) {
+        STATE.pigletsBorn.push({
+          id: Date.now() + '_' + Math.floor(Math.random() * 100000) + '_' + i,
+          birthType: 'NORMAL',
+          gender: '',
+          bdayWt: ''
+        });
+      }
+      renderPigletBornRows();
+    }
+
+    function removePigletBornRow(id) {
+      STATE.pigletsBorn = STATE.pigletsBorn.filter(r => r.id !== id);
+      renderPigletBornRows();
+    }
+
+    function updatePigletBornField(id, field, val) {
+      const r = STATE.pigletsBorn.find(x => x.id === id);
+      if (!r) return;
+      r[field] = val;
+      if (field === 'birthType' || field === 'gender') {
+        renderPigletBornRows();
+      } else {
+        updatePigletBornCounts();
+      }
+    }
+
+    function updatePigletBornCounts() {
+      let cNorm = 0, cAbn = 0, cSb = 0, cMf = 0;
+      STATE.pigletsBorn.forEach(p => {
+        if (p.birthType === 'NORMAL') cNorm++;
+        else if (p.birthType === 'ABNORMAL') cAbn++;
+        else if (p.birthType === 'STILLBORN') cSb++;
+        else if (p.birthType === 'MUMMIFIED') cMf++;
+      });
+      document.getElementById('pbCntNorm').textContent = cNorm;
+      document.getElementById('pbCntAbn').textContent = cAbn;
+      document.getElementById('pbCntSb').textContent = cSb;
+      document.getElementById('pbCntMf').textContent = cMf;
+    }
+
+    function renderPigletBornRows() {
+      updatePigletBornCounts();
+      const listEl = document.getElementById('pbList');
+      document.getElementById('pbBottomAdd').classList.toggle('hidden', STATE.pigletsBorn.length === 0);
+
+      if (!STATE.pigletsBorn.length) {
+        listEl.innerHTML = '<div style="text-align:center; color:var(--muted); font-size:13px; padding:10px;">Tap <strong>➕ Add 1 Piglet</strong> or <strong>⚡ +5 Normal</strong> to encode piglets born.</div>';
+        return;
+      }
+
+      listEl.innerHTML = STATE.pigletsBorn.map((p, idx) => {
+        const isLive = (p.birthType === 'NORMAL' || p.birthType === 'ABNORMAL');
+        return `
+          <div class="pb-row">
+            <div class="pb-row-head">
+              <span>🐷 Piglet #${idx + 1}</span>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="removePigletBornRow('${p.id}')">✖ Remove</button>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label style="margin-top:4px;">Birth Status <span class="req">*</span></label>
+                <select onchange="updatePigletBornField('${p.id}', 'birthType', this.value)">
+                  <option value="NORMAL" ${p.birthType === 'NORMAL' ? 'selected' : ''}>Normal</option>
+                  <option value="ABNORMAL" ${p.birthType === 'ABNORMAL' ? 'selected' : ''}>Abnormal</option>
+                  <option value="STILLBORN" ${p.birthType === 'STILLBORN' ? 'selected' : ''}>Stillborn</option>
+                  <option value="MUMMIFIED" ${p.birthType === 'MUMMIFIED' ? 'selected' : ''}>Mummified</option>
+                </select>
+              </div>
+              <div>
+                <label style="margin-top:4px;">Gender ${isLive ? '<span class="req">*</span>' : '<span style="color:var(--muted);">(opt)</span>'}</label>
+                <div class="gender-picks">
+                  <button type="button" class="gender-btn ${p.gender === 'M' ? 'active-m' : ''}" onclick="updatePigletBornField('${p.id}', 'gender', '${p.gender === 'M' ? '' : 'M'}')">M</button>
+                  <button type="button" class="gender-btn ${p.gender === 'F' ? 'active-f' : ''}" onclick="updatePigletBornField('${p.id}', 'gender', '${p.gender === 'F' ? '' : 'F'}')">F</button>
+                </div>
+              </div>
+              <div>
+                <label style="margin-top:4px;">Bday Wt. (kg) ${isLive ? '<span class="req">*</span>' : '<span style="color:var(--muted);">(opt)</span>'}</label>
+                <input type="number" step="0.01" min="0" inputmode="decimal" placeholder="e.g. 1.4" value="${escapeHtml_(p.bdayWt)}" oninput="updatePigletBornField('${p.id}', 'bdayWt', this.value)">
+              </div>
+            </div>
+            ${!isLive ? `<div style="font-size:11px; color:var(--danger); margin-top:6px; font-weight:700;">Auto-saved as DEAD • Cause: ${p.birthType} • Date of Death = Farrowed Date</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ======================================================
+    // FARROWING: OPTION B WEANING (SURVIVING PIGLETS)
+    // ======================================================
+    function onWeanedDateChanged() {
+      const wned = document.getElementById('fWned').value.trim();
+      const hasLinked = STATE.weanRows.length > 0;
+      if (hasLinked) {
+        // When user fills Weaned Date for the first time, auto-check all ALIVE piglets
+        if (wned && !STATE.weanRows.some(r => r.weaned)) {
+          STATE.weanRows.forEach(r => { if (r.status !== 'DEAD') r.weaned = true; });
+        }
+        renderOptionBWeanList();
+      }
+      checkWeanedWarn();
+    }
+
+    function toggleWeanRow(idx, checked) {
+      if (!STATE.weanRows[idx]) return;
+      STATE.weanRows[idx].weaned = Boolean(checked);
+      renderOptionBWeanList();
+      checkWeanedWarn();
+    }
+
+    function updateWeanWt(idx, val) {
+      if (!STATE.weanRows[idx]) return;
+      STATE.weanRows[idx].weanedWt = val;
+      if (String(val).trim() !== '' && !STATE.weanRows[idx].weaned) {
+        STATE.weanRows[idx].weaned = true;
+        const cb = document.getElementById('weanCb_' + idx);
+        if (cb) cb.checked = true;
+      }
+      updateWeanQtyBadge();
+      checkWeanedWarn();
+    }
+
+    function updateWeanQtyBadge() {
+      const cnt = STATE.weanRows.filter(r => r.weaned && r.status !== 'DEAD').length;
+      document.getElementById('weanQtyBadge').textContent = 'Qty Weaned: ' + cnt;
+    }
+
+    function renderOptionBWeanList() {
+      const listEl = document.getElementById('weanPigletList');
+      const aliveRows = STATE.weanRows.map((r, idx) => ({ r, idx })).filter(x => x.r.status !== 'DEAD');
+      updateWeanQtyBadge();
+
+      if (!aliveRows.length) {
+        listEl.innerHTML = '<div style="font-size:13px; color:var(--muted); padding:6px;">0 surviving (ALIVE) piglets left in this litter. Saving Weaned Date will record Qty Weaned = 0.</div>';
+        return;
+      }
+
+      listEl.innerHTML = aliveRows.map(({ r, idx }) => `
+        <div class="wean-row">
+          <input id="weanCb_${idx}" type="checkbox" ${r.weaned ? 'checked' : ''} onchange="toggleWeanRow(${idx}, this.checked)">
+          <div>
+            <div style="font-weight:800; font-size:14px;">
+              ${r.eartag ? ('🏷️ ' + escapeHtml_(r.eartag)) : ('Piglet #' + (idx + 1) + ' (No tag yet)')}
+            </div>
+            <div style="font-size:12px; color:var(--muted);">
+              ${escapeHtml_(r.gender || '-')} • Bday Wt: ${escapeHtml_(r.bdayWt !== '' ? r.bdayWt + ' kg' : '-')}
+            </div>
+          </div>
+          <div>
+            <input type="number" step="0.01" min="0" inputmode="decimal" placeholder="Wt (kg)" value="${escapeHtml_(r.weanedWt)}" oninput="updateWeanWt(${idx}, this.value)" style="padding:9px 10px; font-size:14px;">
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ======================================================
+    // DATE PICKER (WITH 2-DAY LIMIT & UNCHANGED BYPASS)
     // ======================================================
     const DP = {
       targetId: null,
       limit2Days: false,
+      origDateOverride: '',
       viewYear: new Date().getFullYear(),
       viewMonth: new Date().getMonth(),
       months: ['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -796,11 +1477,12 @@
       return dt >= min && dt <= today;
     }
 
-    function openDatePicker(inputId, limit2Days) {
+    function openDatePicker(inputId, limit2Days, origDateOverride) {
       const inp = document.getElementById(inputId);
-      if (!inp) return;
+      if (!inp || inp.readOnly) return;
       DP.targetId = inputId;
       DP.limit2Days = Boolean(limit2Days);
+      DP.origDateOverride = origDateOverride || '';
 
       const base = parseMMDDYYYY(inp.value) || getTodayDate();
       DP.viewYear = base.getFullYear();
@@ -833,6 +1515,7 @@
       document.getElementById('dpPopup').classList.add('hidden');
       document.getElementById('dpBackdrop').classList.add('hidden');
       DP.targetId = null;
+      DP.origDateOverride = '';
     }
 
     function dpStepMonth(delta) {
@@ -913,14 +1596,20 @@
 
     // Allow unchanged original dates on blur; enforce 2-day rule only if changed
     document.addEventListener('blur', e => {
-      if (e.target && e.target.classList && e.target.classList.contains('dp-input')) {
+      if (e.target && e.target.classList && e.target.classList.contains('dp-input') && !e.target.readOnly) {
         const parsed = parseMMDDYYYY(e.target.value);
         if (parsed) {
           const fmt = fmtMMDDYYYY(parsed);
-          const orig = (!STATE.isNewAi && STATE.origDates) ? (STATE.origDates[e.target.id] || '') : '';
+          let orig = (!STATE.isNewAi && STATE.origDates) ? (STATE.origDates[e.target.id] || '') : '';
+          if (e.target.id === 'spSingleDod' && STATE.spSingle) orig = STATE.spSingle.origDod || '';
+          if (e.target.id.indexOf('spSowDod_') === 0) {
+            const i = Number(e.target.id.replace('spSowDod_', ''));
+            if (STATE.spSowPiglets[i]) orig = STATE.spSowPiglets[i].origDod || '';
+          }
           if (e.target.classList.contains('dp-limited') && (!orig || fmt !== orig) && !isAllowedCaretakerDate(parsed)) {
             toast('Only today or up to 2 days back is allowed.', 'err');
             e.target.value = orig || fmtMMDDYYYY(getTodayDate());
+            e.target.dispatchEvent(new Event('change'));
             return;
           }
           e.target.value = fmt;
@@ -929,7 +1618,7 @@
     }, true);
 
     // ======================================================
-    // SOW PHOTO HANDLER
+    // SOW PHOTO HANDLER (WITH CLIENT-SIDE COMPRESSION)
     // ======================================================
     function resetPhoto() {
       STATE.photoBase64 = '';
@@ -939,19 +1628,20 @@
       document.getElementById('photoPreview').classList.add('hidden');
     }
 
-    function onPhotoSelected(input) {
+    async function onPhotoSelected(input) {
       const file = input.files && input.files[0];
       if (!file) return;
       STATE.photoName = file.name;
-      const reader = new FileReader();
-      reader.onload = e => {
-        STATE.photoBase64 = e.target.result;
+      document.getElementById('photoStatus').textContent = 'Compressing photo...';
+      try {
+        STATE.photoBase64 = await compressImageFile(file, 1200, 0.78);
         const img = document.getElementById('photoPreview');
         img.src = STATE.photoBase64;
         img.classList.remove('hidden');
         document.getElementById('photoStatus').textContent = 'Ready to upload: ' + file.name;
-      };
-      reader.readAsDataURL(file);
+      } catch (e) {
+        document.getElementById('photoStatus').textContent = 'Could not read photo.';
+      }
     }
 
     // ======================================================
@@ -963,7 +1653,7 @@
       el.className = 'toast ' + (type || '');
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
     }
 
     function setBtnBusy(id, busy, label) {
@@ -1002,7 +1692,7 @@
 
     async function preloadMasterInBackground() {
       const u = STATE.user;
-      const storageKey = 'fc_meta_v20_' + u.department + '_' + u.role;
+      const storageKey = 'fc_meta_v21_' + u.department + '_' + u.role;
       const pill = document.getElementById('cacheStatus');
 
       try {
@@ -1057,10 +1747,12 @@
       STATE.user = null;
       STATE.currentSow = null;
       STATE.origDates = {};
+      STATE.pigletsBorn = [];
+      STATE.weanRows = [];
       closeDatePicker();
       closeListPicker();
       resetPhoto();
-      closePigletMortForm();
+      closeSearchPigletPanel();
       document.getElementById('pinInput').value = '';
       document.getElementById('loginErr').textContent = '';
       document.getElementById('topbar').classList.add('hidden');
@@ -1077,8 +1769,8 @@
       document.getElementById('userBadge').textContent = u.name + ' • ' + u.department;
 
       const isFarrCaretaker = (u.role === 'CARETAKER' && u.department === 'FARROWING');
-      document.getElementById('pigletMortBtnCard').classList.toggle('hidden', !isFarrCaretaker);
-      document.getElementById('pigletMortCard').classList.add('hidden');
+      document.getElementById('searchPigletBtnCard').classList.toggle('hidden', !isFarrCaretaker);
+      document.getElementById('searchPigletCard').classList.add('hidden');
 
       const today = todayMMDDYYYY();
       if (!document.getElementById('rStart').value) document.getElementById('rStart').value = today;
@@ -1089,8 +1781,8 @@
       if (isReportRole) {
         reportCard.classList.remove('hidden');
         document.getElementById('reportTitle').textContent = u.role === 'FEED MILL' ? '🌾 Feed Mill — Population' :
-          u.role === 'OWNER' ? '📊 Farm Owner Summary' :
-          u.role === 'ADMIN' ? '🛡️ Admin Audit & Void' :
+          u.role === 'OWNER' ? '📊 Farm Owner Summary & Analytics' :
+          u.role === 'ADMIN' ? '🛡️ Admin Audit & Analytics' :
           ('📊 ' + u.department + ' Report');
         document.getElementById('rCaretakerWrap').classList.toggle('hidden', u.role !== 'ADMIN');
         loadReport();
@@ -1115,6 +1807,13 @@
         STATE.currentSow = res;
         document.getElementById('idRepTag').textContent = res.repTag;
         document.getElementById('idPermId').textContent = res.permId;
+        const stEl = document.getElementById('idSowType');
+        if (res.sowType) {
+          stEl.textContent = res.sowType;
+          stEl.classList.remove('hidden');
+        } else {
+          stEl.classList.add('hidden');
+        }
         document.getElementById('sowIdentity').classList.remove('hidden');
 
         const canNewAi = STATE.user.role === 'CARETAKER' && STATE.user.department === 'BREEDING';
@@ -1145,35 +1844,35 @@
       list.innerHTML = records.map((rec, idx) => {
         const isVoid = Boolean(rec.timeVoid);
         const isLatestActive = (!isVoid && latestActiveKey && String(rec.transNo) === latestActiveKey);
-        const badge = isVoid ? `<span class="badge badge-void">VOID</span>` : `<span class="badge badge-ok">${rec.status || 'OK'}</span>`;
+        const badge = isVoid ? `<span class="badge badge-void">VOID</span>` : `<span class="badge badge-ok">${escapeHtml_(rec.status || 'OK')}</span>`;
         const editBtn = (isLatestActive && canEditRole) ? `<button class="btn btn-secondary btn-sm" onclick="openEditForm(${idx})">✏️ Edit</button>` : '';
         const voidBtn = (!isVoid && canVoid) ? `<button class="btn btn-danger btn-sm" onclick="openVoidModal('${rec.transNo}')">Void</button>` : '';
-        const pBreed = rec.photoBreeding ? `<a class="photo-link" href="${rec.photoBreeding}" target="_blank">📷 Breeding Photo</a>` : '';
-        const pFarr = rec.photoFarrowing ? `<a class="photo-link" href="${rec.photoFarrowing}" target="_blank">📷 Farrowing Photo</a>` : '';
+        const pBreed = rec.photoBreeding ? `<a class="photo-link" href="${escapeHtml_(rec.photoBreeding)}" target="_blank">📷 Breeding Photo</a>` : '';
+        const pFarr = rec.photoFarrowing ? `<a class="photo-link" href="${escapeHtml_(rec.photoFarrowing)}" target="_blank">📷 Farrowing Photo</a>` : '';
 
         return `
           <div class="hist-item ${isVoid ? 'voided' : ''}">
             <div class="hist-head" onclick="document.getElementById('hb_${idx}').classList.toggle('hidden')">
               <div>
-                <strong>Parity ${rec.parity !== '' ? rec.parity : '-'}</strong> • ${rec.date || rec.bred1 || rec.fwed || '-'}
-                <div style="font-size:12px; color:var(--muted);">📍 ${rec.bldg || '-'}-${rec.row || '-'}-${rec.pen || '-'}</div>
+                <strong>Parity ${rec.parity !== '' ? rec.parity : '-'}</strong> • ${escapeHtml_(rec.date || rec.bred1 || rec.fwed || '-')}
+                <div style="font-size:12px; color:var(--muted);">📍 ${escapeHtml_((rec.bldg || '-') + '-' + (rec.row || '-') + '-' + (rec.pen || '-'))}</div>
               </div>
               ${badge}
             </div>
             <div id="hb_${idx}" class="hist-body ${idx === 0 ? '' : 'hidden'}">
               <div style="margin-top:8px;"><strong>A.I. Info:</strong></div>
               <div style="color:var(--muted); font-size:12px;">
-                1st: ${rec.bred1 || '-'} ${rec.time1 || ''} | Boar: ${rec.boar1 || '-'} | By: ${rec.bredBy1 || '-'}<br>
-                2nd: ${rec.bred2 || '-'} ${rec.time2 || ''} | Boar: ${rec.boar2 || '-'} | By: ${rec.bredBy2 || '-'}<br>
-                3rd: ${rec.bred3 || '-'} ${rec.time3 || ''} | Boar: ${rec.boar3 || '-'} | By: ${rec.bredBy3 || '-'}
+                1st: ${escapeHtml_(rec.bred1 || '-')} ${escapeHtml_(rec.time1 || '')} | Boar: ${escapeHtml_(rec.boar1 || '-')} | By: ${escapeHtml_(rec.bredBy1 || '-')}<br>
+                2nd: ${escapeHtml_(rec.bred2 || '-')} ${escapeHtml_(rec.time2 || '')} | Boar: ${escapeHtml_(rec.boar2 || '-')} | By: ${escapeHtml_(rec.bredBy2 || '-')}<br>
+                3rd: ${escapeHtml_(rec.bred3 || '-')} ${escapeHtml_(rec.time3 || '')} | Boar: ${escapeHtml_(rec.boar3 || '-')} | By: ${escapeHtml_(rec.bredBy3 || '-')}
               </div>
               <div style="margin-top:8px;"><strong>Farrowing:</strong></div>
               <div style="color:var(--muted); font-size:12px;">
-                F'wed: ${rec.fwed || '-'} (ISO ${rec.isoWeek || '-'}) | W'ned: ${rec.wned || '-'}<br>
-                Norm: ${rec.norm !== '' ? rec.norm : '-'} | Abn: ${rec.abn !== '' ? rec.abn : '-'} | SB: ${rec.sb !== '' ? rec.sb : '-'} | MF: ${rec.mf !== '' ? rec.mf : '-'} | GM: ${rec.gm !== '' ? rec.gm : '-'} | Qty W'ned: ${rec.qtyWned !== '' ? rec.qtyWned : '-'}
+                F'wed: ${escapeHtml_(rec.fwed || '-')} (ISO ${escapeHtml_(rec.isoWeek || '-')}) | W'ned: ${escapeHtml_(rec.wned || '-')}<br>
+                Norm: ${rec.norm !== '' ? rec.norm : '-'} | Abn: ${rec.abn !== '' ? rec.abn : '-'} | SB: ${rec.sb !== '' ? rec.sb : '-'} | MF: ${rec.mf !== '' ? rec.mf : '-'} | Qty W'ned: ${rec.qtyWned !== '' ? rec.qtyWned : '-'}
               </div>
               ${(pBreed || pFarr) ? `<div style="margin-top:6px;">${pBreed}${pFarr}</div>` : ''}
-              ${isVoid ? `<div style="margin-top:8px; color:var(--danger); font-size:12px;"><strong>Voided:</strong> ${rec.timeVoid} — ${rec.voidReason}</div>` : ''}
+              ${isVoid ? `<div style="margin-top:8px; color:var(--danger); font-size:12px;"><strong>Voided:</strong> ${escapeHtml_(rec.timeVoid)} — ${escapeHtml_(rec.voidReason)}</div>` : ''}
               <div class="btn-row">${editBtn}${voidBtn}</div>
             </div>
           </div>`;
@@ -1213,10 +1912,32 @@
     }
 
     function checkWeanedWarn() {
-      const wned = document.getElementById('fWned').value.trim();
-      const qw = document.getElementById('fQtyWned').value.trim();
       const el = document.getElementById('weanedWarn');
+      const wned = document.getElementById('fWned').value.trim();
 
+      if (STATE.weanRows.length > 0) {
+        const checked = STATE.weanRows.filter(r => r.weaned && r.status !== 'DEAD');
+        if (checked.length > 0 && !wned) {
+          el.textContent = '⚠️ Weaning piglet(s) selected — please enter Weaned Date before saving.';
+          el.classList.remove('hidden');
+          return;
+        }
+        if (wned) {
+          const missingWt = checked.some(r => String(r.weanedWt || '').trim() === '' || Number(r.weanedWt) <= 0);
+          if (missingWt) {
+            el.textContent = '⚠️ Please enter Weaned Wt. (kg) for every checked surviving piglet before saving.';
+            el.classList.remove('hidden');
+            return;
+          }
+        }
+        el.textContent = '';
+        el.classList.add('hidden');
+        return;
+      }
+
+      // Legacy fallback two-way check (when no linked piglets in Piglet Record)
+      const qwEl = document.getElementById('fQtyWned');
+      const qw = qwEl ? qwEl.value.trim() : '';
       if (wned !== '' && qw === '') {
         el.textContent = '⚠️ Weaned Date is filled in — please enter Qty Weaned (put 0 if none) before saving.';
         el.classList.remove('hidden');
@@ -1275,7 +1996,10 @@
     function openNewAiForm() {
       STATE.isNewAi = true;
       STATE.editingTransNo = null;
+      STATE.editingRec = null;
       STATE.origDates = {};
+      STATE.pigletsBorn = [];
+      STATE.weanRows = [];
       resetPhoto();
 
       document.getElementById('formTitle').textContent = '➕ New A.I.';
@@ -1315,6 +2039,7 @@
       const rec = STATE.currentSow.records[idx];
       STATE.isNewAi = false;
       STATE.editingTransNo = rec.transNo;
+      STATE.editingRec = rec;
       STATE.origDates = {
         fDate: rec.date || '',
         fHeatDate: rec.heatDate || '',
@@ -1324,6 +2049,8 @@
         fFwed: rec.fwed || '',
         fWned: rec.wned || ''
       };
+      STATE.pigletsBorn = [];
+      STATE.weanRows = [];
       resetPhoto();
 
       document.getElementById('formTitle').textContent = '✏️ Edit Parity ' + (rec.parity !== '' ? rec.parity : '-');
@@ -1354,14 +2081,56 @@
         setAiState(3, false);
         recalcAiHints();
       } else {
-        document.getElementById('fFwed').value = rec.fwed;
-        document.getElementById('fWned').value = rec.wned;
-        document.getElementById('fNorm').value = rec.norm;
-        document.getElementById('fAbn').value = rec.abn;
-        document.getElementById('fSb').value = rec.sb;
-        document.getElementById('fMf').value = rec.mf;
-        document.getElementById('fGm').value = rec.gm;
-        document.getElementById('fQtyWned').value = rec.qtyWned;
+        const fwedEl = document.getElementById('fFwed');
+        const fwedCal = document.getElementById('fFwedCalBtn');
+        const isLocked = Boolean(rec.birthLocked);
+
+        fwedEl.value = rec.fwed || '';
+        fwedEl.readOnly = isLocked;
+        fwedCal.classList.toggle('hidden', isLocked);
+        document.getElementById('fwedLockBadge').classList.toggle('hidden', !isLocked);
+
+        document.getElementById('fWned').value = rec.wned || '';
+
+        // Birth Locked vs. Piglet Born Panel
+        document.getElementById('birthLockedBox').classList.toggle('hidden', !isLocked);
+        document.getElementById('pigletBornBox').classList.toggle('hidden', isLocked);
+
+        if (isLocked) {
+          document.getElementById('lkNorm').textContent = rec.norm !== '' ? rec.norm : '0';
+          document.getElementById('lkAbn').textContent = rec.abn !== '' ? rec.abn : '0';
+          document.getElementById('lkSb').textContent = rec.sb !== '' ? rec.sb : '0';
+          document.getElementById('lkMf').textContent = rec.mf !== '' ? rec.mf : '0';
+        } else {
+          renderPigletBornRows();
+        }
+
+        // Option B Weaning vs Legacy Qty Weaned
+        const linked = (STATE.currentSow && Array.isArray(STATE.currentSow.latestParityPiglets))
+          ? STATE.currentSow.latestParityPiglets
+          : [];
+
+        if (linked.length > 0) {
+          STATE.weanRows = linked.map(p => ({
+            recordId: p.recordId,
+            eartag: p.eartag,
+            gender: p.gender,
+            bdayWt: p.bdayWt,
+            status: p.status,
+            weaned: Boolean(p.weanedDate) || (Boolean(rec.wned) && p.status !== 'DEAD'),
+            weanedWt: p.weanedWt !== '' ? p.weanedWt : ''
+          }));
+          document.getElementById('optionBWeanBox').classList.remove('hidden');
+          document.getElementById('legacyWeanBox').classList.add('hidden');
+          renderOptionBWeanList();
+        } else {
+          STATE.weanRows = [];
+          document.getElementById('optionBWeanBox').classList.add('hidden');
+          // Only show legacy manual Qty Weaned if birth is already locked (older parity from old sheet)
+          document.getElementById('legacyWeanBox').classList.toggle('hidden', !isLocked);
+          document.getElementById('fQtyWned').value = rec.qtyWned !== '' ? rec.qtyWned : '';
+        }
+
         checkWeanedWarn();
       }
 
@@ -1373,27 +2142,13 @@
       closeDatePicker();
       closeListPicker();
       resetPhoto();
+      STATE.pigletsBorn = [];
+      STATE.weanRows = [];
       document.getElementById('formCard').classList.add('hidden');
     }
 
     async function submitMovement() {
       if (STATE.user.department === 'BREEDING' && STATE.isNewAi && !checkBreedingMandatory_()) return;
-      if (STATE.user.department === 'FARROWING') {
-        const wned = document.getElementById('fWned').value.trim();
-        const qw = document.getElementById('fQtyWned').value.trim();
-        if (wned !== '' && qw === '') {
-          checkWeanedWarn();
-          toast('Please enter Qty Weaned (put 0 if none).', 'err');
-          document.getElementById('fQtyWned').focus();
-          return;
-        }
-        if (qw !== '' && wned === '') {
-          checkWeanedWarn();
-          toast('Please enter Weaned Date.', 'err');
-          document.getElementById('fWned').focus();
-          return;
-        }
-      }
 
       const payload = {
         isNew: STATE.isNewAi,
@@ -1426,14 +2181,82 @@
         payload.bred3 = document.getElementById('fBred3').value;
         payload.time3 = document.getElementById('fTime3').value;
       } else {
-        payload.fwed = document.getElementById('fFwed').value;
-        payload.wned = document.getElementById('fWned').value;
-        payload.norm = document.getElementById('fNorm').value;
-        payload.abn = document.getElementById('fAbn').value;
-        payload.sb = document.getElementById('fSb').value;
-        payload.mf = document.getElementById('fMf').value;
-        payload.gm = document.getElementById('fGm').value;
-        payload.qtyWned = document.getElementById('fQtyWned').value;
+        const isLocked = Boolean(STATE.editingRec && STATE.editingRec.birthLocked);
+        const fwedVal = document.getElementById('fFwed').value.trim();
+        const wnedVal = document.getElementById('fWned').value.trim();
+
+        // Validate Piglet Born entries if adding new births
+        if (!isLocked && STATE.pigletsBorn.length > 0) {
+          if (!fwedVal) {
+            toast('Please enter Farrowed Date before saving Piglet Born.', 'err');
+            document.getElementById('fFwed').focus();
+            return;
+          }
+          for (let i = 0; i < STATE.pigletsBorn.length; i++) {
+            const p = STATE.pigletsBorn[i];
+            const isLive = (p.birthType === 'NORMAL' || p.birthType === 'ABNORMAL');
+            if (isLive) {
+              if (!p.gender) { toast('Piglet #' + (i + 1) + ': tap M or F for Gender.', 'err'); return; }
+              if (String(p.bdayWt || '').trim() === '' || Number(p.bdayWt) <= 0) {
+                toast('Piglet #' + (i + 1) + ': enter Bday Wt. (kg).', 'err'); return;
+              }
+            }
+          }
+          payload.pigletsBorn = STATE.pigletsBorn.map(p => ({
+            birthType: p.birthType,
+            gender: p.gender,
+            bdayWt: p.bdayWt
+          }));
+        } else if (!isLocked && fwedVal) {
+          toast('Please add at least 1 piglet under "Piglet Born" when entering a Farrowed Date.', 'err');
+          return;
+        }
+
+        payload.fwed = fwedVal;
+        payload.wned = wnedVal;
+
+        // Option B Weaning vs Legacy Qty Weaned
+        if (STATE.weanRows.length > 0) {
+          const checkedAlive = STATE.weanRows.filter(r => r.weaned && r.status !== 'DEAD');
+          if (checkedAlive.length > 0 && !wnedVal) {
+            checkWeanedWarn();
+            toast('Please enter Weaned Date.', 'err');
+            document.getElementById('fWned').focus();
+            return;
+          }
+          if (wnedVal) {
+            for (let i = 0; i < checkedAlive.length; i++) {
+              if (String(checkedAlive[i].weanedWt || '').trim() === '' || Number(checkedAlive[i].weanedWt) <= 0) {
+                checkWeanedWarn();
+                toast('Please enter Weaned Wt. (kg) for every checked piglet.', 'err');
+                return;
+              }
+            }
+          }
+          payload.weanedPiglets = STATE.weanRows.map(r => ({
+            recordId: r.recordId,
+            weaned: Boolean(r.weaned && r.status !== 'DEAD'),
+            weanedWt: r.weanedWt
+          }));
+        } else if (isLocked) {
+          const qw = document.getElementById('fQtyWned').value.trim();
+          if (wnedVal !== '' && qw === '') {
+            checkWeanedWarn();
+            toast('Please enter Qty Weaned (put 0 if none).', 'err');
+            document.getElementById('fQtyWned').focus();
+            return;
+          }
+          if (qw !== '' && wnedVal === '') {
+            checkWeanedWarn();
+            toast('Please enter Weaned Date.', 'err');
+            document.getElementById('fWned').focus();
+            return;
+          }
+          payload.qtyWned = qw;
+        } else if (wnedVal) {
+          toast('Save Piglet Born first before encoding Weaned Date.', 'err');
+          return;
+        }
       }
 
       setBtnBusy('saveBtn', true);
@@ -1477,6 +2300,9 @@
       }
     }
 
+    // ======================================================
+    // REPORTS & OWNER / FARROWING SUPERVISOR ANALYTICS
+    // ======================================================
     async function loadReport() {
       const filters = {
         startDate: document.getElementById('rStart').value.trim(),
@@ -1490,32 +2316,96 @@
         setBtnBusy('loadReportBtn', false, 'Show Report');
         const s = res.summary;
         document.getElementById('kpiArea').innerHTML = `
-          <div class="kpi"><div class="val">${s.active.toLocaleString()}</div><div class="lbl">Active</div></div>
-          <div class="kpi"><div class="val">${s.norm.toLocaleString()}</div><div class="lbl">Norm. Born</div></div>
+          <div class="kpi"><div class="val">${s.active.toLocaleString()}</div><div class="lbl">Active Mov.</div></div>
+          <div class="kpi"><div class="val">${(s.norm + s.abn).toLocaleString()}</div><div class="lbl">Liveborn</div></div>
           <div class="kpi"><div class="val">${s.wned.toLocaleString()}</div><div class="lbl">Qty W'ned</div></div>
         `;
 
+        // Owner / Farrowing Supervisor / Admin Piglet Analytics
+        const pa = res.pigletAnalytics;
+        const paArea = document.getElementById('pigletAnalyticsArea');
+        if (pa && pa.kpis) {
+          paArea.classList.remove('hidden');
+          const k = pa.kpis;
+          document.getElementById('paKpiGrid').innerHTML = `
+            <div class="kpi"><div class="val">${k.littersCount.toLocaleString()}</div><div class="lbl">Litters F'wed</div></div>
+            <div class="kpi"><div class="val">${k.stillborn} <span style="font-size:12px;">(${k.stillbornPct}%)</span></div><div class="lbl">Stillborn</div></div>
+            <div class="kpi"><div class="val">${k.mummified} <span style="font-size:12px;">(${k.mummifiedPct}%)</span></div><div class="lbl">Mummified</div></div>
+            <div class="kpi"><div class="val">${k.postBirthDeaths} <span style="font-size:12px;">(${k.postBirthMortPct}%)</span></div><div class="lbl">Piglet Mort.</div></div>
+            <div class="kpi"><div class="val">${k.avgBdayWt ? k.avgBdayWt + ' kg' : '-'}</div><div class="lbl">Avg Bday Wt.</div></div>
+            <div class="kpi"><div class="val">${k.avgWeanedWt ? k.avgWeanedWt + ' kg' : '-'}</div><div class="lbl">Avg W'ned Wt.</div></div>
+            <div class="kpi ${k.untaggedLiveTotal > 0 ? 'kpi-alert' : ''}" style="grid-column: span 2;">
+              <div class="val">${k.untaggedLiveTotal.toLocaleString()}</div>
+              <div class="lbl">🏷️ Live Piglets Needing Eartag (Farm-Wide)</div>
+            </div>
+            <div class="kpi"><div class="val">${k.totalBorn.toLocaleString()}</div><div class="lbl">Total Born</div></div>
+          `;
+
+          // Untagged by Sow/Pen table
+          const untaggedWrap = document.getElementById('paUntaggedWrap');
+          const untaggedList = pa.untaggedBySow || [];
+          untaggedWrap.classList.toggle('hidden', !untaggedList.length);
+          if (untaggedList.length) {
+            document.querySelector('#paUntaggedTable tbody').innerHTML = untaggedList.map(u => `
+              <tr><td><strong>${escapeHtml_(u.sow)}</strong></td><td>${escapeHtml_(u.bday)}</td><td>${escapeHtml_(u.loc)}</td><td><strong>${u.count}</strong></td></tr>
+            `).join('');
+          }
+
+          // Sow x Boar Genetic Cross table
+          const crossWrap = document.getElementById('paCrossWrap');
+          const crosses = pa.geneticCrosses || [];
+          crossWrap.classList.toggle('hidden', !crosses.length);
+          if (crosses.length) {
+            document.querySelector('#paCrossTable tbody').innerHTML = crosses.map(c => `
+              <tr>
+                <td><strong>${escapeHtml_(c.sowType)}</strong></td>
+                <td><strong>${escapeHtml_(c.boarType)}</strong></td>
+                <td>${c.litters}</td>
+                <td>${c.avgLiveBorn}</td>
+                <td>${c.avgBdayWt ? c.avgBdayWt + ' kg' : '-'}</td>
+                <td>${c.avgWeanedWt ? c.avgWeanedWt + ' kg' : '-'}</td>
+                <td><strong>${c.survivalPct}%</strong></td>
+              </tr>
+            `).join('');
+          }
+
+          // Top Mortality Causes table
+          const causeWrap = document.getElementById('paCauseWrap');
+          const causes = pa.mortalityCauses || [];
+          causeWrap.classList.toggle('hidden', !causes.length);
+          if (causes.length) {
+            document.querySelector('#paCauseTable tbody').innerHTML = causes.map(c => `
+              <tr><td><strong>${escapeHtml_(c.cause)}</strong></td><td>${c.count}</td><td>${c.pct}%</td></tr>
+            `).join('');
+          }
+        } else {
+          paArea.classList.add('hidden');
+        }
+
+        // Feed Mill Population table
         const isFeedMill = STATE.user.role === 'FEED MILL';
         document.getElementById('feedMillArea').classList.toggle('hidden', !isFeedMill);
         if (isFeedMill) {
           const tb = document.querySelector('#feedMillTable tbody');
-          tb.innerHTML = res.bldgSummary.map(b => `<tr><td>${b.bldg}</td><td>${b.row}</td><td>${b.pen}</td><td><strong>${b.count.toLocaleString()}</strong></td></tr>`).join('') || '<tr><td colspan="4">No data</td></tr>';
+          tb.innerHTML = res.bldgSummary.map(b => `<tr><td>${escapeHtml_(b.bldg)}</td><td>${escapeHtml_(b.row)}</td><td>${escapeHtml_(b.pen)}</td><td><strong>${b.count.toLocaleString()}</strong></td></tr>`).join('') || '<tr><td colspan="4">No data</td></tr>';
         }
 
+        // Standard Sow Movements table
         const thead = document.querySelector('#reportTable thead');
         const tbody = document.querySelector('#reportTable tbody');
-        thead.innerHTML = '<tr><th>Perm ID</th><th>Status</th><th>Date</th><th>Loc</th><th>ISO</th><th>Norm</th><th>W\'ned</th>' + (STATE.user.role === 'ADMIN' ? '<th>Action</th>' : '') + '</tr>';
+        thead.innerHTML = '<tr><th>Perm ID</th><th>Status</th><th>Date</th><th>Loc</th><th>ISO</th><th>Norm</th><th>Abn</th><th>W\'ned</th>' + (STATE.user.role === 'ADMIN' ? '<th>Action</th>' : '') + '</tr>';
         tbody.innerHTML = res.rows.map(r => `
           <tr style="${r.timeVoid ? 'opacity:0.55; text-decoration:line-through;' : ''}">
-            <td>${r.permId}</td>
-            <td>${r.timeVoid ? 'VOID' : r.status}</td>
-            <td>${r.fwed || r.date || r.bred1}</td>
-            <td>${r.bldg}-${r.row}-${r.pen}</td>
-            <td>${r.isoWeek}</td>
+            <td>${escapeHtml_(r.permId)}</td>
+            <td>${r.timeVoid ? 'VOID' : escapeHtml_(r.status)}</td>
+            <td>${escapeHtml_(r.fwed || r.date || r.bred1)}</td>
+            <td>${escapeHtml_(r.bldg + '-' + r.row + '-' + r.pen)}</td>
+            <td>${escapeHtml_(r.isoWeek)}</td>
             <td>${r.norm}</td>
+            <td>${r.abn}</td>
             <td>${r.qtyWned}</td>
             ${STATE.user.role === 'ADMIN' ? `<td>${r.timeVoid ? '' : `<button class="btn btn-danger btn-sm" onclick="openVoidModal('${r.transNo}')">Void</button>`}</td>` : ''}
-          </tr>`).join('') || '<tr><td colspan="8">No records match filter.</td></tr>';
+          </tr>`).join('') || '<tr><td colspan="9">No records match filter.</td></tr>';
       } catch (e) {
         setBtnBusy('loadReportBtn', false, 'Show Report');
         toast((e && e.message) || 'Could not load report.', 'err');
