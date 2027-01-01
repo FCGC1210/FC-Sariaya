@@ -108,6 +108,11 @@
     .pb-count-box { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 4px; text-align: center; }
     .pb-count-box .n { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
     .pb-count-box .l { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pb-summary-wrap { margin-top: 12px; padding-top: 12px; border-top: 2px dashed #a5d6a7; }
+    .pb-gender-summary { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pb-g-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+    .pb-g-m { background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; }
+    .pb-g-f { background: #fce4ec; color: #880e4f; border: 1px solid #f48fb1; }
     .pb-row { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
     .pb-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; color: var(--primary-dark); }
     .gender-picks { display: flex; gap: 8px; }
@@ -226,13 +231,13 @@
       <div id="loginErr" style="color:var(--danger); font-size:13px; font-weight:700; min-height:20px; margin-bottom:8px;"></div>
       <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">🚪 Enter App</button>
     </div>
-    <div class="footer">FC Sariaya • v2.1</div>
+    <div class="footer">FC Sariaya • v2.1.1</div>
   </div>
 
   <!-- MAIN APP -->
   <div id="appView" class="container hidden">
 
-    <!-- FARROWING QUICK ACTION: SEARCH PIGLET (REPLACES OLD PIGLET MORTALITY BUTTON) -->
+    <!-- FARROWING QUICK ACTION: SEARCH PIGLET -->
     <div id="searchPigletBtnCard" class="card hidden" style="padding:12px;">
       <button type="button" class="btn btn-danger" onclick="openSearchPigletPanel()">🔍 Search Piglet (Mortality / Move)</button>
     </div>
@@ -456,7 +461,13 @@
 
         <!-- BIRTH LOCKED VIEW (WHEN ALREADY ENCODED) -->
         <div id="birthLockedBox" class="birth-locked-box hidden">
-          <div style="font-weight:800; color:var(--primary-dark); font-size:14px; margin-bottom:6px;">🔒 Piglet Birth Counts (Locked)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <strong style="color:var(--primary-dark); font-size:14px;">🔒 Piglet Birth Counts (Locked)</strong>
+            <div id="lkGenderSummary" class="pb-gender-summary hidden">
+              <span class="pb-g-pill pb-g-m">♂ Male: <strong id="lkMale">0</strong></span>
+              <span class="pb-g-pill pb-g-f">♀ Female: <strong id="lkFemale">0</strong></span>
+            </div>
+          </div>
           <div class="pb-counts" style="margin:0;">
             <div class="pb-count-box"><div id="lkNorm" class="n">-</div><div class="l">Normal</div></div>
             <div class="pb-count-box"><div id="lkAbn" class="n">-</div><div class="l">Abnormal</div></div>
@@ -466,7 +477,7 @@
           <div style="font-size:11px; color:var(--muted); margin-top:6px;">Birth counts are permanently locked once saved.</div>
         </div>
 
-        <!-- PIGLET BORN ENCODING PANEL (WHEN NOT YET LOCKED) -->
+        <!-- PIGLET BORN ENCODING PANEL (TOTALS PLACED AFTER INDIVIDUAL PIGLETS) -->
         <div id="pigletBornBox" class="pb-panel hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:var(--primary-dark); font-size:15px;">🐷 Piglet Born (Add 1 or more)</strong>
@@ -475,19 +486,30 @@
               <button type="button" class="btn btn-sky btn-xs" onclick="addPigletBornRows(5)">⚡ +5 Normal</button>
             </div>
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:4px;">Totals are auto-counted for the Sow Card and each piglet is saved to Piglet Record.</div>
-
-          <div class="pb-counts">
-            <div class="pb-count-box"><div id="pbCntNorm" class="n">0</div><div class="l">Normal</div></div>
-            <div class="pb-count-box"><div id="pbCntAbn" class="n">0</div><div class="l">Abnormal</div></div>
-            <div class="pb-count-box"><div id="pbCntSb" class="n">0</div><div class="l">Stillborn</div></div>
-            <div class="pb-count-box"><div id="pbCntMf" class="n">0</div><div class="l">Mummified</div></div>
-          </div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Totals are auto-counted below for the Sow Card and each piglet is saved to Piglet Record.</div>
 
           <div id="pbList"></div>
 
-          <div id="pbBottomAdd" class="hidden" style="margin-top:8px;">
+          <div id="pbBottomAdd" class="hidden" style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" onclick="addPigletBornRows(1)">➕ Add Another Piglet</button>
+            <button type="button" class="btn btn-sky btn-sm" onclick="addPigletBornRows(5)">⚡ +5 Normal</button>
+          </div>
+
+          <!-- AUTO-COUNTED TOTALS + MALE / FEMALE AT THE BOTTOM -->
+          <div class="pb-summary-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <strong style="font-size:13px; color:var(--primary-dark);">📊 Total Encoded: <span id="pbCntTotal">0</span></strong>
+              <div class="pb-gender-summary">
+                <span class="pb-g-pill pb-g-m">♂ Male: <strong id="pbCntMale">0</strong></span>
+                <span class="pb-g-pill pb-g-f">♀ Female: <strong id="pbCntFemale">0</strong></span>
+              </div>
+            </div>
+            <div class="pb-counts" style="margin:0;">
+              <div class="pb-count-box"><div id="pbCntNorm" class="n">0</div><div class="l">Normal</div></div>
+              <div class="pb-count-box"><div id="pbCntAbn" class="n">0</div><div class="l">Abnormal</div></div>
+              <div class="pb-count-box"><div id="pbCntSb" class="n">0</div><div class="l">Stillborn</div></div>
+              <div class="pb-count-box"><div id="pbCntMf" class="n">0</div><div class="l">Mummified</div></div>
+            </div>
           </div>
         </div>
 
@@ -592,7 +614,7 @@
       </div>
     </div>
 
-    <div class="footer">FC Sariaya Farm App • v2.1</div>
+    <div class="footer">FC Sariaya Farm App • v2.1.1</div>
   </div>
 
   <!-- ADMIN VOID MODAL -->
@@ -687,8 +709,8 @@
       weanRows: [],
       // Search Piglet state
       spMode: 'eartag',
-      spSingle: null,       // { isLegacy, piglet, mode, bldg, row, pen, causeOfDeath, dateOfDeath, origDod, photoBase64, photoName }
-      spSowPiglets: []      // array of editable piglet items for By Sow mode
+      spSingle: null,
+      spSowPiglets: []
     };
 
     // ======================================================
@@ -700,7 +722,7 @@
         reader.onerror = () => reject(new Error('Could not read photo.'));
         reader.onload = ev => {
           const img = new Image();
-          img.onerror = () => resolve(ev.target.result); // fallback to raw data URL
+          img.onerror = () => resolve(ev.target.result);
           img.onload = () => {
             try {
               const limit = maxDim || 1200;
@@ -804,7 +826,6 @@
       countEl.textContent = filtered.length + ' option' + (filtered.length === 1 ? '' : 's') + (filtered.length > 150 ? ' (type to narrow)' : '');
 
       let html = '';
-      // Legacy fallback: allow using typed eartag directly if not an exact match in list
       if (LP.allowCustom && rawQ) {
         const hasExact = LP.items.some(it => it.value.toLowerCase() === q);
         if (!hasExact) {
@@ -868,7 +889,6 @@
       document.getElementById('searchPigletCard').classList.remove('hidden');
       document.getElementById('searchPigletCard').scrollIntoView({ behavior: 'smooth' });
       switchSpMode('eartag');
-      // Refresh live Piglet Eartag dropdown from Piglet Record
       try {
         const res = await callApi('waGetPigletEartags', { pin: STATE.pin });
         STATE.pigletEartags = res.eartags || [];
@@ -1064,7 +1084,6 @@
         STATE.spSingle = null;
         document.getElementById('spEartagInput').value = '';
         document.getElementById('spEartagResult').innerHTML = '';
-        // Refresh eartags list silently
         callApi('waGetPigletEartags', { pin: STATE.pin }).then(r => { STATE.pigletEartags = r.eartags || []; }).catch(() => {});
       } catch (e) {
         setBtnBusy('spSaveSingleBtn', false, '💾 Save to Piglet Record');
@@ -1262,7 +1281,6 @@
         const res = await callApi('waSavePigletUpdates', { pin: STATE.pin, updates: updates });
         setBtnBusy('spSaveSowBtn', false, '💾 Save Selected Piglet(s)');
         toast(res.message, 'ok');
-        // Reload sow's piglets so updated statuses show immediately
         searchPigletsBySow();
       } catch (e) {
         setBtnBusy('spSaveSowBtn', false, '💾 Save Selected Piglet(s)');
@@ -1271,7 +1289,7 @@
     }
 
     // ======================================================
-    // FARROWING: PIGLET BORN MULTI-ENTRY + LIVE SUM COUNTS
+    // FARROWING: PIGLET BORN MULTI-ENTRY + LIVE BOTTOM TOTALS
     // ======================================================
     function addPigletBornRows(count) {
       const n = Number(count) || 1;
@@ -1303,17 +1321,22 @@
     }
 
     function updatePigletBornCounts() {
-      let cNorm = 0, cAbn = 0, cSb = 0, cMf = 0;
+      let cNorm = 0, cAbn = 0, cSb = 0, cMf = 0, cMale = 0, cFemale = 0;
       STATE.pigletsBorn.forEach(p => {
         if (p.birthType === 'NORMAL') cNorm++;
         else if (p.birthType === 'ABNORMAL') cAbn++;
         else if (p.birthType === 'STILLBORN') cSb++;
         else if (p.birthType === 'MUMMIFIED') cMf++;
+        if (p.gender === 'M') cMale++;
+        else if (p.gender === 'F') cFemale++;
       });
       document.getElementById('pbCntNorm').textContent = cNorm;
       document.getElementById('pbCntAbn').textContent = cAbn;
       document.getElementById('pbCntSb').textContent = cSb;
       document.getElementById('pbCntMf').textContent = cMf;
+      document.getElementById('pbCntTotal').textContent = STATE.pigletsBorn.length;
+      document.getElementById('pbCntMale').textContent = cMale;
+      document.getElementById('pbCntFemale').textContent = cFemale;
     }
 
     function renderPigletBornRows() {
@@ -1369,7 +1392,6 @@
       const wned = document.getElementById('fWned').value.trim();
       const hasLinked = STATE.weanRows.length > 0;
       if (hasLinked) {
-        // When user fills Weaned Date for the first time, auto-check all ALIVE piglets
         if (wned && !STATE.weanRows.some(r => r.weaned)) {
           STATE.weanRows.forEach(r => { if (r.status !== 'DEAD') r.weaned = true; });
         }
@@ -1594,7 +1616,6 @@
       closeDatePicker();
     }
 
-    // Allow unchanged original dates on blur; enforce 2-day rule only if changed
     document.addEventListener('blur', e => {
       if (e.target && e.target.classList && e.target.classList.contains('dp-input') && !e.target.readOnly) {
         const parsed = parseMMDDYYYY(e.target.value);
@@ -1935,7 +1956,6 @@
         return;
       }
 
-      // Legacy fallback two-way check (when no linked piglets in Piglet Record)
       const qwEl = document.getElementById('fQtyWned');
       const qw = qwEl ? qwEl.value.trim() : '';
       if (wned !== '' && qw === '') {
@@ -2092,7 +2112,10 @@
 
         document.getElementById('fWned').value = rec.wned || '';
 
-        // Birth Locked vs. Piglet Born Panel
+        const linked = (STATE.currentSow && Array.isArray(STATE.currentSow.latestParityPiglets))
+          ? STATE.currentSow.latestParityPiglets
+          : [];
+
         document.getElementById('birthLockedBox').classList.toggle('hidden', !isLocked);
         document.getElementById('pigletBornBox').classList.toggle('hidden', isLocked);
 
@@ -2101,14 +2124,20 @@
           document.getElementById('lkAbn').textContent = rec.abn !== '' ? rec.abn : '0';
           document.getElementById('lkSb').textContent = rec.sb !== '' ? rec.sb : '0';
           document.getElementById('lkMf').textContent = rec.mf !== '' ? rec.mf : '0';
+
+          const lkGenderWrap = document.getElementById('lkGenderSummary');
+          if (linked.length > 0) {
+            const mCnt = linked.filter(p => p.gender === 'M').length;
+            const fCnt = linked.filter(p => p.gender === 'F').length;
+            document.getElementById('lkMale').textContent = mCnt;
+            document.getElementById('lkFemale').textContent = fCnt;
+            lkGenderWrap.classList.remove('hidden');
+          } else {
+            lkGenderWrap.classList.add('hidden');
+          }
         } else {
           renderPigletBornRows();
         }
-
-        // Option B Weaning vs Legacy Qty Weaned
-        const linked = (STATE.currentSow && Array.isArray(STATE.currentSow.latestParityPiglets))
-          ? STATE.currentSow.latestParityPiglets
-          : [];
 
         if (linked.length > 0) {
           STATE.weanRows = linked.map(p => ({
@@ -2126,7 +2155,6 @@
         } else {
           STATE.weanRows = [];
           document.getElementById('optionBWeanBox').classList.add('hidden');
-          // Only show legacy manual Qty Weaned if birth is already locked (older parity from old sheet)
           document.getElementById('legacyWeanBox').classList.toggle('hidden', !isLocked);
           document.getElementById('fQtyWned').value = rec.qtyWned !== '' ? rec.qtyWned : '';
         }
@@ -2185,7 +2213,6 @@
         const fwedVal = document.getElementById('fFwed').value.trim();
         const wnedVal = document.getElementById('fWned').value.trim();
 
-        // Validate Piglet Born entries if adding new births
         if (!isLocked && STATE.pigletsBorn.length > 0) {
           if (!fwedVal) {
             toast('Please enter Farrowed Date before saving Piglet Born.', 'err');
@@ -2215,7 +2242,6 @@
         payload.fwed = fwedVal;
         payload.wned = wnedVal;
 
-        // Option B Weaning vs Legacy Qty Weaned
         if (STATE.weanRows.length > 0) {
           const checkedAlive = STATE.weanRows.filter(r => r.weaned && r.status !== 'DEAD');
           if (checkedAlive.length > 0 && !wnedVal) {
@@ -2321,7 +2347,6 @@
           <div class="kpi"><div class="val">${s.wned.toLocaleString()}</div><div class="lbl">Qty W'ned</div></div>
         `;
 
-        // Owner / Farrowing Supervisor / Admin Piglet Analytics
         const pa = res.pigletAnalytics;
         const paArea = document.getElementById('pigletAnalyticsArea');
         if (pa && pa.kpis) {
@@ -2341,7 +2366,6 @@
             <div class="kpi"><div class="val">${k.totalBorn.toLocaleString()}</div><div class="lbl">Total Born</div></div>
           `;
 
-          // Untagged by Sow/Pen table
           const untaggedWrap = document.getElementById('paUntaggedWrap');
           const untaggedList = pa.untaggedBySow || [];
           untaggedWrap.classList.toggle('hidden', !untaggedList.length);
@@ -2351,7 +2375,6 @@
             `).join('');
           }
 
-          // Sow x Boar Genetic Cross table
           const crossWrap = document.getElementById('paCrossWrap');
           const crosses = pa.geneticCrosses || [];
           crossWrap.classList.toggle('hidden', !crosses.length);
@@ -2369,7 +2392,6 @@
             `).join('');
           }
 
-          // Top Mortality Causes table
           const causeWrap = document.getElementById('paCauseWrap');
           const causes = pa.mortalityCauses || [];
           causeWrap.classList.toggle('hidden', !causes.length);
@@ -2382,7 +2404,6 @@
           paArea.classList.add('hidden');
         }
 
-        // Feed Mill Population table
         const isFeedMill = STATE.user.role === 'FEED MILL';
         document.getElementById('feedMillArea').classList.toggle('hidden', !isFeedMill);
         if (isFeedMill) {
@@ -2390,7 +2411,6 @@
           tb.innerHTML = res.bldgSummary.map(b => `<tr><td>${escapeHtml_(b.bldg)}</td><td>${escapeHtml_(b.row)}</td><td>${escapeHtml_(b.pen)}</td><td><strong>${b.count.toLocaleString()}</strong></td></tr>`).join('') || '<tr><td colspan="4">No data</td></tr>';
         }
 
-        // Standard Sow Movements table
         const thead = document.querySelector('#reportTable thead');
         const tbody = document.querySelector('#reportTable tbody');
         thead.innerHTML = '<tr><th>Perm ID</th><th>Status</th><th>Date</th><th>Loc</th><th>ISO</th><th>Norm</th><th>Abn</th><th>W\'ned</th>' + (STATE.user.role === 'ADMIN' ? '<th>Action</th>' : '') + '</tr>';
