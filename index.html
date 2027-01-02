@@ -11,6 +11,8 @@
       --accent: #e8f5e9;
       --sky: #e3f2fd;
       --sky-text: #1565c0;
+      --indigo: #ede9fe;
+      --indigo-text: #4c1d95;
       --bg: #f6f8f4;
       --card: #ffffff;
       --text: #22303c;
@@ -60,14 +62,17 @@
     /* Big Friendly Buttons */
     .btn { width: 100%; padding: 14px 16px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; gap: 8px; transition: transform 0.08s, opacity 0.15s; }
     .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 3px 0 #1b4332; }
+    .btn-batch { background: #1565c0; color: #fff; box-shadow: 0 3px 0 #0d47a1; }
     .btn-secondary { background: #eaf0ec; color: var(--primary-dark); }
     .btn-sky { background: var(--sky); color: var(--sky-text); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 10px 14px; font-size: 13px; width: auto; border-radius: 12px; }
     .btn-xs { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 10px; }
     .btn-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .qa-grid { grid-template-columns: 1fr; } }
 
     /* Custom Searchable Dropdown Field Wrapper */
     .pick-wrap { position: relative; display: flex; align-items: center; width: 100%; }
@@ -95,7 +100,20 @@
     .seg-pills { display: flex; gap: 8px; margin: 10px 0; }
     .seg-pill { flex: 1; padding: 12px 8px; border: 2.5px solid var(--border); border-radius: 14px; text-align: center; font-weight: 800; font-size: 14px; cursor: pointer; background: #fff; color: var(--text); user-select: none; }
     .seg-pill.active { border-color: var(--primary); background: var(--accent); color: var(--primary-dark); }
+    .seg-pill.active-sky { border-color: #1565c0; background: var(--sky); color: #0d47a1; }
     .seg-pill.active-danger { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .seg-pill.disabled { background: #e9ecef; color: #94a3b8; border-color: #cbd5e1; opacity: 0.72; cursor: not-allowed; }
+    .seg-pill-sub { display: block; font-size: 11px; font-weight: 700; margin-top: 2px; opacity: 0.85; }
+
+    /* Batch Movement Sections & Toggles */
+    .bm-section { border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; background: #fafcfa; }
+    .bm-section.on { border-color: #90caf9; background: #f4f9ff; }
+    .bm-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; user-select: none; }
+    .bm-toggle-row input[type="checkbox"] { width: 22px; height: 22px; margin: 0; accent-color: #1565c0; cursor: pointer; flex-shrink: 0; }
+    .bm-item { background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .bm-item.warn-card { border-color: #f59e0b; background: #fffdf5; }
+    .bm-item.err-card { border-color: var(--danger); background: #fff5f5; }
+    .bm-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
 
     /* Parity Quick Pick Buttons */
     .parity-picks { display: flex; gap: 10px; margin-top: 6px; }
@@ -132,13 +150,15 @@
     .sp-card.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(45,106,79,0.18); }
     .sp-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f8faf8; padding: 10px; border-radius: 12px; font-size: 13px; margin: 8px 0; border: 1.5px solid var(--border); }
 
-    /* Photo Upload Box */
-    .photo-box { border: 2px dashed #81c784; background: #f1f8e9; border-radius: 14px; padding: 14px; text-align: center; margin-top: 14px; }
-    .photo-preview { max-width: 100%; max-height: 200px; border-radius: 12px; margin-top: 10px; border: 2px solid var(--border); }
+    /* Photo Upload Box (Camera + Gallery) */
+    .photo-box { border: 2px dashed #81c784; background: #f1f8e9; border-radius: 14px; padding: 12px; text-align: center; margin-top: 12px; }
+    .photo-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .photo-preview { max-width: 100%; max-height: 190px; border-radius: 12px; margin-top: 10px; border: 2px solid var(--border); }
 
     /* Cache pill & Warnings */
     .cache-pill { font-size: 11px; color: var(--primary-dark); background: var(--accent); padding: 4px 10px; border-radius: 99px; font-weight: 700; }
     .warn-note { font-size: 12px; color: var(--warn); background: var(--warn-bg); border: 1.5px solid #f59e0b; padding: 9px 11px; border-radius: 10px; margin-top: 8px; font-weight: 700; }
+    .err-note { font-size: 12px; color: var(--danger); background: var(--danger-bg); border: 1.5px solid #ef9a9a; padding: 9px 11px; border-radius: 10px; margin-top: 8px; font-weight: 700; }
     .info-note { font-size: 12px; color: var(--sky-text); background: var(--sky); border: 1.5px solid #90caf9; padding: 9px 11px; border-radius: 10px; margin-top: 8px; font-weight: 700; }
 
     /* Dual Date Picker */
@@ -231,18 +251,126 @@
       <div id="loginErr" style="color:var(--danger); font-size:13px; font-weight:700; min-height:20px; margin-bottom:8px;"></div>
       <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">🚪 Enter App</button>
     </div>
-    <div class="footer">FC Sariaya • v2.1.1</div>
+    <div class="footer">FC Sariaya • v2.2</div>
   </div>
 
   <!-- MAIN APP -->
   <div id="appView" class="container hidden">
 
-    <!-- FARROWING QUICK ACTION: SEARCH PIGLET -->
-    <div id="searchPigletBtnCard" class="card hidden" style="padding:12px;">
-      <button type="button" class="btn btn-danger" onclick="openSearchPigletPanel()">🔍 Search Piglet (Mortality / Move)</button>
+    <!-- QUICK ACTION BAR (BREEDING: BATCH MOVEMENT | FARROWING: BATCH MOVEMENT + SEARCH PIGLET) -->
+    <div id="quickActionsCard" class="card hidden" style="padding:12px;">
+      <div id="qaGrid" class="qa-grid">
+        <button type="button" id="batchOpenBtn" class="btn btn-batch" onclick="openBatchPanel()">📦 Batch Movement</button>
+        <button type="button" id="searchPigletOpenBtn" class="btn btn-danger hidden" onclick="openSearchPigletPanel()">🔍 Search Piglet (Mortality / Move)</button>
+      </div>
     </div>
 
-    <!-- SEARCH PIGLET PANEL (BY EARTAG OR BY SOW — UPDATES PIGLET RECORD ONLY) -->
+    <!-- ====================================================== -->
+    <!-- BATCH MOVEMENT PANEL (FOR SOW & FOR PIGLET)            -->
+    <!-- ====================================================== -->
+    <div id="batchCard" class="card hidden">
+      <div class="card-title">
+        <span style="color:#1565c0;">📦 Batch Movement</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeBatchPanel()">Close</button>
+      </div>
+
+      <!-- STEP 1: CHOOSE TARGET (SOW OR PIGLET) -->
+      <label style="margin-top:0;">1. Choose Target</label>
+      <div class="seg-pills" style="margin-top:6px;">
+        <div id="bmTargetSow" class="seg-pill active-sky" onclick="selectBatchTarget('SOW')">
+          🐖 FOR SOW
+          <span class="seg-pill-sub">Updates Sow Record</span>
+        </div>
+        <div id="bmTargetPiglet" class="seg-pill" onclick="selectBatchTarget('PIGLET')">
+          🐷 FOR PIGLET
+          <span id="bmPigletSub" class="seg-pill-sub">For Farrowing Only</span>
+        </div>
+      </div>
+
+      <!-- STEP 2A: OPTIONAL SHARED LOCATION (CASCADING BLDG -> ROW -> PEN) -->
+      <div id="bmLocSection" class="bm-section">
+        <label class="bm-toggle-row" style="margin:0;">
+          <span><strong>📍 Update Location (Optional)</strong></span>
+          <input id="bmLocToggle" type="checkbox" onchange="onBatchToggleChange()">
+        </label>
+        <div id="bmLocOffNote" style="font-size:12px; color:var(--muted); margin-top:4px;">Skipped — each animal keeps its current location.</div>
+        <div id="bmLocFields" class="hidden" style="margin-top:8px;">
+          <div class="grid-3">
+            <div><label style="margin-top:2px;">BLDG (Shared)</label><input id="bmBldg" type="text" placeholder="e.g. 5" oninput="onBatchSharedLocInput()"></div>
+            <div><label style="margin-top:2px;">ROW (Optional)</label><input id="bmRow" type="text" placeholder="blank = per row" oninput="onBatchSharedLocInput()"></div>
+            <div><label style="margin-top:2px;">PEN (Optional)</label><input id="bmPen" type="text" placeholder="blank = per row" oninput="onBatchSharedLocInput()"></div>
+          </div>
+          <div id="bmLocHint" class="info-note"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2B: OPTIONAL SHARED STATUS & STATUS DATE -->
+      <div id="bmStatusSection" class="bm-section on">
+        <label class="bm-toggle-row" style="margin:0;">
+          <span><strong>🏷️ Update Status &amp; Status Date (Optional)</strong></span>
+          <input id="bmStatusToggle" type="checkbox" checked onchange="onBatchToggleChange()">
+        </label>
+        <div id="bmStatusOffNote" class="hidden" style="font-size:12px; color:var(--muted); margin-top:4px;">Skipped — each animal keeps its current status.</div>
+        <div id="bmStatusFields" style="margin-top:8px;">
+          <div class="grid-2">
+            <div>
+              <label style="margin-top:2px;">Status <span class="req">*</span></label>
+              <select id="bmStatus" onchange="onBatchStatusChange()"></select>
+            </div>
+            <div>
+              <label style="margin-top:2px;">Status Date (max 2 days back) <span class="req">*</span></label>
+              <div class="date-wrap">
+                <input id="bmStatusDate" class="dp-input dp-limited" type="text" placeholder="MM-DD-YYYY" onchange="STATE.batch.statusDate = this.value">
+                <button type="button" class="cal-btn" onclick="openDatePicker('bmStatusDate', true)">📅</button>
+              </div>
+            </div>
+          </div>
+          <div id="bmStatusHint" class="warn-note hidden"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2C: OPTIONAL 1 GROUP PHOTO FOR ALL -->
+      <div id="bmGroupPhotoSection" class="bm-section">
+        <label class="bm-toggle-row" style="margin:0;">
+          <span><strong>📸 Use 1 Group Photo for All (Optional)</strong></span>
+          <input id="bmGroupPhotoToggle" type="checkbox" onchange="onBatchGroupPhotoToggle()">
+        </label>
+        <div id="bmGroupPhotoOffNote" style="font-size:12px; color:var(--muted); margin-top:4px;">Off — you can attach an individual photo per sow/piglet below.</div>
+        <div id="bmGroupPhotoBox" class="photo-box hidden" style="margin-top:8px;">
+          <input id="bmGroupCam" type="file" accept="image/*" capture="environment" class="hidden" onchange="onBatchGroupPhotoSelected(this)">
+          <input id="bmGroupGal" type="file" accept="image/*" class="hidden" onchange="onBatchGroupPhotoSelected(this)">
+          <div class="photo-btns">
+            <button type="button" class="btn btn-primary btn-xs" onclick="document.getElementById('bmGroupCam').click()">📷 Take Photo</button>
+            <button type="button" class="btn btn-sky btn-xs" onclick="document.getElementById('bmGroupGal').click()">🖼️ From Gallery</button>
+            <button type="button" id="bmGroupPhotoClear" class="btn btn-secondary btn-xs hidden" onclick="clearBatchGroupPhoto()">✖ Clear</button>
+          </div>
+          <div id="bmGroupPhotoStatus" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+          <img id="bmGroupPhotoPreview" class="photo-preview hidden" alt="Group photo">
+        </div>
+      </div>
+
+      <!-- STEP 3: ADD SOWS OR PIGLETS -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0 8px;">
+        <strong id="bmListTitle" style="color:var(--primary-dark); font-size:15px;">3. Sows in Batch (0)</strong>
+        <div id="bmAddSowWrap" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="addBatchSowPrompt()">➕ Add Sow Tag</button>
+        </div>
+        <div id="bmAddPigletWrap" class="hidden" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-xs" onclick="addBatchPigletByTagPrompt()">➕ Add by Eartag</button>
+          <button type="button" class="btn btn-sky btn-xs" onclick="addBatchPigletsBySowPrompt()">🐖 Load Live Litter by Sow</button>
+        </div>
+      </div>
+
+      <div id="bmItemList"></div>
+
+      <div class="btn-row">
+        <button type="button" id="bmSaveBtn" class="btn btn-batch" onclick="submitBatchMovement()">💾 Save Batch</button>
+      </div>
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- SEARCH PIGLET PANEL (BY EARTAG OR BY SOW)              -->
+    <!-- ====================================================== -->
     <div id="searchPigletCard" class="card hidden">
       <div class="card-title">
         <span>🔍 Search Piglet</span>
@@ -438,7 +566,7 @@
         </div>
       </div>
 
-      <!-- FARROWING SECTION (NO GEN. MORT; PIGLET BORN + BIRTH LOCK + OPTION B WEANING) -->
+      <!-- FARROWING SECTION (NO GEN. MORT; PIGLET BORN + BOTTOM TOTALS + BIRTH LOCK + OPTION B WEANING) -->
       <div id="farrowingSection" class="hidden">
         <hr style="border:none; border-top:2px dashed var(--border); margin:16px 0;">
 
@@ -459,7 +587,7 @@
           </div>
         </div>
 
-        <!-- BIRTH LOCKED VIEW (WHEN ALREADY ENCODED) -->
+        <!-- BIRTH LOCKED VIEW -->
         <div id="birthLockedBox" class="birth-locked-box hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
             <strong style="color:var(--primary-dark); font-size:14px;">🔒 Piglet Birth Counts (Locked)</strong>
@@ -477,7 +605,7 @@
           <div style="font-size:11px; color:var(--muted); margin-top:6px;">Birth counts are permanently locked once saved.</div>
         </div>
 
-        <!-- PIGLET BORN ENCODING PANEL (TOTALS PLACED AFTER INDIVIDUAL PIGLETS) -->
+        <!-- PIGLET BORN ENCODING PANEL (TOTALS + MALE/FEMALE AT THE BOTTOM) -->
         <div id="pigletBornBox" class="pb-panel hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="color:var(--primary-dark); font-size:15px;">🐷 Piglet Born (Add 1 or more)</strong>
@@ -495,7 +623,6 @@
             <button type="button" class="btn btn-sky btn-sm" onclick="addPigletBornRows(5)">⚡ +5 Normal</button>
           </div>
 
-          <!-- AUTO-COUNTED TOTALS + MALE / FEMALE AT THE BOTTOM -->
           <div class="pb-summary-wrap">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
               <strong style="font-size:13px; color:var(--primary-dark);">📊 Total Encoded: <span id="pbCntTotal">0</span></strong>
@@ -513,7 +640,7 @@
           </div>
         </div>
 
-        <!-- OPTION B WEANING PANEL (FOR PARITIES WITH LINKED PIGLETS IN PIGLET RECORD) -->
+        <!-- OPTION B WEANING PANEL -->
         <div id="optionBWeanBox" class="wean-panel hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
             <strong style="color:var(--sky-text); font-size:14px;">🍼 Weaning Weights (Surviving Piglets)</strong>
@@ -523,7 +650,7 @@
           <div id="weanPigletList"></div>
         </div>
 
-        <!-- LEGACY QTY WEANED (ONLY FOR OLDER PARITIES WITHOUT PIGLET RECORD ROWS) -->
+        <!-- LEGACY QTY WEANED (OLDER PARITIES ONLY) -->
         <div id="legacyWeanBox" class="hidden" style="margin-top:10px;">
           <label>Qty Weaned (Older parity without Piglet Record rows)</label>
           <input id="fQtyWned" type="number" inputmode="numeric" oninput="checkWeanedWarn()">
@@ -533,11 +660,16 @@
         <div style="font-size:12px; color:var(--muted); margin-top:8px;">✓ "Farrowed By" is automatically stamped with your Full Name.</div>
       </div>
 
-      <!-- PHOTO ATTACHMENT -->
+      <!-- PHOTO ATTACHMENT (CAMERA OR GALLERY) -->
       <div class="photo-box">
-        <div style="font-weight:800; color:var(--primary-dark); margin-bottom:6px;">📸 Add a Picture (Optional)</div>
-        <input id="photoInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelected(this)">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('photoInput').click()">📷 Take / Choose Photo</button>
+        <div style="font-weight:800; color:var(--primary-dark); margin-bottom:8px;">📸 Add a Picture (Optional)</div>
+        <input id="photoCamInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelected(this)">
+        <input id="photoGalInput" type="file" accept="image/*" class="hidden" onchange="onPhotoSelected(this)">
+        <div class="photo-btns">
+          <button type="button" class="btn btn-primary btn-xs" onclick="document.getElementById('photoCamInput').click()">📷 Take Photo</button>
+          <button type="button" class="btn btn-sky btn-xs" onclick="document.getElementById('photoGalInput').click()">🖼️ From Gallery</button>
+          <button type="button" id="photoClearBtn" class="btn btn-secondary btn-xs hidden" onclick="resetPhoto()">✖ Clear</button>
+        </div>
         <div id="photoStatus" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
         <img id="photoPreview" class="photo-preview hidden" alt="Preview">
       </div>
@@ -614,7 +746,7 @@
       </div>
     </div>
 
-    <div class="footer">FC Sariaya Farm App • v2.1.1</div>
+    <div class="footer">FC Sariaya Farm App • v2.2</div>
   </div>
 
   <!-- ADMIN VOID MODAL -->
@@ -693,7 +825,17 @@
       pin: '',
       user: null,
       serverToday: '',
-      meta: { statuses: [], aiTypes: [], timeList: [], causes: [], pigletCauses: [], boars: [], sows: [] },
+      meta: {
+        statuses: [],
+        pigletStatuses: ['ALIVE', 'DEAD', 'GILT', 'SOW', 'BOAR', 'GATE 1', 'GATE 2', 'GATE 3'],
+        aiTypes: [],
+        timeList: [],
+        causes: [],
+        sowCauses: [],
+        pigletCauses: [],
+        boars: [],
+        sows: []
+      },
       pigletEartags: [],
       currentSow: null,
       editingTransNo: null,
@@ -704,13 +846,26 @@
       photoBase64: '',
       photoName: '',
       voidTransNo: null,
-      // Farrowing Piglet Born & Option B Weaning state
       pigletsBorn: [],
       weanRows: [],
-      // Search Piglet state
       spMode: 'eartag',
       spSingle: null,
-      spSowPiglets: []
+      spSowMeta: null,
+      spSowPiglets: [],
+      batch: {
+        target: 'SOW',
+        applyLocation: false,
+        applyStatus: true,
+        bldg: '',
+        row: '',
+        pen: '',
+        status: '',
+        statusDate: '',
+        useGroupPhoto: false,
+        groupPhotoBase64: '',
+        groupPhotoName: '',
+        items: []
+      }
     };
 
     // ======================================================
@@ -883,9 +1038,597 @@
     });
 
     // ======================================================
+    // BATCH MOVEMENT (FOR SOW & FOR PIGLET)
+    // ======================================================
+    function resetBatchState_(target) {
+      STATE.batch = {
+        target: target || 'SOW',
+        applyLocation: false,
+        applyStatus: true,
+        bldg: '',
+        row: '',
+        pen: '',
+        status: '',
+        statusDate: todayMMDDYYYY(),
+        useGroupPhoto: false,
+        groupPhotoBase64: '',
+        groupPhotoName: '',
+        items: []
+      };
+    }
+
+    async function openBatchPanel() {
+      closeSearchPigletPanel();
+      closeForm();
+      resetBatchState_('SOW');
+
+      const isFarr = (STATE.user && STATE.user.department === 'FARROWING');
+      const pigletBtn = document.getElementById('bmTargetPiglet');
+      pigletBtn.classList.toggle('disabled', !isFarr);
+      document.getElementById('bmPigletSub').textContent = isFarr
+        ? 'Updates Piglet Record (Farrowing Only)'
+        : '🔒 For Farrowing Only';
+
+      document.getElementById('bmLocToggle').checked = false;
+      document.getElementById('bmStatusToggle').checked = true;
+      document.getElementById('bmGroupPhotoToggle').checked = false;
+      document.getElementById('bmBldg').value = '';
+      document.getElementById('bmRow').value = '';
+      document.getElementById('bmPen').value = '';
+      document.getElementById('bmStatusDate').value = todayMMDDYYYY();
+      clearBatchGroupPhoto();
+
+      applyBatchTargetUI_('SOW');
+      document.getElementById('batchCard').classList.remove('hidden');
+      document.getElementById('batchCard').scrollIntoView({ behavior: 'smooth' });
+
+      // Refresh live piglet eartags in background for Farrowing
+      if (isFarr) {
+        callApi('waGetPigletEartags', { pin: STATE.pin })
+          .then(r => { STATE.pigletEartags = r.eartags || []; })
+          .catch(() => {});
+      }
+    }
+
+    function closeBatchPanel() {
+      resetBatchState_('SOW');
+      document.getElementById('bmItemList').innerHTML = '';
+      document.getElementById('batchCard').classList.add('hidden');
+    }
+
+    function selectBatchTarget(target) {
+      if (target === 'PIGLET' && (!STATE.user || STATE.user.department !== 'FARROWING')) {
+        toast('Piglet Batch Movement is for Farrowing caretakers only.', 'err');
+        return;
+      }
+      if (STATE.batch.target === target) return;
+      STATE.batch.target = target;
+      STATE.batch.status = '';
+      STATE.batch.items = [];
+      applyBatchTargetUI_(target);
+    }
+
+    function applyBatchTargetUI_(target) {
+      const isSow = (target === 'SOW');
+      document.getElementById('bmTargetSow').classList.toggle('active-sky', isSow);
+      document.getElementById('bmTargetPiglet').classList.toggle('active-sky', !isSow);
+      document.getElementById('bmAddSowWrap').classList.toggle('hidden', !isSow);
+      document.getElementById('bmAddPigletWrap').classList.toggle('hidden', isSow);
+
+      const statusList = isSow
+        ? (STATE.meta.statuses || [])
+        : (STATE.meta.pigletStatuses || ['ALIVE', 'DEAD', 'GILT', 'SOW', 'BOAR', 'GATE 1', 'GATE 2', 'GATE 3']);
+
+      document.getElementById('bmStatus').innerHTML =
+        '<option value="">-- Pick Status --</option>' +
+        statusList.map(s => `<option value="${escapeHtml_(s)}">${escapeHtml_(s)}</option>`).join('');
+      document.getElementById('bmStatus').value = STATE.batch.status || '';
+
+      onBatchToggleChange();
+      onBatchGroupPhotoToggle();
+    }
+
+    function onBatchToggleChange() {
+      const locOn = document.getElementById('bmLocToggle').checked;
+      const stOn = document.getElementById('bmStatusToggle').checked;
+      STATE.batch.applyLocation = locOn;
+      STATE.batch.applyStatus = stOn;
+
+      document.getElementById('bmLocSection').classList.toggle('on', locOn);
+      document.getElementById('bmLocOffNote').classList.toggle('hidden', locOn);
+      document.getElementById('bmLocFields').classList.toggle('hidden', !locOn);
+
+      document.getElementById('bmStatusSection').classList.toggle('on', stOn);
+      document.getElementById('bmStatusOffNote').classList.toggle('hidden', stOn);
+      document.getElementById('bmStatusFields').classList.toggle('hidden', !stOn);
+
+      updateBatchLocHint_();
+      updateBatchStatusHint_();
+      renderBatchItems();
+    }
+
+    function onBatchSharedLocInput() {
+      STATE.batch.bldg = document.getElementById('bmBldg').value.trim();
+      STATE.batch.row = document.getElementById('bmRow').value.trim();
+      STATE.batch.pen = document.getElementById('bmPen').value.trim();
+      updateBatchLocHint_();
+      renderBatchItems();
+    }
+
+    function updateBatchLocHint_() {
+      const el = document.getElementById('bmLocHint');
+      if (!STATE.batch.applyLocation) return;
+      const b = STATE.batch.bldg;
+      const r = STATE.batch.row;
+      const p = STATE.batch.pen;
+      if (b && r && p) {
+        el.textContent = `All rows will move to: ${b}-${r}-${p}`;
+      } else if (b && r && !p) {
+        el.textContent = `All rows share BLDG ${b}, ROW ${r} — type each individual PEN below.`;
+      } else if (b && !r && !p) {
+        el.textContent = `All rows share BLDG ${b} — type each individual ROW & PEN below.`;
+      } else if (!b && !r && !p) {
+        el.textContent = 'Type BLDG (or BLDG + ROW, or all 3) above, or fill location per row below.';
+      } else {
+        el.textContent = 'Shared location fields filled above; blank fields appear on each row below.';
+      }
+    }
+
+    function onBatchStatusChange() {
+      STATE.batch.status = document.getElementById('bmStatus').value;
+      updateBatchStatusHint_();
+      renderBatchItems();
+    }
+
+    function updateBatchStatusHint_() {
+      const el = document.getElementById('bmStatusHint');
+      const st = String(STATE.batch.status || '').trim().toUpperCase();
+      if (!STATE.batch.applyStatus) {
+        el.classList.add('hidden');
+        return;
+      }
+      if (STATE.batch.target === 'SOW' && st === 'OUT') {
+        el.textContent = '⚠️ Status is "Out" — Cause of Death picker is shown on each sow row below.';
+        el.classList.remove('hidden');
+      } else if (STATE.batch.target === 'PIGLET' && st === 'DEAD') {
+        el.textContent = '⚠️ Status is "DEAD" — pick Cause of Death (required) on each piglet row below. Date of Death = Status Date.';
+        el.classList.remove('hidden');
+      } else if (STATE.batch.target === 'PIGLET' && (st === 'GATE 1' || st === 'GATE 2' || st === 'GATE 3')) {
+        el.textContent = `ℹ️ Transferring piglets to ${st} — Status Date will be saved on Piglet Record.`;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function onBatchGroupPhotoToggle() {
+      const on = document.getElementById('bmGroupPhotoToggle').checked;
+      STATE.batch.useGroupPhoto = on;
+      document.getElementById('bmGroupPhotoSection').classList.toggle('on', on);
+      document.getElementById('bmGroupPhotoOffNote').classList.toggle('hidden', on);
+      document.getElementById('bmGroupPhotoBox').classList.toggle('hidden', !on);
+      renderBatchItems();
+    }
+
+    async function onBatchGroupPhotoSelected(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      STATE.batch.groupPhotoName = file.name;
+      document.getElementById('bmGroupPhotoStatus').textContent = 'Compressing photo...';
+      try {
+        STATE.batch.groupPhotoBase64 = await compressImageFile(file, 1200, 0.78);
+        const img = document.getElementById('bmGroupPhotoPreview');
+        img.src = STATE.batch.groupPhotoBase64;
+        img.classList.remove('hidden');
+        document.getElementById('bmGroupPhotoClear').classList.remove('hidden');
+        document.getElementById('bmGroupPhotoStatus').textContent = 'Group photo ready: ' + file.name;
+      } catch (e) {
+        document.getElementById('bmGroupPhotoStatus').textContent = 'Could not read photo.';
+      }
+    }
+
+    function clearBatchGroupPhoto() {
+      STATE.batch.groupPhotoBase64 = '';
+      STATE.batch.groupPhotoName = '';
+      document.getElementById('bmGroupCam').value = '';
+      document.getElementById('bmGroupGal').value = '';
+      document.getElementById('bmGroupPhotoStatus').textContent = '';
+      document.getElementById('bmGroupPhotoPreview').classList.add('hidden');
+      document.getElementById('bmGroupPhotoClear').classList.add('hidden');
+    }
+
+    // --- ADD SOW TO BATCH ---
+    function addBatchSowPrompt() {
+      openListPicker('sow', 'Add Sow to Batch', '', async repTag => {
+        if (!repTag) return;
+        const sowObj = (STATE.meta.sows || []).find(s => String(s.repTag).toLowerCase() === repTag.toLowerCase());
+        const permGuess = sowObj ? String(sowObj.permId) : repTag;
+        if (STATE.batch.items.some(x => x.permId.toLowerCase() === permGuess.toLowerCase() || x.repTag.toLowerCase() === repTag.toLowerCase())) {
+          toast('Sow ' + repTag + ' is already in this batch.', 'err');
+          return;
+        }
+        const tempId = 'S_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        STATE.batch.items.push({
+          uid: tempId,
+          repTag: repTag,
+          permId: permGuess,
+          loading: true,
+          hasActive: true,
+          latestParity: '',
+          curStatus: '',
+          curLoc: '',
+          bldg: '',
+          row: '',
+          pen: '',
+          causeOfDeath: '',
+          photoBase64: '',
+          photoName: ''
+        });
+        renderBatchItems();
+
+        try {
+          const info = await callApi('waCheckBatchSow', { pin: STATE.pin, queryTag: repTag });
+          const item = STATE.batch.items.find(x => x.uid === tempId);
+          if (!item) return;
+          // Check duplicate again after server resolves Permanent ID
+          const dup = STATE.batch.items.find(x => x.uid !== tempId && x.permId.toLowerCase() === String(info.permId).toLowerCase());
+          if (dup) {
+            STATE.batch.items = STATE.batch.items.filter(x => x.uid !== tempId);
+            toast('Sow ' + info.repTag + ' (ID ' + info.permId + ') is already in this batch.', 'err');
+            renderBatchItems();
+            return;
+          }
+          item.loading = false;
+          item.repTag = info.repTag;
+          item.permId = info.permId;
+          item.hasActive = Boolean(info.hasActive);
+          item.latestParity = info.latestParity;
+          item.curStatus = info.status || '';
+          item.curLoc = (info.bldg || info.row || info.pen) ? `${info.bldg || '-'}-${info.row || '-'}-${info.pen || '-'}` : '-';
+          renderBatchItems();
+        } catch (e) {
+          const item = STATE.batch.items.find(x => x.uid === tempId);
+          if (item) { item.loading = false; renderBatchItems(); }
+          toast((e && e.message) || 'Could not verify sow.', 'err');
+        }
+      });
+    }
+
+    // --- ADD PIGLET BY EARTAG TO BATCH ---
+    function addBatchPigletByTagPrompt() {
+      openListPicker('pigletTag', 'Add Piglet Eartag to Batch', '', tagVal => {
+        if (!tagVal) return;
+        const matched = (STATE.pigletEartags || []).find(p => String(p.eartag).toLowerCase() === tagVal.toLowerCase());
+        const dedupKey = matched && matched.recordId ? ('ID:' + matched.recordId) : ('TAG:' + tagVal.toLowerCase());
+
+        if (STATE.batch.items.some(x => x.dedupKey === dedupKey || (x.eartag && x.eartag.toLowerCase() === tagVal.toLowerCase()))) {
+          toast('Piglet ' + tagVal + ' is already in this batch.', 'err');
+          return;
+        }
+
+        STATE.batch.items.push({
+          uid: 'P_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+          dedupKey: dedupKey,
+          isLegacy: !matched,
+          recordId: matched ? matched.recordId : '',
+          eartag: matched ? matched.eartag : tagVal,
+          sow: matched ? (matched.sow || '') : '',
+          bday: matched ? (matched.bday || '') : '',
+          curStatus: matched ? (matched.status || 'ALIVE') : 'OLD SYSTEM',
+          curLoc: matched ? (`${matched.bldg || '-'}-${matched.row || '-'}-${matched.pen || '-'}`) : '-',
+          bldg: '',
+          row: '',
+          pen: '',
+          causeOfDeath: '',
+          photoBase64: '',
+          photoName: ''
+        });
+        renderBatchItems();
+      });
+    }
+
+    // --- LOAD ALL LIVE PIGLETS OF A SOW INTO BATCH ---
+    function addBatchPigletsBySowPrompt() {
+      openListPicker('sow', 'Pick Sow (Loads All Live Piglets)', '', async sowTag => {
+        if (!sowTag) return;
+        toast('Loading live piglets for Sow ' + sowTag + '...');
+        try {
+          const res = await callApi('waSearchPigletsBySow', { pin: STATE.pin, sowQuery: sowTag });
+          const piglets = res.piglets || [];
+          if (!piglets.length) {
+            toast('No piglets found in Piglet Record for Sow ' + res.permId + '.', 'err');
+            return;
+          }
+          const alive = piglets.filter(p => p.status !== 'DEAD' && p.status !== 'GATE 1' && p.status !== 'GATE 2' && p.status !== 'GATE 3');
+          if (!alive.length) {
+            toast('0 active/alive piglets left on Sow ' + res.permId + ' latest litter.', 'err');
+            return;
+          }
+
+          let added = 0;
+          alive.forEach(p => {
+            const key = p.recordId ? ('ID:' + p.recordId) : ('TAG:' + String(p.eartag || '').toLowerCase());
+            if (STATE.batch.items.some(x => x.dedupKey === key)) return;
+            STATE.batch.items.push({
+              uid: 'P_' + Date.now() + '_' + Math.floor(Math.random() * 100000) + '_' + added,
+              dedupKey: key,
+              isLegacy: false,
+              recordId: p.recordId,
+              eartag: p.eartag || '',
+              sow: p.sow || res.permId,
+              bday: p.bday || res.latestBday,
+              gender: p.gender || '',
+              curStatus: p.status || 'ALIVE',
+              curLoc: `${p.bldg || '-'}-${p.row || '-'}-${p.pen || '-'}`,
+              bldg: '',
+              row: '',
+              pen: '',
+              causeOfDeath: '',
+              photoBase64: '',
+              photoName: ''
+            });
+            added++;
+          });
+
+          renderBatchItems();
+          if (added > 0) {
+            toast(`Added ${added} live piglet(s) from Sow ${res.repTag} (Bday ${res.latestBday}).`, 'ok');
+          } else {
+            toast('All live piglets from this sow are already in the batch.', 'err');
+          }
+        } catch (e) {
+          toast((e && e.message) || 'Could not load sow litter.', 'err');
+        }
+      });
+    }
+
+    function removeBatchItem(idx) {
+      STATE.batch.items.splice(idx, 1);
+      renderBatchItems();
+    }
+
+    function updateBatchItemField(idx, field, val) {
+      if (STATE.batch.items[idx]) STATE.batch.items[idx][field] = val;
+    }
+
+    async function onBatchItemPhotoSelected(idx, input) {
+      const file = input.files && input.files[0];
+      const item = STATE.batch.items[idx];
+      if (!file || !item) return;
+      item.photoName = file.name;
+      try {
+        item.photoBase64 = await compressImageFile(file, 1200, 0.78);
+        renderBatchItems();
+      } catch (e) {
+        toast('Could not read photo.', 'err');
+      }
+    }
+
+    function clearBatchItemPhoto(idx) {
+      const item = STATE.batch.items[idx];
+      if (!item) return;
+      item.photoBase64 = '';
+      item.photoName = '';
+      renderBatchItems();
+    }
+
+    function renderBatchItems() {
+      const bm = STATE.batch;
+      const isSow = (bm.target === 'SOW');
+      const count = bm.items.length;
+      document.getElementById('bmListTitle').textContent = `3. ${isSow ? 'Sows' : 'Piglets'} in Batch (${count})`;
+      document.getElementById('bmSaveBtn').textContent = `💾 Save Batch (${count} ${isSow ? 'Sow' : 'Piglet'}${count === 1 ? '' : 's'})`;
+
+      const wrap = document.getElementById('bmItemList');
+      if (!count) {
+        wrap.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:13px; padding:14px; border:2px dashed var(--border); border-radius:14px;">
+          ${isSow
+            ? 'Tap <strong>➕ Add Sow Tag</strong> above to start adding sows.'
+            : 'Tap <strong>➕ Add by Eartag</strong> or <strong>🐖 Load Live Litter by Sow</strong> above.'}
+        </div>`;
+        return;
+      }
+
+      const stUpper = String(bm.status || '').trim().toUpperCase();
+      const showCause = bm.applyStatus && ((isSow && stUpper === 'OUT') || (!isSow && stUpper === 'DEAD'));
+      const needBldg = bm.applyLocation && !bm.bldg;
+      const needRow = bm.applyLocation && !bm.row;
+      const needPen = bm.applyLocation && !bm.pen;
+      const needAnyRowLoc = (needBldg || needRow || needPen);
+
+      wrap.innerHTML = bm.items.map((it, idx) => {
+        const isSowInvalid = isSow && !it.loading && !it.hasActive;
+        const isPigletWarn = !isSow && !it.isLegacy && (it.curStatus === 'DEAD' || it.curStatus === 'GATE 1' || it.curStatus === 'GATE 2' || it.curStatus === 'GATE 3');
+        const cardCls = isSowInvalid ? 'err-card' : (isPigletWarn ? 'warn-card' : '');
+
+        let headerHtml = '';
+        if (isSow) {
+          headerHtml = `
+            <div>
+              <strong>#${idx + 1} • 🐖 ${escapeHtml_(it.repTag)}</strong>
+              <span style="font-size:12px; color:var(--muted);"> (ID: ${escapeHtml_(it.permId)})</span>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+                ${it.loading
+                  ? 'Checking latest record...'
+                  : (it.hasActive
+                      ? `Parity ${it.latestParity !== '' ? it.latestParity : '-'} • Now: <strong>${escapeHtml_(it.curStatus || 'OK')}</strong> • 📍 ${escapeHtml_(it.curLoc)}`
+                      : '')}
+              </div>
+            </div>
+          `;
+        } else {
+          const tagBadge = it.isLegacy
+            ? `<span class="badge badge-warn">Old System: ${escapeHtml_(it.eartag)}</span>`
+            : (it.eartag
+                ? `<span class="badge badge-sky">🏷️ ${escapeHtml_(it.eartag)}</span>`
+                : `<span class="badge badge-warn">No tag yet (${escapeHtml_(it.recordId)})</span>`);
+          headerHtml = `
+            <div>
+              <strong>#${idx + 1}</strong> ${tagBadge}
+              <div style="font-size:12px; color:var(--muted); margin-top:3px;">
+                ${it.sow ? `Sow: <strong>${escapeHtml_(it.sow)}</strong> • ` : ''}
+                ${it.gender ? `${escapeHtml_(it.gender)} • ` : ''}
+                Now: <strong>${escapeHtml_(it.curStatus || 'ALIVE')}</strong> • 📍 ${escapeHtml_(it.curLoc)}
+              </div>
+            </div>
+          `;
+        }
+
+        // Per-row cascading location inputs
+        let locHtml = '';
+        if (bm.applyLocation) {
+          if (needAnyRowLoc) {
+            const locFields = [];
+            if (needBldg) locFields.push(`<div><label style="margin-top:4px;">BLDG <span class="req">*</span></label><input type="text" placeholder="BLDG" value="${escapeHtml_(it.bldg)}" oninput="updateBatchItemField(${idx}, 'bldg', this.value)"></div>`);
+            if (needRow) locFields.push(`<div><label style="margin-top:4px;">ROW <span class="req">*</span></label><input type="text" placeholder="ROW" value="${escapeHtml_(it.row)}" oninput="updateBatchItemField(${idx}, 'row', this.value)"></div>`);
+            if (needPen) locFields.push(`<div><label style="margin-top:4px;">PEN <span class="req">*</span></label><input type="text" placeholder="PEN" value="${escapeHtml_(it.pen)}" oninput="updateBatchItemField(${idx}, 'pen', this.value)"></div>`);
+            const gridCls = locFields.length === 1 ? '' : (locFields.length === 2 ? 'grid-2' : 'grid-3');
+            locHtml = `<div class="${gridCls}" style="margin-top:6px;">${locFields.join('')}</div>`;
+          } else {
+            locHtml = `<div style="font-size:12px; color:var(--sky-text); margin-top:6px; font-weight:700;">📍 Moving to: ${escapeHtml_(bm.bldg)}-${escapeHtml_(bm.row)}-${escapeHtml_(bm.pen)}</div>`;
+          }
+        }
+
+        // Per-row Cause of Death (Sow Out or Piglet DEAD)
+        let causeHtml = '';
+        if (showCause) {
+          const pickerType = isSow ? 'cause' : 'pigletCause';
+          causeHtml = `
+            <div style="margin-top:6px;">
+              <label style="margin-top:4px;">Cause of Death ${!isSow ? '<span class="req">*</span>' : '(optional)'}</label>
+              <div class="pick-wrap">
+                <input id="bmCause_${idx}" type="text" placeholder="Tap to pick cause..." readonly value="${escapeHtml_(it.causeOfDeath)}" onclick="openListPicker('${pickerType}', 'Pick Cause of Death', 'bmCause_${idx}', v => { updateBatchItemField(${idx}, 'causeOfDeath', v); renderBatchItems(); })">
+                <button type="button" class="pick-arrow" onclick="openListPicker('${pickerType}', 'Pick Cause of Death', 'bmCause_${idx}', v => { updateBatchItemField(${idx}, 'causeOfDeath', v); renderBatchItems(); })">▼</button>
+              </div>
+            </div>
+          `;
+        }
+
+        // Per-row Photo (Camera + Gallery) when Group Photo toggle is OFF
+        let photoHtml = '';
+        if (bm.useGroupPhoto) {
+          photoHtml = `<div style="font-size:11px; color:var(--primary-dark); margin-top:6px; font-weight:700;">📸 ${bm.groupPhotoBase64 ? 'Using shared group photo' : 'Group photo toggle ON (attach photo above)'}</div>`;
+        } else {
+          photoHtml = `
+            <div class="photo-box" style="margin-top:8px; padding:8px;">
+              <input id="bmCam_${idx}" type="file" accept="image/*" capture="environment" class="hidden" onchange="onBatchItemPhotoSelected(${idx}, this)">
+              <input id="bmGal_${idx}" type="file" accept="image/*" class="hidden" onchange="onBatchItemPhotoSelected(${idx}, this)">
+              <div class="photo-btns">
+                <button type="button" class="btn btn-secondary btn-xs" onclick="document.getElementById('bmCam_${idx}').click()">📷 Camera</button>
+                <button type="button" class="btn btn-sky btn-xs" onclick="document.getElementById('bmGal_${idx}').click()">🖼️ Gallery</button>
+                ${it.photoBase64 ? `<button type="button" class="btn btn-secondary btn-xs" onclick="clearBatchItemPhoto(${idx})">✖ Clear</button>` : ''}
+              </div>
+              ${it.photoName ? `<div style="font-size:11px; color:var(--muted); margin-top:4px;">${escapeHtml_(it.photoName)}</div>` : ''}
+              ${it.photoBase64 ? `<img src="${it.photoBase64}" class="photo-preview" style="max-height:130px;" alt="Photo">` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bm-item ${cardCls}">
+            <div class="bm-item-head">
+              ${headerHtml}
+              <button type="button" class="btn btn-secondary btn-xs" onclick="removeBatchItem(${idx})">✖ Remove</button>
+            </div>
+            ${isSowInvalid ? `<div class="err-note" style="margin-top:6px;">⚠️ No active movement yet for this sow — remove it and use <strong>+ New A.I.</strong> first.</div>` : ''}
+            ${isPigletWarn ? `<div class="warn-note" style="margin-top:6px;">⚠️ This piglet is already marked <strong>${escapeHtml_(it.curStatus)}</strong> — double check before saving.</div>` : ''}
+            ${locHtml}
+            ${causeHtml}
+            ${photoHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function submitBatchMovement() {
+      const bm = STATE.batch;
+      const isSow = (bm.target === 'SOW');
+      if (!bm.applyLocation && !bm.applyStatus) {
+        toast('Turn on Location, Status, or both first.', 'err'); return;
+      }
+      if (!bm.items.length) {
+        toast('Please add at least one ' + (isSow ? 'sow' : 'piglet') + '.', 'err'); return;
+      }
+
+      const statusVal = bm.applyStatus ? document.getElementById('bmStatus').value.trim() : '';
+      const statusDateVal = bm.applyStatus ? document.getElementById('bmStatusDate').value.trim() : '';
+      if (bm.applyStatus) {
+        if (!statusVal) { toast('Please pick a Status.', 'err'); return; }
+        if (!statusDateVal) { toast('Please enter Status Date.', 'err'); return; }
+      }
+
+      const stUpper = statusVal.toUpperCase();
+      for (let i = 0; i < bm.items.length; i++) {
+        const it = bm.items[i];
+        if (isSow && it.loading) {
+          toast('Still checking sow #' + (i + 1) + ' — please wait a second.', 'err'); return;
+        }
+        if (isSow && !it.hasActive) {
+          toast('Remove Sow ' + it.repTag + ' (no active movement yet).', 'err'); return;
+        }
+        if (bm.applyLocation) {
+          const fb = bm.bldg || String(it.bldg || '').trim();
+          const fr = bm.row || String(it.row || '').trim();
+          const fp = bm.pen || String(it.pen || '').trim();
+          if (!fb || !fr || !fp) {
+            toast((isSow ? 'Sow ' + it.repTag : 'Piglet #' + (i + 1)) + ': please fill in BLDG, ROW, and PEN.', 'err');
+            return;
+          }
+        }
+        if (!isSow && bm.applyStatus && stUpper === 'DEAD' && !String(it.causeOfDeath || '').trim()) {
+          toast('Piglet #' + (i + 1) + ': please pick Cause of Death.', 'err');
+          return;
+        }
+      }
+
+      const payload = {
+        target: bm.target,
+        applyLocation: bm.applyLocation,
+        applyStatus: bm.applyStatus,
+        bldg: bm.bldg,
+        row: bm.row,
+        pen: bm.pen,
+        status: statusVal,
+        statusDate: statusDateVal,
+        useGroupPhoto: bm.useGroupPhoto,
+        groupPhotoBase64: bm.useGroupPhoto ? bm.groupPhotoBase64 : '',
+        groupPhotoName: bm.useGroupPhoto ? bm.groupPhotoName : '',
+        items: bm.items.map(it => ({
+          tag: isSow ? it.repTag : '',
+          permId: isSow ? it.permId : '',
+          recordId: !isSow ? (it.recordId || '') : '',
+          eartag: !isSow ? (it.eartag || '') : '',
+          bldg: it.bldg || '',
+          row: it.row || '',
+          pen: it.pen || '',
+          causeOfDeath: it.causeOfDeath || '',
+          photoBase64: bm.useGroupPhoto ? '' : (it.photoBase64 || ''),
+          photoName: bm.useGroupPhoto ? '' : (it.photoName || '')
+        }))
+      };
+
+      setBtnBusy('bmSaveBtn', true);
+      try {
+        const res = await callApi('waSaveBatchMovement', { pin: STATE.pin, payload: payload });
+        setBtnBusy('bmSaveBtn', false, '💾 Save Batch');
+        toast(res.message, 'ok');
+        closeBatchPanel();
+        if (!isSow) {
+          callApi('waGetPigletEartags', { pin: STATE.pin }).then(r => { STATE.pigletEartags = r.eartags || []; }).catch(() => {});
+        } else if (STATE.currentSow) {
+          searchSow();
+        }
+      } catch (e) {
+        setBtnBusy('bmSaveBtn', false, '💾 Save Batch');
+        toast((e && e.message) || 'Batch save failed. Please retry.', 'err');
+      }
+    }
+
+    // ======================================================
     // SEARCH PIGLET (BY EARTAG + LEGACY FALLBACK, OR BY SOW)
     // ======================================================
     async function openSearchPigletPanel() {
+      closeBatchPanel();
       document.getElementById('searchPigletCard').classList.remove('hidden');
       document.getElementById('searchPigletCard').scrollIntoView({ behavior: 'smooth' });
       switchSpMode('eartag');
@@ -897,6 +1640,7 @@
 
     function closeSearchPigletPanel() {
       STATE.spSingle = null;
+      STATE.spSowMeta = null;
       STATE.spSowPiglets = [];
       document.getElementById('spEartagInput').value = '';
       document.getElementById('spSowInput').value = '';
@@ -982,6 +1726,13 @@
       }
     }
 
+    function clearSpSinglePhoto() {
+      if (!STATE.spSingle) return;
+      STATE.spSingle.photoBase64 = '';
+      STATE.spSingle.photoName = '';
+      renderSpSingleResult();
+    }
+
     function renderSpSingleResult() {
       const wrap = document.getElementById('spEartagResult');
       const s = STATE.spSingle;
@@ -1036,8 +1787,13 @@
             ${p.attachment ? `<div style="margin-top:8px;"><a class="photo-link" href="${escapeHtml_(p.attachment)}" target="_blank">📷 View Saved Photo</a></div>` : ''}
 
             <div class="photo-box" style="margin-top:10px; padding:10px;">
-              <input id="spSinglePhoto" type="file" accept="image/*" capture="environment" class="hidden" onchange="onSpSinglePhoto(this)">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('spSinglePhoto').click()">📷 ${s.photoBase64 ? 'Change Photo' : 'Add Photo'}</button>
+              <input id="spSingleCam" type="file" accept="image/*" capture="environment" class="hidden" onchange="onSpSinglePhoto(this)">
+              <input id="spSingleGal" type="file" accept="image/*" class="hidden" onchange="onSpSinglePhoto(this)">
+              <div class="photo-btns">
+                <button type="button" class="btn btn-primary btn-xs" onclick="document.getElementById('spSingleCam').click()">📷 Take Photo</button>
+                <button type="button" class="btn btn-sky btn-xs" onclick="document.getElementById('spSingleGal').click()">🖼️ From Gallery</button>
+                ${s.photoBase64 ? `<button type="button" class="btn btn-secondary btn-xs" onclick="clearSpSinglePhoto()">✖ Clear</button>` : ''}
+              </div>
               ${s.photoName ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml_(s.photoName)}</div>` : ''}
               ${s.photoBase64 ? `<img src="${s.photoBase64}" class="photo-preview" alt="Piglet photo">` : ''}
             </div>
@@ -1152,6 +1908,14 @@
       }
     }
 
+    function clearSpSowPhoto(idx) {
+      const item = STATE.spSowPiglets[idx];
+      if (!item) return;
+      item.photoBase64 = '';
+      item.photoName = '';
+      renderSpSowResult();
+    }
+
     function renderSpSowResult() {
       const wrap = document.getElementById('spSowResult');
       const m = STATE.spSowMeta;
@@ -1224,8 +1988,13 @@
                   </div>
 
                   <div class="photo-box" style="margin-top:10px; padding:10px;">
-                    <input id="spSowPhoto_${idx}" type="file" accept="image/*" capture="environment" class="hidden" onchange="onSpSowPhoto(${idx}, this)">
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('spSowPhoto_${idx}').click()">📷 ${item.photoBase64 ? 'Change Photo' : 'Add Photo'}</button>
+                    <input id="spSowCam_${idx}" type="file" accept="image/*" capture="environment" class="hidden" onchange="onSpSowPhoto(${idx}, this)">
+                    <input id="spSowGal_${idx}" type="file" accept="image/*" class="hidden" onchange="onSpSowPhoto(${idx}, this)">
+                    <div class="photo-btns">
+                      <button type="button" class="btn btn-primary btn-xs" onclick="document.getElementById('spSowCam_${idx}').click()">📷 Take Photo</button>
+                      <button type="button" class="btn btn-sky btn-xs" onclick="document.getElementById('spSowGal_${idx}').click()">🖼️ From Gallery</button>
+                      ${item.photoBase64 ? `<button type="button" class="btn btn-secondary btn-xs" onclick="clearSpSowPhoto(${idx})">✖ Clear</button>` : ''}
+                    </div>
                     ${item.photoName ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">${escapeHtml_(item.photoName)}</div>` : ''}
                     ${item.photoBase64 ? `<img src="${item.photoBase64}" class="photo-preview" alt="Piglet preview">` : ''}
                   </div>
@@ -1622,6 +2391,7 @@
         if (parsed) {
           const fmt = fmtMMDDYYYY(parsed);
           let orig = (!STATE.isNewAi && STATE.origDates) ? (STATE.origDates[e.target.id] || '') : '';
+          if (e.target.id === 'bmStatusDate') orig = '';
           if (e.target.id === 'spSingleDod' && STATE.spSingle) orig = STATE.spSingle.origDod || '';
           if (e.target.id.indexOf('spSowDod_') === 0) {
             const i = Number(e.target.id.replace('spSowDod_', ''));
@@ -1639,14 +2409,16 @@
     }, true);
 
     // ======================================================
-    // SOW PHOTO HANDLER (WITH CLIENT-SIDE COMPRESSION)
+    // SOW PHOTO HANDLER (CAMERA OR GALLERY + COMPRESSION)
     // ======================================================
     function resetPhoto() {
       STATE.photoBase64 = '';
       STATE.photoName = '';
-      document.getElementById('photoInput').value = '';
+      document.getElementById('photoCamInput').value = '';
+      document.getElementById('photoGalInput').value = '';
       document.getElementById('photoStatus').textContent = '';
       document.getElementById('photoPreview').classList.add('hidden');
+      document.getElementById('photoClearBtn').classList.add('hidden');
     }
 
     async function onPhotoSelected(input) {
@@ -1659,6 +2431,7 @@
         const img = document.getElementById('photoPreview');
         img.src = STATE.photoBase64;
         img.classList.remove('hidden');
+        document.getElementById('photoClearBtn').classList.remove('hidden');
         document.getElementById('photoStatus').textContent = 'Ready to upload: ' + file.name;
       } catch (e) {
         document.getElementById('photoStatus').textContent = 'Could not read photo.';
@@ -1713,7 +2486,7 @@
 
     async function preloadMasterInBackground() {
       const u = STATE.user;
-      const storageKey = 'fc_meta_v21_' + u.department + '_' + u.role;
+      const storageKey = 'fc_meta_v22_' + u.department + '_' + u.role;
       const pill = document.getElementById('cacheStatus');
 
       try {
@@ -1773,6 +2546,7 @@
       closeDatePicker();
       closeListPicker();
       resetPhoto();
+      closeBatchPanel();
       closeSearchPigletPanel();
       document.getElementById('pinInput').value = '';
       document.getElementById('loginErr').textContent = '';
@@ -1789,8 +2563,16 @@
       const u = STATE.user;
       document.getElementById('userBadge').textContent = u.name + ' • ' + u.department;
 
+      const isBreedCaretaker = (u.role === 'CARETAKER' && u.department === 'BREEDING');
       const isFarrCaretaker = (u.role === 'CARETAKER' && u.department === 'FARROWING');
-      document.getElementById('searchPigletBtnCard').classList.toggle('hidden', !isFarrCaretaker);
+
+      const qaCard = document.getElementById('quickActionsCard');
+      const qaGrid = document.getElementById('qaGrid');
+      qaCard.classList.toggle('hidden', !(isBreedCaretaker || isFarrCaretaker));
+      document.getElementById('searchPigletOpenBtn').classList.toggle('hidden', !isFarrCaretaker);
+      qaGrid.style.gridTemplateColumns = isFarrCaretaker ? '' : '1fr';
+
+      document.getElementById('batchCard').classList.add('hidden');
       document.getElementById('searchPigletCard').classList.add('hidden');
 
       const today = todayMMDDYYYY();
